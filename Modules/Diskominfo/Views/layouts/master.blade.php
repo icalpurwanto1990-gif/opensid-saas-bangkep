@@ -318,8 +318,8 @@
                     <i class="fa-solid fa-lock"></i> Login Admin
                 </a>
             @endif
-            <a href="{{ base_url('index.php?desa=bobu') }}" target="_blank" class="btn-action btn-cyan">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> Portal Desa Bobu
+            <a href="{{ base_url('index.php?desa=babang') }}" target="_blank" class="btn-action btn-cyan">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Portal Desa Babang
             </a>
         </div>
     </header>
@@ -343,7 +343,7 @@
             © 2026 Dinas Komunikasi dan Informatika Kabupaten Banggai Kepulauan. Sistem Terpadu SaaS OpenSID.
         </div>
         <div>
-            Pilot Project: <strong>Desa Bobu</strong> (Kec. Tinangkung Selatan) • Versi 2607.0.1 Enterprise
+            Pilot Project: <strong>Desa Babang</strong> (Kec. Bulagi Selatan) • Versi 2607.0.1 Enterprise
         </div>
     </footer>
 

@@ -16,14 +16,14 @@ class ActivateThemeCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'opensid:activate-theme {slug=bobu-gov}';
+    protected $signature = 'opensid:activate-theme {slug=babang-gov}';
 
     /**
      * Deskripsi command artisan.
      *
      * @var string
      */
-    protected $description = 'Pindai dan aktifkan tema OpenSID (misal: bobu-gov, natra, esensi)';
+    protected $description = 'Pindai dan aktifkan tema OpenSID (misal: babang-gov, natra, esensi)';
 
     /**
      * Eksekusi aktivasi tema.
@@ -76,6 +76,14 @@ class ActivateThemeCommand extends Command
         if (! Schema::hasTable('theme')) {
             $this->error("Tabel 'theme' belum ditemukan di database.");
             return Command::FAILURE;
+        }
+
+        // Bersihkan entri tema yatim yang direktorinya sudah tidak ada di filesystem
+        $registeredThemes = DB::table('theme')->get(['id', 'path']);
+        foreach ($registeredThemes as $regTheme) {
+            if (! empty($regTheme->path) && ! is_dir($regTheme->path)) {
+                DB::table('theme')->where('id', $regTheme->id)->delete();
+            }
         }
 
         // Cari tema dengan kecocokan slug atau nama

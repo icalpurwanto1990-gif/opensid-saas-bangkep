@@ -99,7 +99,7 @@ class MY_Exceptions extends CI_Exceptions
                 if (! headers_sent()) {
                     @setcookie('active_tenant_slug', '', time() - 3600, '/');
                 }
-                redirect('?desa=bobu');
+                redirect('?desa=babang');
                 return;
             }
 

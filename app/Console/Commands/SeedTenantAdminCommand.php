@@ -14,9 +14,9 @@ class SeedTenantAdminCommand extends Command
      * @var string
      */
     protected $signature = 'opensid:seed-tenant-admin 
-                            {slug : Slug desa target (misal: bobu, mansamat)} 
+                            {slug : Slug desa target (misal: babang, mansamat)} 
                             {--user=admin : Username admin desa} 
-                            {--pass=Bobu@2026! : Password admin desa} 
+                            {--pass=Babang@2026! : Password admin desa} 
                             {--nama= : Nama lengkap admin} 
                             {--email= : Email admin}';
 
@@ -35,9 +35,9 @@ class SeedTenantAdminCommand extends Command
         $rawSlug = strtolower(trim((string) $this->argument('slug')));
         $slug    = preg_replace('/[^a-z0-9_]/', '', $rawSlug);
         $user    = trim((string) $this->option('user')) ?: 'admin';
-        $pass    = trim((string) $this->option('pass')) ?: 'Bobu@2026!';
+        $pass    = trim((string) $this->option('pass')) ?: 'Babang@2026!';
         $nama    = trim((string) $this->option('nama')) ?: 'Administrator ' . ucfirst($slug);
-        $email   = trim((string) $this->option('email')) ?: 'admin@' . $slug . '-tinangkungselatan.desa.id';
+        $email   = trim((string) $this->option('email')) ?: 'admin@' . $slug . '-bulagiselatan.desa.id';
 
         $host   = getenv('DB_HOST') ?: 'db';
         $port   = (int) (getenv('DB_PORT') ?: 3306);
@@ -67,19 +67,19 @@ class SeedTenantAdminCommand extends Command
             // 2. Perbarui identitas desa di tabel config jika ada
             $checkTable = $pdo->query("SHOW TABLES LIKE 'config'")->fetch();
             if ($checkTable) {
-                if ($slug === 'bobu') {
+                if ($slug === 'babang') {
                     $pdo->exec("UPDATE `config` SET 
-                        `nama_desa` = 'Bobu',
-                        `nama_kecamatan` = 'Tinangkung Selatan',
+                        `nama_desa` = 'Babang',
+                        `nama_kecamatan` = 'Bulagi Selatan',
                         `nama_kabupaten` = 'Banggai Kepulauan',
                         `nama_propinsi` = 'Sulawesi Tengah',
-                        `kode_pos` = '94785',
-                        `kode_desa` = '7207032001',
-                        `email_desa` = 'pemdes@bobu-tinangkungselatan.desa.id',
-                        `website` = 'http://bobu-tinangkungselatan.desa.id',
-                        `nama_kepala_camat` = 'Ilyas M. Tadja'
+                        `kode_pos` = '94882',
+                        `kode_desa` = '7207092015',
+                        `email_desa` = 'pemdes@babang-bulagiselatan.desa.id',
+                        `website` = 'http://babang-bulagiselatan.desa.id',
+                        `nama_kepala_camat` = 'Camat Bulagi Selatan'
                         LIMIT 1");
-                    $this->info("🏢 Identitas kantor Desa Bobu dan domain resmi diperbarui di tabel 'config'.");
+                    $this->info("🏢 Identitas kantor Desa Babang dan domain resmi diperbarui di tabel 'config'.");
                 }
             }
 
@@ -105,6 +105,8 @@ class SeedTenantAdminCommand extends Command
                 $this->warn("⚠️ Tabel 'user' belum ada di {$dbName}. Jika ini instalasi baru, jalankan migrasi schema desa.");
             }
 
+            $domainResmi = ($slug === 'babang') ? 'babang-bulagiselatan.desa.id' : ($slug . '.desa.id');
+
             // 4. Perbarui data domain pada registry opensid_diskominfo jika tersedia
             try {
                 $checkDiskominfo = $pdo->query("SHOW DATABASES LIKE 'opensid_diskominfo'")->fetch();
@@ -112,11 +114,11 @@ class SeedTenantAdminCommand extends Command
                     $pdo->exec("USE `opensid_diskominfo`");
                     $pdo->prepare("UPDATE `diskominfo_tenants` SET `url_portal` = ?, `custom_domain` = ? WHERE `slug` = ?")
                         ->execute([
-                            'http://bobu-tinangkungselatan.desa.id:8090',
-                            'bobu-tinangkungselatan.desa.id',
+                            "http://{$domainResmi}:8090",
+                            $domainResmi,
                             $slug,
                         ]);
-                    $this->info("🌐 Domain 'bobu-tinangkungselatan.desa.id' tersinkronisasi di Diskominfo Command Center.");
+                    $this->info("🌐 Domain '{$domainResmi}' tersinkronisasi di Diskominfo Command Center.");
                 }
             } catch (Throwable $e) {}
 
@@ -128,10 +130,10 @@ class SeedTenantAdminCommand extends Command
                     ['Basis Data Fisik', $dbName],
                     ['Username Admin Desa', $user],
                     ['Password Admin Desa', $pass],
-                    ['Domain Resmi Desa', "bobu-tinangkungselatan.desa.id:8090"],
-                    ['URL Login Mandiri Desa (Domain)', "http://bobu-tinangkungselatan.desa.id:8090/index.php/siteman"],
+                    ['Domain Resmi Desa', "{$domainResmi}:8090"],
+                    ['URL Login Mandiri Desa (Domain)', "http://{$domainResmi}:8090/index.php/siteman"],
                     ['URL Login Alternatif (IP VPS)', "http://148.230.102.95:8090/index.php/siteman?desa={$slug}"],
-                    ['Portal Publik Desa', "http://bobu-tinangkungselatan.desa.id:8090"],
+                    ['Portal Publik Desa', "http://{$domainResmi}:8090"],
                 ]
             );
 

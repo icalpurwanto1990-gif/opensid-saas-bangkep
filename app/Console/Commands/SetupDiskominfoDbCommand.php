@@ -228,32 +228,53 @@ class SetupDiskominfoDbCommand extends Command
             $this->info("   ✓ Akun admin '{$adminUser}' tersinkronisasi di tabel 'user' lokal opensid_diskominfo.");
 
             // 7. Seed Data Awal Simpul Desa Multi-Vendor
+            // Migrasi otomatis tenant pilot lama jika sudah ada di opensid_diskominfo
+            $legacyCheck = $pdo->query("SELECT id FROM diskominfo_tenants WHERE slug = 'bobu' LIMIT 1")->fetch();
+            $babangCheck = $pdo->query("SELECT id FROM diskominfo_tenants WHERE slug = 'babang' LIMIT 1")->fetch();
+            if ($legacyCheck && ! $babangCheck) {
+                $pdo->prepare("UPDATE diskominfo_tenants SET
+                    nama_desa = 'Desa Babang',
+                    slug = 'babang',
+                    kecamatan = 'Bulagi Selatan',
+                    kode_desa = '72.07.09.2015',
+                    subdomain = 'babang.banggaikep.go.id',
+                    custom_domain = 'babang-bulagiselatan.desa.id',
+                    url_portal = 'http://babang-bulagiselatan.desa.id:8090',
+                    api_token = 'token_babang_bangkep_2026',
+                    db_name = 'opensid_babang',
+                    lat = -1.543200,
+                    lng = 122.944500
+                    WHERE id = ?")->execute([$legacyCheck['id']]);
+            } elseif ($legacyCheck && $babangCheck) {
+                $pdo->prepare("DELETE FROM diskominfo_tenants WHERE id = ?")->execute([$legacyCheck['id']]);
+            }
+
             $tenantsData = [
                 [
-                    'nama_desa'       => 'Desa Bobu',
-                    'slug'            => 'bobu',
-                    'kecamatan'       => 'Tinangkung Selatan',
-                    'kode_desa'       => '72.07.03.2001',
+                    'nama_desa'       => 'Desa Babang',
+                    'slug'            => 'babang',
+                    'kecamatan'       => 'Bulagi Selatan',
+                    'kode_desa'       => '72.07.09.2015',
                     'tipe_server'     => 'internal_saas',
                     'vendor_name'     => 'Diskominfo Banggai Kepulauan (Cloud)',
                     'vendor_contact'  => 'diskominfo@banggaikep.go.id / 0821-9988-7766',
-                    'subdomain'       => 'bobu.banggaikep.go.id',
-                    'custom_domain'   => 'bobu-tinangkungselatan.desa.id',
-                    'url_portal'      => 'http://bobu-tinangkungselatan.desa.id:8090',
+                    'subdomain'       => 'babang.banggaikep.go.id',
+                    'custom_domain'   => 'babang-bulagiselatan.desa.id',
+                    'url_portal'      => 'http://babang-bulagiselatan.desa.id:8090',
                     'sla_target'      => 99.50,
                     'uptime_pct'      => 99.92,
                     'latency_ms'      => 45,
                     'last_status'     => 'online',
-                    'api_token'       => 'token_bobu_bangkep_2026',
+                    'api_token'       => 'token_babang_bangkep_2026',
                     'total_penduduk'  => 1428,
                     'total_kk'        => 386,
                     'total_surat'     => 142,
                     'apbdes_total'    => 1250000000,
                     'apbdes_realisasi'=> 980000000,
                     'bansos_tersalurkan' => 292,
-                    'db_name'         => 'opensid_bobu',
-                    'lat'             => -1.385200,
-                    'lng'             => 123.321400,
+                    'db_name'         => 'opensid_babang',
+                    'lat'             => -1.543200,
+                    'lng'             => 122.944500,
                 ],
                 [
                     'nama_desa'       => 'Desa Mansamat',

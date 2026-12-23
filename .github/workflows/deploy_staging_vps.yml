@@ -27,22 +27,53 @@ jobs:
           script: |
             echo "🚀 [CI/CD] Menerima trigger auto-deploy dari GitHub..."
             cd /var/www/opensid-saas
-            
-            echo "📥 [1/4] Menarik perubahan kode terbaru dari GitHub..."
+
+            echo "📥 [1/6] Menarik perubahan kode terbaru dari GitHub..."
             git fetch origin main
             git reset --hard origin/main
-            
-            echo "🔧 [2/4] Menyiapkan hak akses skrip dan direktori..."
+
+            echo "🔧 [2/6] Menyiapkan .env (migrasi aman Desa Babang) & hak akses direktori..."
+            if [ -f .env ]; then
+              sed -i 's/^DB_DATABASE=opensid_bobu/DB_DATABASE=opensid_babang/' .env
+              sed -i 's/^KECAMATAN=Tinangkung Selatan/KECAMATAN=Bulagi Selatan/' .env
+              sed -i 's/^DESA_PILOT=Desa Bobu/DESA_PILOT=Desa Babang/' .env
+              sed -i 's/^SUBDOMAIN_PILOT=bobu\.banggaikep\.go\.id/SUBDOMAIN_PILOT=babang.banggaikep.go.id/' .env
+            else
+              cp .env.docker .env
+            fi
             chmod +x update_from_github.sh deploy_staging.sh || true
-            mkdir -p storage desa/upload desa/config
+            mkdir -p storage/logs storage/framework/cache storage/framework/views storage/framework/sessions desa/upload desa/config
             chmod -R 775 storage desa
-            
-            echo "🐳 [3/4] Menjalankan update kontainer Docker Staging..."
+
+            echo "🐳 [3/6] Menjalankan update kontainer Docker Staging..."
             docker compose -f docker-compose.staging.yml up -d --build
-            
-            echo "📦 [4/4] Menjalankan migrasi database, aktivasi tema, dan pembersihan cache..."
-            docker exec -t opensid_staging_app php artisan migrate --force || true
-            docker exec -t opensid_staging_app php artisan opensid:activate-theme bobu-gov || true
-            docker exec -t opensid_staging_app php artisan optimize:clear || true
-            
-            echo "🎉 Auto-deployment ke VPS 148.230.102.95:8090 Berhasil!"
+            sleep 5
+
+            echo "🗄️ [4/6] Memastikan basis data opensid_babang tersedia & menyalin data lama (jika ada)..."
+            DB_ROOT_PASS=$(grep -E '^DB_ROOT_PASSWORD=' .env 2>/dev/null | cut -d'=' -f2- | tr -d '\r')
+            DB_ROOT_PASS=${DB_ROOT_PASS:-opensid_root_secret}
+            DB_USER=$(grep -E '^DB_USERNAME=' .env 2>/dev/null | cut -d'=' -f2- | tr -d '\r')
+            DB_USER=${DB_USER:-opensid_user}
+
+            docker exec opensid_staging_db mysql -u root -p"${DB_ROOT_PASS}" -e "CREATE DATABASE IF NOT EXISTS \`opensid_babang\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; GRANT ALL PRIVILEGES ON \`opensid_babang\`.* TO '${DB_USER}'@'%'; GRANT ALL PRIVILEGES ON \`opensid_%\`.* TO '${DB_USER}'@'%'; FLUSH PRIVILEGES;" || true
+
+            BABANG_TABLES=$(docker exec opensid_staging_db mysql -N -s -u root -p"${DB_ROOT_PASS}" -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='opensid_babang';" 2>/dev/null || echo "0")
+            BOBU_TABLES=$(docker exec opensid_staging_db mysql -N -s -u root -p"${DB_ROOT_PASS}" -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='opensid_bobu';" 2>/dev/null || echo "0")
+
+            if [ "${BABANG_TABLES:-0}" -eq 0 ] && [ "${BOBU_TABLES:-0}" -gt 0 ]; then
+              echo "📋 Menyalin seluruh tabel & data dari opensid_bobu ke opensid_babang..."
+              docker exec opensid_staging_db sh -c "mysqldump -u root -p'${DB_ROOT_PASS}' --single-transaction --routines --triggers opensid_bobu | mysql -u root -p'${DB_ROOT_PASS}' opensid_babang" || true
+            fi
+
+            echo "📦 [5/6] Menjalankan migrasi database, seeder Desa Babang, Diskominfo, & aktivasi tema babang-gov..."
+            docker exec opensid_staging_app php artisan migrate --force || true
+            docker exec opensid_staging_app php artisan opensid:seed-babang || true
+            docker exec opensid_staging_app php artisan diskominfo:setup-db || true
+            docker exec opensid_staging_app php artisan opensid:activate-theme babang-gov || true
+            docker exec opensid_staging_app php artisan view:clear || true
+            docker exec opensid_staging_app php artisan optimize:clear || true
+
+            echo "🔄 [6/6] Memuat ulang Nginx & PHP-FPM..."
+            docker restart opensid_staging_web opensid_staging_app || true
+
+            echo "🎉 Auto-deployment Desa Babang ke VPS Staging Berhasil!"

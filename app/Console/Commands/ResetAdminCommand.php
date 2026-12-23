@@ -46,9 +46,9 @@ class ResetAdminCommand extends Command
             [
                 'config_id' => $configId,
                 'password'  => $hash,
-                'nama'      => 'Administrator Desa Bobu',
+                'nama'      => 'Administrator Desa Babang',
                 'id_grup'   => 1,
-                'email'     => 'admin@bobu.desa.id',
+                'email'     => 'admin@babang.desa.id',
                 'active'    => 1,
             ]
         );

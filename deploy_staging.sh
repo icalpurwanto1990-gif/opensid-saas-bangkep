@@ -2,7 +2,7 @@
 
 # ==============================================================================
 # SCRIPT DEPLOYMENT OTOMATIS OPENSID SAAS DISKOMINFO KE SERVER VPS STAGING
-# Kabupaten Banggai Kepulauan (Pilot: Desa Bobu) - Port 8090
+# Kabupaten Banggai Kepulauan (Pilot: Desa Babang) - Port 8090
 # IP VPS: 148.230.102.95
 # ==============================================================================
 
@@ -44,7 +44,7 @@ echo "⏳ Menunggu database MariaDB siap menerima koneksi..."
 sleep 10
 
 # Jalankan migrasi basis data secara otomatis jika belum ada tabel
-echo "📦 [6/6] Menjalankan migrasi skema database OpenSID & Pilot Desa Bobu..."
+echo "📦 [6/6] Menjalankan migrasi skema database OpenSID & Pilot Desa Babang..."
 docker exec -t opensid_staging_app php artisan migrate --force || true
 
 echo ""
@@ -53,7 +53,7 @@ echo "==========================================================================
 echo "🌐 Command Center Diskominfo : http://148.230.102.95:8090/index.php/diskominfo"
 echo "🌐 Monitoring Desa SaaS      : http://148.230.102.95:8090/index.php/diskominfo/desa"
 echo "🌐 WebGIS Banggai Kepulauan  : http://148.230.102.95:8090/index.php/diskominfo/gis"
-echo "🌐 Portal Pilot Desa Bobu    : http://148.230.102.95:8090/index.php?desa=bobu"
+echo "🌐 Portal Pilot Desa Babang  : http://148.230.102.95:8090/index.php?desa=babang"
 echo "=============================================================================="
 echo "📋 Status Kontainer Aktif:"
 docker compose -f docker-compose.staging.yml ps

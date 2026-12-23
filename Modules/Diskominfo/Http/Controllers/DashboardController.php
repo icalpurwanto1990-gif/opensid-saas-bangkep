@@ -35,7 +35,7 @@ class DashboardController extends CI_Controller
         $tenants = class_exists(TenantManager::class) ? TenantManager::getRegisteredTenants() : [];
         $pilotTenant = class_exists(TenantManager::class) ? TenantManager::getDefaultPilotTenant() : [];
 
-        // Data statistik demografi pilot desa Bobu vs total kecamatan
+        // Data statistik demografi pilot desa Babang vs total kecamatan
         $demografi = [
             'laki_laki' => 742,
             'perempuan' => 686,
@@ -47,7 +47,7 @@ class DashboardController extends CI_Controller
             'penerima_bpnt' => 96,
         ];
 
-        // Indikator Pelayanan Surat Desa Bobu
+        // Indikator Pelayanan Surat Desa Babang
         $pelayananSurat = [
             ['jenis' => 'Surat Keterangan Domisili', 'jumlah' => 45, 'status' => 'Selesai'],
             ['jenis' => 'Surat Keterangan Usaha (UMKM)', 'jumlah' => 28, 'status' => 'Selesai'],

@@ -16,6 +16,6 @@ Write-Host "====================================================================
 Write-Host "Command Center Diskominfo : http://localhost:8090/index.php/diskominfo" -ForegroundColor White
 Write-Host "Monitoring Desa SaaS      : http://localhost:8090/index.php/diskominfo/desa" -ForegroundColor White
 Write-Host "WebGIS Banggai Kepulauan  : http://localhost:8090/index.php/diskominfo/gis" -ForegroundColor White
-Write-Host "Portal Pilot Desa Bobu    : http://localhost:8090/index.php?desa=bobu" -ForegroundColor White
+Write-Host "Portal Pilot Desa Babang  : http://localhost:8090/index.php?desa=babang" -ForegroundColor White
 Write-Host "Database phpMyAdmin       : http://localhost:8091" -ForegroundColor Yellow
 Write-Host "==============================================================================" -ForegroundColor DarkGray

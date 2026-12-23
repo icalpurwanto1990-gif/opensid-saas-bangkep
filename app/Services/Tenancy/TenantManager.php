@@ -18,8 +18,8 @@ class TenantManager
     /**
      * Resolusi dan tentukan tenant berdasarkan HTTP Request.
      * Mendukung:
-     * 1. Subdomain / Host (contoh: bobu.banggaikep.go.id, bobu.desa.id)
-     * 2. Query param untuk local dev / testing (?desa=bobu atau ?tenant=bobu)
+     * 1. Subdomain / Host (contoh: babang.banggaikep.go.id, babang.desa.id)
+     * 2. Query param untuk local dev / testing (?desa=babang atau ?tenant=babang)
      * 3. Header X-Tenant-Id
      */
     public static function resolveFromRequest(): ?Tenant
@@ -42,21 +42,21 @@ class TenantManager
             $slug = strtolower(trim((string) $_SERVER['HTTP_X_TENANT_ID']));
         }
 
-        // 3. Cek Host / Domain Khusus Desa (contoh: bobu-tinangkungselatan.desa.id)
+        // 3. Cek Host / Domain Khusus Desa (contoh: babang-bulagiselatan.desa.id)
         if (! $slug && isset($_SERVER['HTTP_HOST'])) {
             $rawHost = strtolower($_SERVER['HTTP_HOST']);
             $cleanHost = explode(':', $rawHost)[0];
 
             $domainMap = [
-                'bobu-tinangkungselatan.desa.id' => 'bobu',
-                'bobu.banggaikep.go.id'          => 'bobu',
-                'bobu.desa.id'                   => 'bobu',
+                'babang-bulagiselatan.desa.id' => 'babang',
+                'babang.banggaikep.go.id'      => 'babang',
+                'babang.desa.id'               => 'babang',
             ];
 
             if (isset($domainMap[$cleanHost])) {
                 $slug = $domainMap[$cleanHost];
-            } elseif (str_contains($cleanHost, 'bobu-tinangkungselatan') || str_contains($cleanHost, 'bobu.')) {
-                $slug = 'bobu';
+            } elseif (str_contains($cleanHost, 'babang-bulagiselatan') || str_contains($cleanHost, 'babang.')) {
+                $slug = 'babang';
             } else {
                 $parts = explode('.', $cleanHost);
                 if (str_ends_with($cleanHost, '.desa.id') && str_contains($parts[0], '-')) {
@@ -89,7 +89,7 @@ class TenantManager
             }
         }
 
-        // Default fallback ke Desa Pilot (Desa Bobu) jika dipanggil dalam konteks default Banggai Kepulauan
+        // Default fallback ke Desa Pilot (Desa Babang) jika dipanggil dalam konteks default Banggai Kepulauan
         if (! static::$currentTenant) {
             static::$currentTenant = static::getDefaultPilotTenant();
         }
@@ -165,7 +165,7 @@ class TenantManager
             'kabupaten'        => 'Banggai Kepulauan',
             'provinsi'         => 'Sulawesi Tengah',
             'kode_desa'        => '72.07.xx.xxxx',
-            'kode_pos'         => '94785',
+            'kode_pos'         => '94882',
             'nama_kepala_desa' => 'Kepala Desa ' . ucfirst($cleanSlug),
             'status'           => 'Aktif',
             'versi_opensid'    => '2607.0.1',
@@ -174,8 +174,8 @@ class TenantManager
             'status_server'    => 'Online',
             'terakhir_sync'    => date('Y-m-d H:i:s'),
             'db_name'          => 'opensid_' . $cleanSlug,
-            'lat'              => -1.385200,
-            'lng'              => 123.321400,
+            'lat'              => -1.543200,
+            'lng'              => 122.944500,
         ]);
     }
 
@@ -222,17 +222,17 @@ class TenantManager
         return [
             new Tenant([
                 'id'              => 1,
-                'nama_desa'       => 'Desa Bobu',
-                'slug'            => 'bobu',
-                'subdomain'       => 'bobu.banggaikep.go.id',
-                'custom_domain'   => 'bobu-tinangkungselatan.desa.id',
-                'url_portal'      => 'http://bobu-tinangkungselatan.desa.id:8090',
-                'kecamatan'       => 'Tinangkung Selatan',
+                'nama_desa'       => 'Desa Babang',
+                'slug'            => 'babang',
+                'subdomain'       => 'babang.banggaikep.go.id',
+                'custom_domain'   => 'babang-bulagiselatan.desa.id',
+                'url_portal'      => 'http://babang-bulagiselatan.desa.id:8090',
+                'kecamatan'       => 'Bulagi Selatan',
                 'kabupaten'       => 'Banggai Kepulauan',
                 'provinsi'        => 'Sulawesi Tengah',
-                'kode_desa'       => '72.07.03.2001',
-                'kode_pos'        => '94785',
-                'nama_kepala_desa'=> 'Ilyas M. Tadja',
+                'kode_desa'       => '72.07.09.2015',
+                'kode_pos'        => '94882',
+                'nama_kepala_desa'=> 'Kepala Desa Babang',
                 'status'          => 'Aktif',
                 'tipe_server'     => 'internal_saas',
                 'vendor_name'     => 'Diskominfo Banggai Kepulauan (Cloud)',
@@ -242,7 +242,7 @@ class TenantManager
                 'last_status'     => 'online',
                 'latency_ms'      => 45,
                 'last_ping_at'    => date('Y-m-d H:i:s'),
-                'api_token'       => 'token_bobu_bangkep_2026',
+                'api_token'       => 'token_babang_bangkep_2026',
                 'versi_opensid'   => '2607.0.1 (SaaS)',
                 'total_penduduk'  => 1428,
                 'total_kk'        => 386,
@@ -252,9 +252,9 @@ class TenantManager
                 'bansos_tersalurkan' => 292,
                 'status_server'   => 'Online',
                 'terakhir_sync'   => date('Y-m-d H:i:s'),
-                'db_name'         => 'opensid_bobu',
-                'lat'             => -1.385200,
-                'lng'             => 123.321400,
+                'db_name'         => 'opensid_babang',
+                'lat'             => -1.543200,
+                'lng'             => 122.944500,
             ]),
             new Tenant([
                 'id'              => 2,
@@ -605,7 +605,7 @@ class TenantManager
     }
 
     /**
-     * Tenant default percontohan (Pilot Desa Bobu).
+     * Tenant default percontohan (Pilot Desa Babang).
      */
     public static function getDefaultPilotTenant(): Tenant
     {

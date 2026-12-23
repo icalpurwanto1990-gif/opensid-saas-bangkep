@@ -36,22 +36,22 @@
         <div>
             <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
                 <span class="badge-pill badge-emerald"><i class="fa-solid fa-star"></i> PILOT UTAMA AKTIF</span>
-                <span class="badge-pill badge-cyan">Kecamatan Tinangkung Selatan</span>
+                <span class="badge-pill badge-cyan">Kecamatan {{ $pilotTenant->kecamatan ?? 'Bulagi Selatan' }}</span>
             </div>
             <h3 style="font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 0.3rem;">
                 {{ $pilotTenant->nama_desa }}
             </h3>
             <p style="color: var(--text-muted); font-size: 0.85rem;">
-                Domain Resmi: <a href="http://bobu-tinangkungselatan.desa.id:8090" target="_blank" style="color: var(--accent-cyan); font-weight: 700; text-decoration: none;">bobu-tinangkungselatan.desa.id</a> • 
+                Domain Resmi: <a href="http://babang-bulagiselatan.desa.id:8090" target="_blank" style="color: var(--accent-cyan); font-weight: 700; text-decoration: none;">babang-bulagiselatan.desa.id</a> • 
                 Kode Wilayah: <span style="font-family: 'JetBrains Mono', monospace; color: #fff;">{{ $pilotTenant->kode_desa }}</span> • 
                 Basis Data: <span style="font-family: 'JetBrains Mono', monospace; color: var(--accent-cyan);">{{ $pilotTenant->db_name }}</span>
             </p>
         </div>
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-            <a href="http://bobu-tinangkungselatan.desa.id:8090/index.php/siteman" target="_blank" class="btn-action btn-outline" style="border-color: rgba(0, 229, 255, 0.4);">
-                <i class="fa-solid fa-user-shield"></i> Admin Desa Bobu
+            <a href="http://babang-bulagiselatan.desa.id:8090/index.php/siteman" target="_blank" class="btn-action btn-outline" style="border-color: rgba(0, 229, 255, 0.4);">
+                <i class="fa-solid fa-user-shield"></i> Admin Desa Babang
             </a>
-            <a href="http://bobu-tinangkungselatan.desa.id:8090" target="_blank" class="btn-action btn-cyan">
+            <a href="http://babang-bulagiselatan.desa.id:8090" target="_blank" class="btn-action btn-cyan">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Portal Domain Desa
             </a>
         </div>
@@ -88,10 +88,10 @@
                 <tr>
                     <td style="padding: 1rem;">
                         <strong style="color: #fff; font-size: 0.95rem;">{{ $t->nama_desa }}</strong>
-                        @if($t->slug === 'bobu')
+                        @if($t->slug === 'babang')
                             <span class="badge-pill badge-cyan" style="font-size: 0.65rem; margin-left: 0.3rem;">PILOT</span>
                         @endif
-                        <div style="font-size: 0.75rem; color: var(--text-subtle);">Kades: {{ $t->nama_kepala_desa }}</div>
+                        <div style="font-size: 0.75rem; color: var(--text-subtle);">Kades: {{ $t->nama_kepala_desa ?? ('Kepala ' . $t->nama_desa) }}</div>
                     </td>
                     <td style="padding: 1rem;">{{ $t->kecamatan }}</td>
                     <td style="padding: 1rem;">
@@ -110,19 +110,19 @@
                         </span>
                     </td>
                     <td style="padding: 1rem; font-size: 0.8rem; color: var(--text-muted);">
-                        {{ $t->terakhir_sync }}
+                        {{ $t->terakhir_sync ?? $t->updated_at ?? '-' }}
                     </td>
                     <td style="padding: 1rem;">
                         <span class="badge-pill badge-emerald">
-                            <span class="pulse-dot"></span> {{ $t->status }}
+                            <span class="pulse-dot"></span> {{ $t->status ?? 'Aktif' }}
                         </span>
                     </td>
                     <td style="padding: 1rem;">
                         <div style="display: flex; gap: 0.4rem; align-items: center;">
-                            <a href="{{ base_url('index.php?desa=' . ($t->slug ?? $t['slug'] ?? 'bobu')) }}" target="_blank" class="btn-action btn-cyan" style="font-size: 0.72rem; padding: 0.3rem 0.6rem;">
+                            <a href="{{ base_url('index.php?desa=' . ($t->slug ?? $t['slug'] ?? 'babang')) }}" target="_blank" class="btn-action btn-cyan" style="font-size: 0.72rem; padding: 0.3rem 0.6rem;">
                                 Portal <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
-                            <a href="{{ base_url('index.php/siteman?desa=' . ($t->slug ?? $t['slug'] ?? 'bobu')) }}" target="_blank" class="btn-action btn-outline" style="font-size: 0.72rem; padding: 0.3rem 0.6rem;">
+                            <a href="{{ base_url('index.php/siteman?desa=' . ($t->slug ?? $t['slug'] ?? 'babang')) }}" target="_blank" class="btn-action btn-outline" style="font-size: 0.72rem; padding: 0.3rem 0.6rem;">
                                 Admin <i class="fa-solid fa-user-shield"></i>
                             </a>
                         </div>

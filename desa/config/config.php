@@ -2,12 +2,12 @@
 
 defined('BASEPATH') || exit('No direct script access allowed');
 
-$config['nama_desa']      = 'Desa Bobu';
-$config['kode_desa']      = '72.07.03.2001';
-$config['kecamatan']      = 'Tinangkung Selatan';
+$config['nama_desa']      = 'Desa Babang';
+$config['kode_desa']      = '72.07.09.2015';
+$config['kecamatan']      = 'Bulagi Selatan';
 $config['kabupaten']      = 'Banggai Kepulauan';
 $config['provinsi']       = 'Sulawesi Tengah';
-$config['kode_pos']       = '94785';
+$config['kode_pos']       = '94882';
 $config['demo_mode']      = false;
 
 // Pengecualian CSRF untuk rute Web Admin Diskominfo & Universal API Ingestion

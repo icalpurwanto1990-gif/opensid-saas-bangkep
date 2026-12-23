@@ -11,7 +11,7 @@ services:
       - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
     environment:
       - DB_HOST=db
-      - DB_DATABASE=${DB_DATABASE:-opensid_bobu}
+      - DB_DATABASE=${DB_DATABASE:-opensid_babang}
       - DB_USERNAME=${DB_USERNAME:-opensid_user}
       - DB_PASSWORD=${DB_PASSWORD:-opensid_password}
       - CI_ENV=${CI_ENV:-production}
@@ -43,7 +43,7 @@ services:
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-opensid_root_secret}
-      MYSQL_DATABASE: ${DB_DATABASE:-opensid_bobu}
+      MYSQL_DATABASE: ${DB_DATABASE:-opensid_babang}
       MYSQL_USER: ${DB_USERNAME:-opensid_user}
       MYSQL_PASSWORD: ${DB_PASSWORD:-opensid_password}
     volumes:

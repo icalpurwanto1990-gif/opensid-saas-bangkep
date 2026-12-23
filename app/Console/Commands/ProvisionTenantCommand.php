@@ -17,7 +17,7 @@ class ProvisionTenantCommand extends Command
     protected $signature = 'opensid:provision-tenant 
                             {slug : Slug desa unik (contoh: mansamat)}
                             {--name= : Nama resmi desa (contoh: Mansamat)}
-                            {--kecamatan= : Nama kecamatan (contoh: Tinangkung Selatan)}
+                            {--kecamatan= : Nama kecamatan (contoh: Bulagi Selatan)}
                             {--kodedesa= : Kode wilayah Kemendagri desa}
                             {--kades= : Nama Kepala Desa}';
 
@@ -42,11 +42,11 @@ class ProvisionTenantCommand extends Command
         }
 
         $namaDesa  = $this->option('name') ?: ucfirst($slug);
-        $kecamatan = $this->option('kecamatan') ?: 'Tinangkung Selatan';
-        $kodeDesa  = $this->option('kodedesa') ?: '720703200' . rand(2, 9);
+        $kecamatan = $this->option('kecamatan') ?: 'Bulagi Selatan';
+        $kodeDesa  = $this->option('kodedesa') ?: '720709200' . rand(2, 9);
         $kades     = $this->option('kades') ?: 'Kepala Desa ' . $namaDesa;
         $targetDb  = 'opensid_' . $slug;
-        $sourceDb  = getenv('DB_DATABASE') ?: 'opensid_bobu';
+        $sourceDb  = getenv('DB_DATABASE') ?: 'opensid_babang';
 
         $this->info("🚀 Memulai provisioning Database-per-Tenant untuk: Desa {$namaDesa} (DB: {$targetDb})...");
 
@@ -78,7 +78,7 @@ class ProvisionTenantCommand extends Command
                 $pdo = $pdoRoot;
             }
 
-            // 3. Gandakan struktur tabel dari sourceDb (opensid_bobu)
+            // 3. Gandakan struktur tabel dari sourceDb (opensid_babang)
             $this->info("📋 [2/5] Menyalin struktur tabel dari template ({$sourceDb})...");
             $tablesStmt = $pdo->query("SHOW TABLES FROM `{$sourceDb}`");
             $tables     = $tablesStmt->fetchAll(PDO::FETCH_COLUMN);
@@ -189,7 +189,7 @@ class ProvisionTenantCommand extends Command
                     `nama_kabupaten` = 'Banggai Kepulauan',
                     `nama_propinsi` = 'Sulawesi Tengah',
                     `kode_desa` = :kode_desa,
-                    `kode_pos` = '94785',
+                    `kode_pos` = '94882',
                     `email_desa` = :email,
                     `website` = :website,
                     `nama_kepala_camat` = :kades,
@@ -209,7 +209,7 @@ class ProvisionTenantCommand extends Command
         } else {
             $sql = "INSERT INTO `{$dbName}`.`config` 
                     (`nama_desa`, `nama_kecamatan`, `nama_kabupaten`, `nama_propinsi`, `kode_desa`, `kode_pos`, `email_desa`, `website`, `nama_kepala_camat`, `alamat_kantor`, `app_key`)
-                    VALUES (:nama_desa, :nama_kecamatan, 'Banggai Kepulauan', 'Sulawesi Tengah', :kode_desa, '94785', :email, :website, :kades, :alamat, :app_key)";
+                    VALUES (:nama_desa, :nama_kecamatan, 'Banggai Kepulauan', 'Sulawesi Tengah', :kode_desa, '94882', :email, :website, :kades, :alamat, :app_key)";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':nama_desa'      => $data['nama_desa'],

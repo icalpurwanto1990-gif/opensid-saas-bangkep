@@ -62,14 +62,14 @@
                     <select name="kecamatan" required
                         style="width: 100%; padding: 0.65rem 0.9rem; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; color: #fff; font-size: 0.9rem; outline: none;">
                         <option value="Tinangkung">Tinangkung</option>
-                        <option value="Tinangkung Selatan" selected>Tinangkung Selatan</option>
+                        <option value="Tinangkung Selatan">Tinangkung Selatan</option>
                         <option value="Tinangkung Utara">Tinangkung Utara</option>
                         <option value="Totikum">Totikum</option>
                         <option value="Totikum Selatan">Totikum Selatan</option>
                         <option value="Liang">Liang</option>
                         <option value="Peling Tengah">Peling Tengah</option>
                         <option value="Bulagi">Bulagi</option>
-                        <option value="Bulagi Selatan">Bulagi Selatan</option>
+                        <option value="Bulagi Selatan" selected>Bulagi Selatan</option>
                         <option value="Bulagi Utara">Bulagi Utara</option>
                         <option value="Buko">Buko</option>
                         <option value="Buko Selatan">Buko Selatan</option>
@@ -79,7 +79,7 @@
                     <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #e2e8f0; margin-bottom: 0.4rem;">
                         Kode Kemendagri Wilayah
                     </label>
-                    <input type="text" name="kode_desa" placeholder="Contoh: 72.07.03.2001"
+                    <input type="text" name="kode_desa" placeholder="Contoh: 72.07.09.2015"
                         style="width: 100%; padding: 0.65rem 0.9rem; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; color: #fff; font-size: 0.9rem; outline: none;">
                 </div>
             </div>

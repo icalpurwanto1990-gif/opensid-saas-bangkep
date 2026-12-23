@@ -64,7 +64,7 @@
             WebGIS Spasial Kabupaten Banggai Kepulauan
         </h2>
         <p style="color: var(--text-muted); font-size: 0.88rem;">
-            Pemetaan geografis persebaran desa digital dan simpul data Smart Village (Fokus: Desa Bobu, Tinangkung Selatan).
+            Pemetaan geografis persebaran desa digital dan simpul data Smart Village (Fokus: Desa Babang, Bulagi Selatan).
         </p>
     </div>
     <div style="display: flex; gap: 0.5rem;">
@@ -86,10 +86,10 @@
         </h3>
 
         @foreach($tenants as $t)
-        <div class="village-marker-card {{ $t->slug === 'bobu' ? 'active' : '' }}" onclick="focusVillage({{ $t->lat }}, {{ $t->lng }}, '{{ $t->nama_desa }}')">
+        <div class="village-marker-card {{ $t->slug === 'babang' ? 'active' : '' }}" onclick="focusVillage({{ $t->lat }}, {{ $t->lng }}, '{{ $t->nama_desa }}')">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
                 <strong style="color: #fff; font-size: 0.95rem;">{{ $t->nama_desa }}</strong>
-                @if($t->slug === 'bobu')
+                @if($t->slug === 'babang')
                     <span class="badge-pill badge-emerald" style="font-size: 0.65rem;">PILOT</span>
                 @else
                     <span class="badge-pill badge-blue" style="font-size: 0.65rem;">ONLINE</span>
@@ -109,7 +109,7 @@
                 <i class="fa-solid fa-circle-info"></i> Info Geografis
             </div>
             <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">
-                Kabupaten Banggai Kepulauan terdiri dari gugusan pulau dengan ibukota di Salakan. Desa Bobu terletak strategis di pesisir selatan Kecamatan Tinangkung Selatan.
+                Kabupaten Banggai Kepulauan terdiri dari gugusan pulau dengan ibukota di Salakan. Desa Babang terletak strategis di wilayah pesisir Kecamatan Bulagi Selatan.
             </p>
         </div>
     </div>
@@ -120,8 +120,8 @@
 <!-- Leaflet JS -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-    // Koordinat Pusat Banggai Kepulauan
-    const map = L.map('map-container').setView([-1.385200, 123.321400], 11);
+    // Koordinat Pusat Desa Babang, Bulagi Selatan, Banggai Kepulauan
+    const map = L.map('map-container').setView([-1.543200, 122.944500], 11);
 
     // Dark Tile Layer (CartoDB DarkMatter)
     L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
@@ -141,7 +141,7 @@
             lng: {{ $t->lng }},
             penduduk: "{{ number_format($t->total_penduduk, 0, ',', '.') }}",
             subdomain: "{{ $t->subdomain }}",
-            isPilot: {{ $t->slug === 'bobu' ? 'true' : 'false' }}
+            isPilot: {{ $t->slug === 'babang' ? 'true' : 'false' }}
         },
         @endforeach
     ];

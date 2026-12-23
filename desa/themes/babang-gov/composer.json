@@ -1,0 +1,21 @@
+{
+    "name": "themes/babang-gov",
+    "type": "library",
+    "description": "Tema Modern Government Portal Resmi Desa Babang - Banggai Kepulauan",
+    "homepage": "https://babang-bulagiselatan.desa.id",
+    "version": "1.0.0",
+    "license": "GPL-3.0-or-later",
+    "keywords": [
+        "Themes",
+        "OpenSID",
+        "Babang",
+        "Government",
+        "SPBE"
+    ],
+    "authors": [
+        {
+            "name": "Pemerintah Desa Babang & Tim Pengembang Bangkep",
+            "email": "pemdes@babang-bulagiselatan.desa.id"
+        }
+    ]
+}

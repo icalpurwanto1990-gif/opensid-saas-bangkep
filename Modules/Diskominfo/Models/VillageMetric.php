@@ -21,7 +21,7 @@ class VillageMetric extends Model
             'total_kecamatan' => 12,
             'total_desa'      => 141,
             'desa_terhubung'  => 4,
-            'desa_pilot'      => 'Desa Bobu (Kec. Tinangkung Selatan)',
+            'desa_pilot'      => 'Desa Babang (Kec. Bulagi Selatan)',
             'total_penduduk'  => 6798, // Sampel terintegrasi tahap 1
             'total_kk'        => 1858,
             'total_surat_terbit' => 1240,

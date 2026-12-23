@@ -44,7 +44,7 @@ use App\Console\Commands\ModuleCommand;
 use App\Console\Commands\Modules\MigrationMakeCommand;
 use App\Console\Commands\Modules\SeedMakeCommand;
 use App\Console\Commands\ResetAdminCommand;
-use App\Console\Commands\SeedBobuCommand;
+use App\Console\Commands\SeedBabangCommand;
 use App\Console\Commands\SetupCommand;
 use App\Console\Commands\ViewClearCommand;
 use App\Exceptions\Handler;
@@ -103,7 +103,7 @@ class Kernel implements KernelContract
         SetupCommand::class,
         ViewClearCommand::class,
         DeactivateInactiveAccounts::class,
-        SeedBobuCommand::class,
+        SeedBabangCommand::class,
         ResetAdminCommand::class,
         \App\Console\Commands\ProvisionTenantCommand::class,
         \App\Console\Commands\SyncMetricsCommand::class,

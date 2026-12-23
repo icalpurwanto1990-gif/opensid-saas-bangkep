@@ -21,8 +21,8 @@ $db['default']['port']     = $dbPort;
 $db['default']['dbcollat'] = 'utf8mb4_unicode_ci';
 $db['default']['stricton'] = false;
 
-// Basis data default (Desa Pilot: Bobu)
-$defaultDb = getenv('DB_DATABASE') ?: 'opensid_bobu';
+// Basis data default (Desa Pilot: Babang)
+$defaultDb = getenv('DB_DATABASE') ?: 'opensid_babang';
 $db['default']['database'] = $defaultDb;
 
 // 2. Konfigurasi Koneksi Khusus Diskominfo (Terisolasi dari desa)
@@ -103,15 +103,15 @@ if ($isDiskominfo) {
 
     // Pemetaan Domain Khusus Desa (Custom Domain Mapping Banggai Kepulauan)
     $domainMap = [
-        'bobu-tinangkungselatan.desa.id' => 'bobu',
-        'bobu.banggaikep.go.id'          => 'bobu',
-        'bobu.desa.id'                   => 'bobu',
+        'babang-bulagiselatan.desa.id' => 'babang',
+        'babang.banggaikep.go.id'      => 'babang',
+        'babang.desa.id'               => 'babang',
     ];
 
     if (isset($domainMap[$cleanHost])) {
         $tenantSlug = $domainMap[$cleanHost];
-    } elseif (str_contains($cleanHost, 'bobu-tinangkungselatan') || str_contains($cleanHost, 'bobu.')) {
-        $tenantSlug = 'bobu';
+    } elseif (str_contains($cleanHost, 'babang-bulagiselatan') || str_contains($cleanHost, 'babang.')) {
+        $tenantSlug = 'babang';
     } elseif (! empty($_GET['desa'])) {
         $tenantSlug = strtolower(trim((string) $_GET['desa']));
     } elseif (! empty($_GET['tenant'])) {
@@ -151,7 +151,7 @@ if ($isDiskominfo) {
     }
 
     // 4. Verifikasi dan Tentukan Database Target Desa
-    if ($tenantSlug && $tenantSlug !== 'bobu' && $tenantSlug !== 'diskominfo') {
+    if ($tenantSlug && $tenantSlug !== 'babang' && $tenantSlug !== 'diskominfo') {
         $cleanSlug = preg_replace('/[^a-z0-9_]/', '', $tenantSlug);
         if (! empty($cleanSlug)) {
             $candidateDb = 'opensid_' . $cleanSlug;
@@ -178,7 +178,7 @@ if ($isDiskominfo) {
                     @setcookie('active_tenant_slug', $cleanSlug, time() + (86400 * 30), '/');
                 }
             } else {
-                // Jika database desa belum dibuat, gunakan opensid_bobu secara aman
+                // Jika database desa belum dibuat, gunakan opensid_babang secara aman
                 $db['default']['database'] = $defaultDb;
                 if (session_status() === PHP_SESSION_ACTIVE) {
                     unset($_SESSION['active_tenant_slug']);
@@ -188,13 +188,24 @@ if ($isDiskominfo) {
                 }
             }
         }
-    } elseif ($tenantSlug === 'bobu') {
-        $db['default']['database'] = 'opensid_bobu';
+    } elseif ($tenantSlug === 'babang') {
+        $babangExists = false;
+        try {
+            $testConn = @mysqli_init();
+            if ($testConn && @mysqli_real_connect($testConn, $dbHost, $dbUser, $dbPass, '', $dbPort, null, 0)) {
+                $babangExists = @mysqli_select_db($testConn, 'opensid_babang');
+                @mysqli_close($testConn);
+            }
+        } catch (\Throwable $e) {
+            $babangExists = false;
+        }
+
+        $db['default']['database'] = $babangExists ? 'opensid_babang' : $defaultDb;
         if (session_status() === PHP_SESSION_ACTIVE) {
-            $_SESSION['active_tenant_slug'] = 'bobu';
+            $_SESSION['active_tenant_slug'] = 'babang';
         }
         if (! headers_sent()) {
-            @setcookie('active_tenant_slug', 'bobu', time() + (86400 * 30), '/');
+            @setcookie('active_tenant_slug', 'babang', time() + (86400 * 30), '/');
         }
     }
 }

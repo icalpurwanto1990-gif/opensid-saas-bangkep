@@ -1,7 +1,7 @@
 # 📘 Panduan Lengkap: Menjalankan di Docker Laptop & Deploy ke Server VPS Staging
 
 **Aplikasi**: OpenSID SaaS Multi-Tenant & Diskominfo Command Center  
-**Wilayah**: Kabupaten Banggai Kepulauan (Pilot: Desa Bobu, Kec. Tinangkung Selatan)  
+**Wilayah**: Kabupaten Banggai Kepulauan (Pilot: Desa Babang, Kec. Bulagi Selatan)  
 **Port Bebas Bentrok**: Web App `8090` • phpMyAdmin `8091` • MariaDB `3308`  
 
 ---
@@ -26,7 +26,7 @@
    - **Command Center Diskominfo**: [http://localhost:8090/index.php/diskominfo](http://localhost:8090/index.php/diskominfo)
    - **Manajemen Desa SaaS**: [http://localhost:8090/index.php/diskominfo/desa](http://localhost:8090/index.php/diskominfo/desa)
    - **WebGIS Spasial Bangkep**: [http://localhost:8090/index.php/diskominfo/gis](http://localhost:8090/index.php/diskominfo/gis)
-   - **Portal Desa Bobu**: [http://localhost:8090/index.php?desa=bobu](http://localhost:8090/index.php?desa=bobu)
+   - **Portal Desa Babang**: [http://localhost:8090/index.php?desa=babang](http://localhost:8090/index.php?desa=babang)
    - **phpMyAdmin (Kelola DB)**: [http://localhost:8091](http://localhost:8091) *(User: `root`, Password: `opensid_root_secret`)*
 
 ---
@@ -63,7 +63,7 @@ Setelah proses selesai, aplikasi langsung aktif di port **8090**:
 - **Diskominfo Command Center**: `http://<IP_VPS_ANDA>:8090/index.php/diskominfo`
 - **Monitoring Desa Terintegrasi**: `http://<IP_VPS_ANDA>:8090/index.php/diskominfo/desa`
 - **Peta WebGIS Banggai Kepulauan**: `http://<IP_VPS_ANDA>:8090/index.php/diskominfo/gis`
-- **Portal Percontohan Desa Bobu**: `http://<IP_VPS_ANDA>:8090/index.php?desa=bobu`
+- **Portal Percontohan Desa Babang**: `http://<IP_VPS_ANDA>:8090/index.php?desa=babang`
 
 ---
 
@@ -75,7 +75,7 @@ Anda **tidak perlu repot menginstall MySQL/MariaDB secara manual di VPS**.
 
 Kredensial bawaan yang dibuat otomatis:
 * **Host Database**: `staging_db` *(komunikasi internal antar kontainer)*
-* **Nama Database**: `opensid_bobu`
+* **Nama Database**: `opensid_babang`
 * **Username**: `opensid_user`
 * **Password**: `opensid_password`
 * **Password Root**: `opensid_root_secret`
@@ -110,16 +110,16 @@ Jika di server VPS Anda sudah terpasang MySQL/MariaDB native di luar Docker dan 
    ```
 2. Buat database dan user:
    ```sql
-   CREATE DATABASE opensid_bobu CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE DATABASE opensid_babang CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    CREATE USER 'opensid_user'@'%' IDENTIFIED BY 'opensid_password';
-   GRANT ALL PRIVILEGES ON opensid_bobu.* TO 'opensid_user'@'%';
+   GRANT ALL PRIVILEGES ON opensid_babang.* TO 'opensid_user'@'%';
    FLUSH PRIVILEGES;
    EXIT;
    ```
 3. Ubah file `.env` di folder project VPS:
    ```env
    DB_HOST=172.17.0.1    # IP default gateway host Docker
-   DB_DATABASE=opensid_bobu
+   DB_DATABASE=opensid_babang
    DB_USERNAME=opensid_user
    DB_PASSWORD=opensid_password
    ```
@@ -129,11 +129,11 @@ Jika di server VPS Anda sudah terpasang MySQL/MariaDB native di luar Docker dan 
 ### 4. Cara Backup & Restore Database di VPS
 * **Backup (Dump Database ke file .sql)**:
   ```bash
-  docker exec opensid_staging_db mysqldump -u root -popensid_root_secret opensid_bobu > /var/www/backup_bobu.sql
+  docker exec opensid_staging_db mysqldump -u root -popensid_root_secret opensid_babang > /var/www/backup_babang.sql
   ```
 * **Restore (Import file .sql ke Database)**:
   ```bash
-  cat /var/www/backup_bobu.sql | docker exec -i opensid_staging_db mysql -u root -popensid_root_secret opensid_bobu
+  cat /var/www/backup_babang.sql | docker exec -i opensid_staging_db mysql -u root -popensid_root_secret opensid_babang
   ```
 
 ---

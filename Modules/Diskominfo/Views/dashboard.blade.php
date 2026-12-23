@@ -218,7 +218,7 @@
     <div class="hero-banner">
         <div class="hero-content">
             <div class="pilot-tag">
-                <i class="fa-solid fa-flag-checkered"></i> PILOT PROJECT AKTIF: DESA BOBU
+                <i class="fa-solid fa-flag-checkered"></i> PILOT PROJECT AKTIF: DESA BABANG
             </div>
             <h2>Pusat Komando & Integrasi SaaS Desa Digital</h2>
             <p>
@@ -229,9 +229,9 @@
         </div>
         <div style="text-align: right; z-index: 1;">
             <div style="font-size: 0.8rem; color: var(--text-subtle); margin-bottom: 0.3rem;">Kecamatan Pilot</div>
-            <div style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 0.8rem;">Tinangkung Selatan</div>
-            <a href="{{ base_url('index.php?desa=bobu') }}" target="_blank" class="btn-action btn-cyan">
-                <i class="fa-solid fa-desktop"></i> Akses Portal Desa Bobu
+            <div style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 0.8rem;">Bulagi Selatan</div>
+            <a href="{{ base_url('index.php?desa=babang') }}" target="_blank" class="btn-action btn-cyan">
+                <i class="fa-solid fa-desktop"></i> Akses Portal Desa Babang
             </a>
         </div>
     </div>
@@ -331,7 +331,7 @@
                                 </span>
                             </td>
                             <td>
-                                <a href="{{ base_url('index.php?desa=' . ($t->slug ?? $t['slug'] ?? 'bobu')) }}" target="_blank" class="btn-action btn-outline" style="font-size: 0.75rem; padding: 0.3rem 0.65rem;">
+                                <a href="{{ base_url('index.php?desa=' . ($t->slug ?? $t['slug'] ?? 'babang')) }}" target="_blank" class="btn-action btn-outline" style="font-size: 0.75rem; padding: 0.3rem 0.65rem;">
                                     Buka <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </td>
@@ -342,25 +342,25 @@
             </div>
         </div>
 
-        <!-- Right Column: Detail Pilot Desa Bobu -->
+        <!-- Right Column: Detail Pilot Desa Babang -->
         <div class="glass-card" style="border-color: rgba(0, 229, 255, 0.3);">
             <div class="section-title">
-                <span><i class="fa-solid fa-award" style="color: var(--accent-cyan); margin-right: 0.5rem;"></i> Profil Pilot: Desa Bobu</span>
+                <span><i class="fa-solid fa-award" style="color: var(--accent-cyan); margin-right: 0.5rem;"></i> Profil Pilot: Desa Babang</span>
                 <span class="badge-pill badge-emerald">Terverifikasi</span>
             </div>
 
             <div style="margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-color);">
                 <div style="font-size: 0.8rem; color: var(--text-subtle); margin-bottom: 0.2rem;">Kepala Desa</div>
-                <div style="font-size: 1.05rem; font-weight: 700; color: #fff;">{{ $pilotTenant->nama_kepala_desa }}</div>
+                <div style="font-size: 1.05rem; font-weight: 700; color: #fff;">{{ $pilotTenant->nama_kepala_desa ?? 'Kepala Desa Babang' }}</div>
                 <div style="font-size: 0.78rem; color: var(--accent-cyan); margin-top: 0.2rem;">
-                    Kec. Tinangkung Selatan • Kab. Banggai Kepulauan
+                    Kec. {{ $pilotTenant->kecamatan ?? 'Bulagi Selatan' }} • Kab. Banggai Kepulauan
                 </div>
             </div>
 
             <!-- Demography Breakdown -->
             <div style="margin-bottom: 1.25rem;">
                 <div style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.6rem;">
-                    Distribusi Gender Desa Bobu (1.428 Jiwa)
+                    Distribusi Gender Desa Babang (1.428 Jiwa)
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.2rem;">
                     <span>Laki-Laki: 742</span>
@@ -374,7 +374,7 @@
             <!-- Social Assistance -->
             <div style="margin-bottom: 1.5rem;">
                 <div style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.6rem;">
-                    Penerima Bantuan Sosial di Bobu
+                    Penerima Bantuan Sosial di Babang
                 </div>
                 <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
                     <span class="badge-pill badge-blue">BLT-DD: 112 KPM</span>
@@ -386,10 +386,10 @@
             <!-- Action buttons -->
             <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                 <a href="{{ site_url('diskominfo/gis') }}" class="btn-action btn-outline" style="justify-content: center;">
-                    <i class="fa-solid fa-map"></i> Buka Peta Spasial Desa Bobu
+                    <i class="fa-solid fa-map"></i> Buka Peta Spasial Desa Babang
                 </a>
-                <a href="{{ base_url('index.php?desa=bobu') }}" target="_blank" class="btn-action btn-cyan" style="justify-content: center;">
-                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Masuk ke Sistem Desa Bobu
+                <a href="{{ base_url('index.php?desa=babang') }}" target="_blank" class="btn-action btn-cyan" style="justify-content: center;">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Masuk ke Sistem Desa Babang
                 </a>
             </div>
         </div>
