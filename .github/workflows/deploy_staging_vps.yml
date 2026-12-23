@@ -51,8 +51,12 @@ jobs:
             chmod -R 775 storage desa
 
             echo "🐳 [3/6] Menjalankan update kontainer Docker Staging..."
-            docker compose -f docker-compose.staging.yml up -d --build
-            sleep 5
+            if docker image inspect opensid-saas-app >/dev/null 2>&1; then
+              docker compose -f docker-compose.staging.yml up -d
+            else
+              docker compose -f docker-compose.staging.yml up -d --build
+            fi
+            sleep 3
 
             echo "🗄️ [4/6] Memastikan basis data opensid_babang tersedia & menyalin data lama (jika ada)..."
             DB_ROOT_PASS=$(grep -E '^DB_ROOT_PASSWORD=' .env 2>/dev/null | cut -d'=' -f2- | tr -d '\r')
