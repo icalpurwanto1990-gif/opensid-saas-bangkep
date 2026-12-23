@@ -1,322 +1,584 @@
 /* ==========================================================================
-   TEMA RESMI DESA BABANG — MASTER PROMPT INTEGRATION
-   Platform: OpenSID SaaS Desa Babang, Kec. Bulagi Selatan, Kab. Banggai Kepulauan
-   Typography: Plus Jakarta Sans (Headings Weight: 800 ExtraBold)
-   Color Palette: Clean Warm Canvas (#fdfdfa), Dark Text (#2d3748), Portal Blue (#0d6efd), Gov Green (#10b981)
-   Shapes: Rounded Cards (20px), Capsule/Pill Buttons (rounded-full), Tinted Shadows
+   TEMA PORTAL RESMI DESA BABANG — COASTAL TROPICAL MODERN (v2.0)
+   Wilayah: Desa Babang, Kec. Bulagi Selatan, Kab. Banggai Kepulauan
+   Typography: Playfair Display (Italic Accent) + Plus Jakarta Sans (300–900)
+   Palette: Deep Ocean Navy (#062f3f), Ocean Teal (#0e7490), Lagoon (#14b8a6),
+            Sky Cyan (#7dd3fc), Sunrise Gold (#f5b82e), Crisp Ice (#f0f9ff)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
-
 :root {
-    /* 1. Color Palette Tokens */
-    --babang-canvas:        #fdfdfa;  /* Clean warm canvas background */
-    --babang-surface:       #ffffff;  /* White component surface */
-    --babang-surface-soft:  #f8fafc;  /* Subtle section background */
-    --babang-primary:       #0d6efd;  /* Portal Desa Blue */
-    --babang-primary-hover: #0b5ed7;  /* Primary hover state */
-    --babang-primary-soft:  #eff6ff;  /* Soft primary tint */
-    --babang-accent-green:  #10b981;  /* Government Emerald Green */
-    --babang-green-soft:    #ecfdf5;  /* Soft green background */
-    --babang-dark:          #1a202c;  /* Dark charcoal for footer & header accents */
-    --babang-text:          #2d3748;  /* Primary text color */
-    --babang-text-muted:    #718096;  /* Secondary / muted text */
-    --babang-border:        #edf2f7;  /* Smooth border */
-    --babang-border-dark:   #2d3748;
+    --babang-navy:         #062f3f;
+    --babang-navy-deep:    #041d28;
+    --babang-teal:         #0e7490;
+    --babang-teal-dark:    #0b5d73;
+    --babang-teal-bright:  #14b8a6;
+    --babang-sky:          #7dd3fc;
+    --babang-gold:         #f5b82e;
+    --babang-gold-hover:   #eab308;
+    --babang-emerald:      #059669;
+    --babang-canvas:       #ffffff;
+    --babang-ice:          #f0f9ff;
+    --babang-slate-soft:   #f8fafc;
+    --babang-text:         #1e293b;
+    --babang-text-muted:   #64748b;
+    --babang-border:       #e2e8f0;
 
-    /* 2. Typography */
-    --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-body:    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-sans:    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-    /* 3. Radius Scale (20px Card Standard) */
-    --radius-pill: 9999px;
-    --radius-card: 20px;
-    --radius-sm:   10px;
-
-    /* 4. Tinted Shadow Scale */
-    --shadow-soft:  0 4px 15px -2px rgba(13, 110, 253, 0.04), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
-    --shadow-card:  0 10px 25px -5px rgba(13, 110, 253, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-    --shadow-hover: 0 20px 35px -8px rgba(13, 110, 253, 0.12), 0 10px 15px -5px rgba(0, 0, 0, 0.05);
+    --radius-pill:  9999px;
+    --radius-card:  20px;
+    --shadow-soft:  0 6px 20px -4px rgba(6, 47, 63, 0.07), 0 2px 8px -2px rgba(6, 47, 63, 0.04);
+    --shadow-card:  0 14px 32px -8px rgba(14, 116, 144, 0.12), 0 6px 14px -6px rgba(6, 47, 63, 0.06);
+    --shadow-hover: 0 22px 42px -10px rgba(14, 116, 144, 0.22), 0 10px 20px -6px rgba(6, 47, 63, 0.08);
 }
 
-/* Base Canvas & Global Typography */
+/* Global Base */
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
 body {
-    font-family: var(--font-body);
+    font-family: var(--font-sans);
     background-color: var(--babang-canvas);
     color: var(--babang-text);
-    line-height: 1.6;
+    line-height: 1.65;
     margin: 0;
     padding: 0;
+    top: 0 !important;
     -webkit-font-smoothing: antialiased;
 }
 
+/* Hide Google Translate top iframe bar cleanly */
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+body > .skiptranslate:first-child {
+    display: none !important;
+}
+
 h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-    color: var(--babang-dark);
+    font-family: var(--font-sans);
+    color: var(--babang-navy);
     font-weight: 800;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
     line-height: 1.25;
 }
 
-h1 { font-size: 2.75rem; font-weight: 800; }
-h2 { font-size: 2.15rem; font-weight: 800; }
-h3 { font-size: 1.5rem; font-weight: 800; }
-h4 { font-size: 1.2rem; font-weight: 800; }
-
 a {
-    color: var(--babang-primary);
+    color: var(--babang-teal);
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: all 0.22s ease;
 }
 
 a:hover {
-    color: var(--babang-primary-hover);
+    color: var(--babang-navy);
 }
 
 /* ==========================================================================
-   HEADER & TOPBAR STYLES
+   FLOATING FIXED HEADER WRAPPER (TOP BAR + GLASS NAVBAR)
    ========================================================================== */
-.babang-topbar {
-    background-color: #ffffff;
-    border-bottom: 1px solid var(--babang-border);
-    padding: 8px 0;
-    font-size: 0.75rem;
-    color: var(--babang-text-muted);
-}
-
-.babang-brand-header {
-    background-color: #ffffff;
-    border-bottom: 1px solid var(--babang-border);
-    padding: 16px 0;
-}
-
-.babang-brand-title {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: #1a202c;
-    line-height: 1.15;
-    margin: 0;
-}
-
-.babang-brand-subtitle {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--babang-text-muted);
-}
-
-/* Running Ticker / Marquee */
-.babang-ticker-bar {
-    background-color: #f8fafc;
-    border-bottom: 1px solid var(--babang-border);
-    padding: 8px 0;
-}
-
-.babang-ticker-tag {
-    display: inline-flex;
-    align-items: center;
-    background-color: var(--babang-primary);
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 4px 12px;
-    border-radius: var(--radius-pill);
-    margin-right: 12px;
-    white-space: nowrap;
-    box-shadow: 0 2px 6px rgba(13, 110, 253, 0.3);
-}
-
-/* Navigation Bar */
-.babang-navbar {
-    background-color: #ffffff;
-    border-bottom: 1px solid var(--babang-border);
-    position: sticky;
+.babang-header-wrapper {
+    position: fixed;
     top: 0;
-    z-index: 40;
-    box-shadow: var(--shadow-soft);
+    left: 0;
+    right: 0;
+    z-index: 60;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.babang-nav-item {
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--babang-text);
-    padding: 14px 16px;
+/* 1. Top Utility Bar (Deep Ocean Navy) */
+.babang-topbar {
+    background: linear-gradient(90deg, #052634 0%, #07394d 50%, #062f3f 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 7px 0;
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.babang-info-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    background: var(--babang-gold);
+    color: #062f3f;
+    font-weight: 800;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(245, 184, 46, 0.35);
+}
+
+.babang-marquee-wrap {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.babang-marquee-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+    white-space: nowrap;
+    animation: babangMarquee 28s linear infinite;
+}
+
+.babang-marquee-wrap:hover .babang-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes babangMarquee {
+    0%   { transform: translateX(15%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Language Switcher Pill */
+.babang-lang-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    border-radius: var(--radius-pill);
+    padding: 2px;
+    gap: 2px;
+}
+
+.babang-lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+    background: transparent;
+    border: none;
+    cursor: pointer;
     transition: all 0.2s ease;
-    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+}
+
+.babang-lang-btn.active {
+    background: #ffffff;
+    color: #062f3f;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.babang-lang-btn:hover:not(.active) {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Topbar Quick CTA Buttons */
+.babang-top-glass-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 13px;
+    border-radius: var(--radius-pill);
+    background: rgba(20, 184, 166, 0.22);
+    border: 1px solid rgba(125, 211, 252, 0.45);
+    color: #ffffff !important;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: all 0.22s ease;
+}
+
+.babang-top-glass-btn:hover {
+    background: rgba(20, 184, 166, 0.4);
+    transform: translateY(-1px);
+}
+
+.babang-top-gold-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--babang-gold);
+    color: #062f3f !important;
+    font-size: 0.72rem;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(245, 184, 46, 0.35);
+    transition: all 0.22s ease;
+}
+
+.babang-top-gold-btn:hover {
+    background: var(--babang-gold-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(245, 184, 46, 0.5);
+}
+
+/* 2. Main Navigation Bar (Transparent on Hero -> Frosted Ocean on Scroll/Subpage) */
+.babang-navbar {
+    background: linear-gradient(180deg, rgba(6, 47, 63, 0.58) 0%, rgba(6, 47, 63, 0.08) 100%);
+    padding: 10px 0;
+    transition: all 0.35s ease;
+}
+
+.babang-header-wrapper.header-scrolled .babang-navbar,
+.babang-header-wrapper.header-solid .babang-navbar {
+    background: rgba(6, 47, 63, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px rgba(4, 29, 40, 0.28);
+    border-bottom: 1px solid rgba(125, 211, 252, 0.16);
+    padding: 8px 0;
+}
+
+.babang-brand-badge {
+    display: inline-block;
+    background: var(--babang-gold);
+    color: #062f3f;
+    font-size: 0.58rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1.5px 7px;
+    border-radius: 5px;
+    line-height: 1.4;
+}
+
+.babang-brand-name {
+    font-size: 1.12rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    margin: 2px 0 1px 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.babang-brand-sub {
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: rgba(224, 242, 254, 0.9);
+}
+
+/* Desktop Nav Items */
+.babang-nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.94) !important;
+    padding: 8px 11px;
+    border-bottom: 2.5px solid transparent;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.babang-nav-item i {
+    color: var(--babang-gold);
+    font-size: 0.78rem;
+    opacity: 0.92;
 }
 
 .babang-nav-item:hover,
 .babang-nav-item.active {
-    color: var(--babang-primary);
-    border-bottom-color: var(--babang-primary);
+    color: var(--babang-gold) !important;
+    border-bottom-color: var(--babang-gold);
+}
+
+/* Sub-page Top Offset when header is solid */
+.babang-subpage-offset {
+    padding-top: 112px;
+}
+
+@media (max-width: 1023px) {
+    .babang-subpage-offset {
+        padding-top: 100px;
+    }
 }
 
 /* ==========================================================================
-   BUTTONS (CAPSULE / PILL STANDARD)
+   IMMERSIVE FULL-BLEED TROPICAL HERO SECTION
    ========================================================================== */
+.babang-hero-section {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 148px 0 92px 0;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.babang-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(6, 47, 63, 0.72) 0%,
+        rgba(7, 59, 76, 0.36) 44%,
+        rgba(6, 47, 63, 0.78) 100%
+    );
+    z-index: 1;
+}
+
+.babang-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.babang-hero-glass-pill {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(6, 47, 63, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 6px 18px 6px 7px;
+    border-radius: var(--radius-pill);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    margin-bottom: 20px;
+}
+
+.babang-hero-pill-gold {
+    background: var(--babang-gold);
+    color: #062f3f;
+    font-weight: 900;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 4px 13px;
+    border-radius: var(--radius-pill);
+}
+
+.babang-hero-tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 2.3vw, 1.75rem);
+    color: var(--babang-sky);
+    text-shadow: 0 2px 14px rgba(4, 29, 40, 0.55);
+    margin-bottom: 10px;
+}
+
+.babang-hero-title {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+    text-shadow: 0 8px 28px rgba(4, 29, 40, 0.55);
+    margin: 0 0 20px 0;
+}
+
+.babang-hero-desc {
+    font-size: clamp(0.98rem, 1.35vw, 1.15rem);
+    color: rgba(255, 255, 255, 0.94);
+    line-height: 1.75;
+    max-width: 720px;
+    margin: 0 auto 32px auto;
+    text-shadow: 0 2px 10px rgba(4, 29, 40, 0.5);
+    font-weight: 500;
+}
+
+/* Signature Hero & Section Pill Buttons */
+.btn-babang-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: var(--babang-gold);
+    color: #062f3f !important;
+    font-weight: 800;
+    font-size: 0.9rem;
+    padding: 13px 28px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--babang-gold);
+    box-shadow: 0 10px 24px rgba(245, 184, 46, 0.35);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.btn-babang-gold:hover {
+    background: var(--babang-gold-hover);
+    border-color: var(--babang-gold-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(245, 184, 46, 0.48);
+}
+
+.btn-babang-glass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: rgba(6, 47, 63, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 13px 28px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.btn-babang-glass:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #ffffff;
+    transform: translateY(-3px);
+}
+
 .btn-babang-primary {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    background-color: var(--babang-primary);
+    background: linear-gradient(135deg, var(--babang-teal) 0%, #0b5d73 100%);
     color: #ffffff !important;
     font-weight: 700;
-    font-size: 0.8125rem;
+    font-size: 0.82rem;
     padding: 10px 22px;
     border-radius: var(--radius-pill);
     border: 1px solid transparent;
-    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+    box-shadow: 0 6px 16px rgba(14, 116, 144, 0.26);
     transition: all 0.25s ease;
     cursor: pointer;
 }
 
 .btn-babang-primary:hover {
-    background-color: var(--babang-primary-hover);
+    background: linear-gradient(135deg, #0b5d73 0%, var(--babang-navy) 100%);
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(13, 110, 253, 0.35);
+    box-shadow: 0 10px 22px rgba(14, 116, 144, 0.36);
 }
 
 .btn-babang-green {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    background-color: var(--babang-accent-green);
+    background: linear-gradient(135deg, var(--babang-emerald) 0%, var(--babang-teal-bright) 100%);
     color: #ffffff !important;
     font-weight: 700;
-    font-size: 0.8125rem;
+    font-size: 0.82rem;
     padding: 10px 22px;
     border-radius: var(--radius-pill);
     border: 1px solid transparent;
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
     transition: all 0.25s ease;
     cursor: pointer;
 }
 
 .btn-babang-green:hover {
-    background-color: #059669;
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
+    box-shadow: 0 10px 22px rgba(5, 150, 105, 0.36);
 }
 
 .btn-babang-outline {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    background-color: #ffffff;
-    color: var(--babang-text) !important;
+    background: #ffffff;
+    color: var(--babang-navy) !important;
     font-weight: 700;
-    font-size: 0.8125rem;
+    font-size: 0.82rem;
     padding: 10px 22px;
     border-radius: var(--radius-pill);
-    border: 1.5px solid var(--babang-border);
+    border: 1.5px solid #cbd5e1;
     transition: all 0.25s ease;
     cursor: pointer;
 }
 
 .btn-babang-outline:hover {
-    border-color: var(--babang-primary);
-    color: var(--babang-primary) !important;
+    border-color: var(--babang-teal);
+    color: var(--babang-teal) !important;
+    background: var(--babang-ice);
     transform: translateY(-2px);
-    box-shadow: var(--shadow-soft);
 }
 
 /* ==========================================================================
-   CARDS (20PX ROUNDED STANDARD)
+   SECTION BADGES & HEADINGS
    ========================================================================== */
-.card-babang {
-    background-color: var(--babang-surface);
-    border: 1px solid var(--babang-border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
-    padding: 24px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.card-babang:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-hover);
-    border-color: rgba(13, 110, 253, 0.2);
-}
-
-/* ==========================================================================
-   HERO SECTION
-   ========================================================================== */
-.babang-hero-section {
-    background-color: var(--babang-canvas);
-    padding: 48px 0 32px 0;
-    position: relative;
-    overflow: hidden;
-}
-
-.babang-hero-badge {
+.babang-section-badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    background-color: var(--babang-primary-soft);
-    color: var(--babang-primary);
-    font-size: 0.75rem;
+    gap: 7px;
+    font-size: 0.72rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 6px 16px;
+    letter-spacing: 0.06em;
+    color: var(--babang-teal);
+    background: var(--babang-ice);
+    border: 1px solid #bae6fd;
+    padding: 5px 15px;
     border-radius: var(--radius-pill);
-    border: 1px solid rgba(13, 110, 253, 0.15);
 }
 
-.babang-hero-title {
-    font-size: 2.85rem;
-    font-weight: 800;
-    color: #1a202c;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-}
-
-.babang-hero-title span {
-    color: var(--babang-primary);
-}
-
-.babang-hero-desc {
-    font-size: 1.05rem;
-    color: var(--babang-text-muted);
-    line-height: 1.7;
-    max-width: 600px;
+.babang-section-ice {
+    background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
 }
 
 /* ==========================================================================
-   STATISTIK UTAMA (DASHBOARD WIDGETS - 8 WIDGET GRID)
+   STATISTIK LIVE DESA (FLOATING OVERLAP GRID)
    ========================================================================== */
+.babang-stat-section {
+    margin-top: -44px;
+    position: relative;
+    z-index: 15;
+    padding-bottom: 24px;
+}
+
 .babang-stat-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 14px;
 }
 
 @media (min-width: 768px) {
     .babang-stat-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
     }
 }
 
 .babang-stat-card {
-    background-color: #ffffff;
-    border: 1px solid var(--babang-border);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(226, 232, 240, 0.9);
     border-radius: var(--radius-card);
-    padding: 20px;
-    box-shadow: var(--shadow-soft);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-card);
     display: flex;
     align-items: center;
-    gap: 16px;
-    transition: all 0.25s ease;
+    gap: 15px;
+    transition: all 0.28s ease;
 }
 
 .babang-stat-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-card);
-    border-color: rgba(13, 110, 253, 0.25);
+    transform: translateY(-4px);
+    border-color: var(--babang-teal-bright);
+    box-shadow: var(--shadow-hover);
 }
 
 .babang-stat-icon {
@@ -326,34 +588,79 @@ a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     flex-shrink: 0;
 }
 
 .babang-stat-number {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: #1a202c;
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--babang-navy);
     line-height: 1.1;
-    font-family: var(--font-heading);
 }
 
 .babang-stat-label {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 600;
     color: var(--babang-text-muted);
-    margin-top: 2px;
+    margin-top: 3px;
 }
 
 /* ==========================================================================
-   LAYANAN WARGA CARDS
+   POTENSI UNGGULAN CARDS (3 PERMATA DESA BABANG)
+   ========================================================================== */
+.babang-potensi-card {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--babang-border);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.babang-potensi-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: #7dd3fc;
+}
+
+.babang-potensi-visual {
+    position: relative;
+    height: 190px;
+    display: flex;
+    align-items: flex-end;
+    padding: 18px;
+    overflow: hidden;
+}
+
+.babang-potensi-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6, 47, 63, 0.1) 0%, rgba(6, 47, 63, 0.75) 100%);
+}
+
+.babang-potensi-visual-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ==========================================================================
+   LAYANAN TERINTEGRASI CARDS
    ========================================================================== */
 .babang-service-card {
-    background-color: #ffffff;
+    background: #ffffff;
     border: 1px solid var(--babang-border);
     border-radius: var(--radius-card);
     padding: 24px;
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--shadow-soft);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -361,17 +668,17 @@ a:hover {
 }
 
 .babang-service-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
     box-shadow: var(--shadow-hover);
-    border-color: rgba(13, 110, 253, 0.3);
+    border-color: rgba(14, 116, 144, 0.35);
 }
 
 .babang-service-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    background-color: var(--babang-primary-soft);
-    color: var(--babang-primary);
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--babang-ice);
+    color: var(--babang-teal);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -380,36 +687,187 @@ a:hover {
 }
 
 .babang-service-title {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     font-weight: 800;
-    color: #1a202c;
+    color: var(--babang-navy);
     margin-bottom: 8px;
 }
 
 .babang-service-desc {
-    font-size: 0.8125rem;
+    font-size: 0.82rem;
     color: var(--babang-text-muted);
-    line-height: 1.6;
-    margin-bottom: 16px;
+    line-height: 1.62;
+    margin-bottom: 18px;
 }
 
 /* ==========================================================================
-   FOOTER (KOMPREHENSIF 4 KOLOM)
+   FLOATING VISITOR COUNTER (BOTTOM-LEFT) & ACCESSIBILITY WIDGET (BOTTOM-RIGHT)
    ========================================================================== */
+.babang-floating-visitor {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    z-index: 55;
+}
+
+.babang-visitor-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    background: rgba(10, 82, 106, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #ffffff;
+    border: 1px solid rgba(125, 211, 252, 0.38);
+    border-radius: var(--radius-pill);
+    padding: 9px 16px;
+    box-shadow: 0 12px 28px rgba(4, 29, 40, 0.35);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.babang-visitor-pill:hover {
+    background: rgba(6, 47, 63, 0.98);
+    transform: translateY(-2px);
+}
+
+.babang-visitor-popover {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 0;
+    width: 245px;
+    background: #ffffff;
+    color: var(--babang-text);
+    border: 1px solid var(--babang-border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 18px 36px rgba(6, 47, 63, 0.22);
+    display: none;
+}
+
+.babang-visitor-popover.open {
+    display: block;
+}
+
+.babang-floating-a11y {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 55;
+}
+
+.babang-a11y-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0e7490 0%, #062f3f 100%);
+    color: #ffffff;
+    border: 2px solid rgba(125, 211, 252, 0.55);
+    box-shadow: 0 10px 26px rgba(6, 47, 63, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.babang-a11y-btn:hover {
+    transform: scale(1.08);
+    border-color: var(--babang-gold);
+}
+
+.babang-a11y-panel {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    right: 0;
+    width: 265px;
+    background: #ffffff;
+    border: 1px solid var(--babang-border);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 20px 44px rgba(6, 47, 63, 0.26);
+    display: none;
+}
+
+.babang-a11y-panel.open {
+    display: block;
+}
+
+.babang-a11y-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--babang-border);
+    background: #f8fafc;
+    color: var(--babang-navy);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.babang-a11y-opt:hover,
+.babang-a11y-opt.active {
+    background: var(--babang-ice);
+    border-color: var(--babang-teal);
+    color: var(--babang-teal);
+}
+
+/* Accessibility Mode Classes */
+html.a11y-grayscale {
+    filter: grayscale(100%);
+}
+
+body.a11y-high-contrast {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+}
+
+body.a11y-high-contrast section,
+body.a11y-high-contrast .babang-stat-card,
+body.a11y-high-contrast .babang-service-card,
+body.a11y-high-contrast .babang-potensi-card {
+    background: #0b0b0b !important;
+    color: #ffffff !important;
+    border-color: #f5b82e !important;
+}
+
+body.a11y-underline-links a {
+    text-decoration: underline !important;
+}
+
+/* ==========================================================================
+   DEEP OCEAN WAVE FOOTER
+   ========================================================================== */
+.babang-footer-wave {
+    line-height: 0;
+    overflow: hidden;
+    margin-bottom: -1px;
+}
+
+.babang-footer-wave svg {
+    display: block;
+    width: 100%;
+    height: 54px;
+}
+
 .babang-footer {
-    background-color: #1a202c;
+    background: linear-gradient(180deg, #062f3f 0%, #041d28 100%);
     color: #cbd5e1;
-    padding-top: 64px;
-    padding-bottom: 32px;
+    padding-top: 48px;
+    padding-bottom: 34px;
     margin-top: auto;
-    border-top: 4px solid var(--babang-primary);
 }
 
 .babang-footer h4 {
     color: #ffffff;
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 800;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     position: relative;
     padding-bottom: 10px;
 }
@@ -419,9 +877,9 @@ a:hover {
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 32px;
+    width: 36px;
     height: 3px;
-    background-color: var(--babang-primary);
+    background: var(--babang-gold);
     border-radius: var(--radius-pill);
 }
 
@@ -431,13 +889,13 @@ a:hover {
 }
 
 .babang-footer a:hover {
-    color: #ffffff;
+    color: var(--babang-gold);
 }
 
 .babang-footer-bottom {
-    border-top: 1px solid #2d3748;
-    padding-top: 24px;
-    margin-top: 48px;
-    font-size: 0.75rem;
+    border-top: 1px solid rgba(125, 211, 252, 0.14);
+    padding-top: 22px;
+    margin-top: 42px;
+    font-size: 0.76rem;
     color: #94a3b8;
 }

@@ -1,5 +1,8 @@
 @php
-    $themeVersion = 'v1.3.0';
+    $themeVersion = 'v2.0.0';
+    $seg1 = request()->segment(1);
+    $seg2 = request()->segment(2);
+    $isHomePage = empty($cari) && (empty($seg1) || in_array($seg1, ['index.php', 'first', 'home'])) && empty($seg2);
 @endphp
 <!DOCTYPE html>
 <html lang="id">
@@ -14,18 +17,23 @@
     @stack('styles')
 </head>
 
-<body class="bg-[#fdfdfa] text-[#2d3748] antialiased flex flex-col min-h-screen selection:bg-[#0d6efd] selection:text-white font-['Plus_Jakarta_Sans',sans-serif]">
+<body class="bg-white text-[#1e293b] antialiased flex flex-col min-h-screen selection:bg-[#0e7490] selection:text-white font-['Plus_Jakarta_Sans',sans-serif]">
+    <div id="google_translate_element" class="hidden" aria-hidden="true"></div>
     @include('theme::commons.loading_screen')
-    @include('theme::commons.header')
+    @include('theme::commons.header', ['isHomePage' => $isHomePage])
 
-    <div class="flex-grow">
+    <div class="flex-grow {{ $isHomePage ? '' : 'babang-subpage-offset' }}">
         @yield('layout')
     </div>
 
     @include('theme::commons.footer')
+    @include('theme::commons.floating_widgets')
 
     <script src="{{ theme_asset('js/script.min.js') }}&{{ $themeVersion }}"></script>
     <script src="{{ theme_asset('js/babang-gov.js', ['themeVersion' => $themeVersion]) }}"></script>
+    @if (cek_koneksi_internet())
+        <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
+    @endif
     <script type="text/javascript">
         function formatRupiah(angka, prefix = 'Rp ') {
             var number_string = angka.toString().replace(/[^,\d]/g, ''),
