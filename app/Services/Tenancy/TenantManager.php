@@ -57,7 +57,7 @@ class TenantManager
                 $slug = $domainMap[$cleanHost];
             } elseif (str_contains($cleanHost, 'babang-bulagiselatan') || str_contains($cleanHost, 'babang.')) {
                 $slug = 'babang';
-            } else {
+            } elseif (! filter_var($cleanHost, FILTER_VALIDATE_IP)) {
                 $parts = explode('.', $cleanHost);
                 if (str_ends_with($cleanHost, '.desa.id') && str_contains($parts[0], '-')) {
                     $slug = explode('-', $parts[0])[0];

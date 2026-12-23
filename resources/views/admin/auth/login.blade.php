@@ -8,6 +8,14 @@
 
 @section('content')
     <form id="validasi" class="login-form" action="{{ $form_action }}" method="post">
+        @php
+            $ci = get_instance();
+            $csrfName = isset($ci->security) ? $ci->security->get_csrf_token_name() : 'sidcsrf';
+            $csrfHash = isset($ci->security) ? $ci->security->get_csrf_hash() : '';
+        @endphp
+        @if ($csrfHash)
+            <input type="hidden" name="{{ $csrfName }}" value="{{ $csrfHash }}">
+        @endif
         <div class="form-group">
             <input
                 name="username"

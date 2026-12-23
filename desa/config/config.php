@@ -10,6 +10,9 @@ $config['provinsi']       = 'Sulawesi Tengah';
 $config['kode_pos']       = '94882';
 $config['demo_mode']      = false;
 
+// Pertahankan token CSRF selama sesi agar multi-tab (Command Center + Admin Desa) tidak memicu Error 403
+$config['csrf_regenerate'] = false;
+
 // Pengecualian CSRF untuk rute Web Admin Diskominfo & Universal API Ingestion
 $config['csrf_exclude_uris'] = [
     'api.*+',

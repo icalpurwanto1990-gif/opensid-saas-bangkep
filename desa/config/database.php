@@ -118,7 +118,7 @@ if ($isDiskominfo) {
         $tenantSlug = strtolower(trim((string) $_GET['tenant']));
     } elseif (isset($_SERVER['HTTP_X_TENANT_ID'])) {
         $tenantSlug = strtolower(trim((string) $_SERVER['HTTP_X_TENANT_ID']));
-    } elseif (! empty($cleanHost)) {
+    } elseif (! empty($cleanHost) && ! filter_var($cleanHost, FILTER_VALIDATE_IP)) {
         $hostParts = explode('.', $cleanHost);
         // Pola 1: {desa}-{kecamatan}.desa.id -> ambil slug desa di depan strip
         if (str_ends_with($cleanHost, '.desa.id') && str_contains($hostParts[0], '-')) {
