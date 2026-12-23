@@ -101,7 +101,7 @@
                             @yield('content')
 
                             <div class="login-footer-bottom">
-                                <a href="https://github.com/OpenSID/OpenSID" class="content-color-secondary" rel="noopener noreferrer" target="_blank">OpenSID v<?= AmbilVersi() ?></a>
+                                <a href="<?= config_item('brand_url') ?: site_url('/') ?>" class="content-color-secondary" rel="noopener noreferrer" target="_blank">Layanan Mandiri <?= config_item('nama_aplikasi') ?: 'Desa Babang' ?></a>
                             </div>
                         </div>
                     </div>

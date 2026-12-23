@@ -10,6 +10,13 @@ $config['provinsi']       = 'Sulawesi Tengah';
 $config['kode_pos']       = '94882';
 $config['demo_mode']      = false;
 
+// Identitas Brand Resmi Platform (White-Label Desa Babang)
+$config['nama_aplikasi']  = 'Desa Babang';
+$config['brand_short']    = 'DBB';
+$config['nama_lembaga']   = 'Pemerintah Desa Babang';
+$config['brand_tagline']  = 'Portal Resmi & Sistem Informasi Pemerintah Desa Babang';
+$config['brand_url']      = 'https://babang-bulagiselatan.desa.id';
+
 // Pertahankan token CSRF selama sesi agar multi-tab (Command Center + Admin Desa) tidak memicu Error 403
 $config['csrf_regenerate'] = false;
 

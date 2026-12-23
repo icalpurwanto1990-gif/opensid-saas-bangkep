@@ -1,14 +1,14 @@
 {
     "name": "themes/babang-gov",
     "type": "library",
-    "description": "Tema Modern Government Portal Resmi Desa Babang - Banggai Kepulauan",
+    "description": "Tema Portal Resmi Pemerintah Desa Babang - Kec. Bulagi Selatan, Kab. Banggai Kepulauan",
     "homepage": "https://babang-bulagiselatan.desa.id",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "GPL-3.0-or-later",
     "keywords": [
         "Themes",
-        "OpenSID",
-        "Babang",
+        "Desa Babang",
+        "Bulagi Selatan",
         "Government",
         "SPBE"
     ],

@@ -1,7 +1,7 @@
 <header class="main-header">
     <a href="{{ ci_route('/') }}" target="_blank" class="logo">
-        <span class="logo-mini"><b>SID</b></span>
-        <span class="logo-lg"><b>OpenSID</b></span>
+        <span class="logo-mini"><b>{{ config_item('brand_short') ?: 'DBB' }}</b></span>
+        <span class="logo-lg"><b>{{ config_item('nama_aplikasi') ?: 'Desa Babang' }}</b></span>
     </a>
 
     <nav class="navbar navbar-static-top">

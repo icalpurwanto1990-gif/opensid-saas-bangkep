@@ -1,4 +1,4 @@
-﻿# ==============================================================================
+# ==============================================================================
 # SCRIPT SATU PINTU: OTOMATIS COMMIT, PUSH KE GITHUB & TRIGGER DEPLOY VPS
 # Proyek: OpenSID SaaS & Diskominfo Command Center Banggai Kepulauan
 # ==============================================================================

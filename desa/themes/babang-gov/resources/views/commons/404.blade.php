@@ -54,6 +54,6 @@
     <div class="error_page_content mt-5">
         <h1>PEMBERITAHUAN</h1>
         <h3>{{ $judulPesan ?: 'Menu Belum Aktif' }}</h3>
-        <p class="wow fadeInLeftBig">{!! $isiPesan ?: "Ikut Panduan berikut untuk mengaktifkan Menu Dinamis <br> <a href='https://panduan.opendesa.id/opensid/halaman-administrasi/admin-web/menu' target='_blank'>Link Panduan</a>" !!}</p>
+        <p class="wow fadeInLeftBig">{!! $isiPesan ?: "Halaman atau menu yang Anda tuju belum diaktifkan oleh Administrator Pemerintah Desa Babang. <br> <a href='" . site_url('/') . "'>Kembali ke Beranda Desa Babang</a>" !!}</p>
     </div>
 </main>

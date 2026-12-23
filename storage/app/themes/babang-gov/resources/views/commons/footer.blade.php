@@ -134,9 +134,9 @@
                 &copy; {{ date('Y') }} Pemerintah Desa {{ ucwords($namaDesa) }}. Hak cipta dilindungi undang-undang.
             </div>
             <div class="flex items-center gap-3 text-xs">
-                <span>Tema: <strong class="text-white">Desa Babang Government</strong></span>
+                <span>Portal Resmi: <strong class="text-white">Desa Babang</strong></span>
                 <span class="text-slate-600">|</span>
-                <span>Didukung oleh <strong class="text-[#0d6efd]">OpenSID SaaS & Diskominfo Bangkep</strong></span>
+                <span>Didukung oleh <strong class="text-[#0d6efd]">Pemerintah Desa Babang &amp; Diskominfo Bangkep</strong></span>
             </div>
         </div>
     </div>

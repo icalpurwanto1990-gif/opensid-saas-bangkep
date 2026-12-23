@@ -70,7 +70,7 @@
                             </div>
                             <div>
                                 <h4 class="text-base font-extrabold text-[#1a202c]">Keterbukaan Informasi Pengelolaan Dana Desa</h4>
-                                <p class="text-xs text-slate-500 mt-1">Data realisasi pelaksanaan anggaran pendapatan dan belanja desa dikelola secara profesional melalui Sistem Keuangan Desa (Siskeudes) & modul keuangan OpenSID.</p>
+                                <p class="text-xs text-slate-500 mt-1">Data realisasi pelaksanaan anggaran pendapatan dan belanja desa dikelola secara transparan melalui Sistem Keuangan Desa (Siskeudes) dan Portal Informasi Desa Babang.</p>
                             </div>
                         </div>
                     @endif

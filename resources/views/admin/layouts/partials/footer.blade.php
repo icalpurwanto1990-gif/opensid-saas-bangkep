@@ -1,7 +1,6 @@
 <footer class="main-footer">
     <div class="pull-right hidden-xs">
-        <b>Versi</b> {{ AmbilVersi() }}
+        <b>Kec. Bulagi Selatan</b> • Kab. Banggai Kepulauan
     </div>
-    <strong>Aplikasi <a href="https://github.com/OpenSID/OpenSID" target="_blank">
-            <?= config_item('nama_aplikasi') ?></a>, dikembangkan oleh <a href="<?= config_item('fb_opendesa') ?>" target="_blank">Komunitas <?= config_item('nama_aplikasi') ?></a>.</strong>
+    <strong>Sistem Informasi <a href="{{ config_item('brand_url') ?: site_url('/') }}" target="_blank">{{ config_item('nama_aplikasi') ?: 'Desa Babang' }}</a> — {{ config_item('nama_lembaga') ?: 'Pemerintah Desa Babang' }}.</strong>
 </footer>

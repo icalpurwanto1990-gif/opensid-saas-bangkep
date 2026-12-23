@@ -11,7 +11,7 @@
                 'prefix' => 'fab',
             ],
             [
-                'url' => 'http://twitter.com/share?text=' . rawurlencode($title) . '&url=' . $url . '&via=opensid',
+                'url' => 'http://twitter.com/share?text=' . rawurlencode($title) . '&url=' . $url,
                 'icon' => 'fa-twitter',
                 'color' => 'bg-sky-500',
                 'prefix' => 'fab',

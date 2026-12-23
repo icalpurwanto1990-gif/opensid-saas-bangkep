@@ -48,6 +48,9 @@ class SeedBabangCommand extends Command
         // 5. Dusun / Wilayah Administratif (Tabel: tweb_wilayah)
         $this->seedWilayah();
 
+        // 5b. Sinkronisasi Brand Title pada tabel setting_aplikasi
+        $this->seedBrandSettings();
+
         // 6. Reset & Refresh Cache + Aktivasi Tema babang-gov
         $this->flushCache();
 
@@ -287,6 +290,32 @@ class SeedBabangCommand extends Command
             }
 
             $this->info('✅ [5/5] Wilayah administratif 3 Dusun Desa Babang siap.');
+        }
+    }
+
+    /**
+     * Sinkronisasi judul brand (login_title, admin_title, website_title) pada setting_aplikasi.
+     */
+    protected function seedBrandSettings(): void
+    {
+        if (Schema::hasTable('setting_aplikasi')) {
+            $brandDefaults = [
+                'login_title'   => 'Portal Admin',
+                'admin_title'   => 'Sistem Informasi',
+                'website_title' => 'Website Resmi',
+            ];
+
+            foreach ($brandDefaults as $key => $targetVal) {
+                $row = DB::table('setting_aplikasi')->where('key', $key)->first();
+                if ($row) {
+                    $curVal = trim((string) ($row->value ?? ''));
+                    if ($curVal === '' || stripos($curVal, 'opensid') !== false || (bool) $this->option('force')) {
+                        DB::table('setting_aplikasi')->where('key', $key)->update(['value' => $targetVal]);
+                    }
+                }
+            }
+
+            $this->info('✅ [5b] Pengaturan judul brand Desa Babang pada setting_aplikasi tersinkronisasi.');
         }
     }
 

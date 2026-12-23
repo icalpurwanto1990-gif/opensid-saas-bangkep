@@ -28,7 +28,7 @@ fi
 
 mkdir -p storage/logs storage/framework/cache storage/framework/views storage/framework/sessions desa/upload desa/config
 chmod -R 777 storage desa
-chmod +x update_from_github.sh deploy_staging.sh || true
+chmod +x update_from_github.sh deploy_staging.sh scripts/setup_domain_babang.sh || true
 
 # Pastikan desa/config/database.php dan app_key tersedia
 if [ ! -f "desa/config/database.php" ]; then
@@ -90,16 +90,22 @@ SET url_portal = REPLACE(url_portal, ':8090', ':8091')
 WHERE url_portal LIKE '%:8090%';
 " 2>/dev/null || true
 
-# Sinkronisasi langsung SQL untuk opensid_babang.config (jika masih bernama Bobu)
+# Sinkronisasi langsung SQL untuk opensid_babang.config & brand title (setting_aplikasi)
 docker exec opensid_staging_db mysql -u root -p"${DB_ROOT_PASS}" -e "
 UPDATE \`opensid_babang\`.\`config\`
 SET nama_desa='Babang', kode_desa='7207092015', kode_desa_bps='7207092015',
     nama_kecamatan='Bulagi Selatan', kode_kecamatan='720709', kode_pos='94882',
     email_desa='pemdes@babang-bulagiselatan.desa.id',
-    website='http://babang-bulagiselatan.desa.id:8091',
+    website='https://babang-bulagiselatan.desa.id',
     alamat_kantor='Jl. Trans Bulagi Selatan, Desa Babang, Kec. Bulagi Selatan',
     lat=-1.543200, lng=122.944500
 WHERE LOWER(COALESCE(nama_desa, '')) LIKE '%bobu%' OR COALESCE(nama_desa, '') = '';
+UPDATE \`opensid_babang\`.\`setting_aplikasi\`
+SET value='Portal Admin'
+WHERE \`key\`='login_title' AND (LOWER(COALESCE(value, '')) LIKE '%opensid%' OR COALESCE(value, '') = '');
+UPDATE \`opensid_babang\`.\`setting_aplikasi\`
+SET value='Sistem Informasi'
+WHERE \`key\`='admin_title' AND (LOWER(COALESCE(value, '')) LIKE '%opensid%' OR COALESCE(value, '') = '');
 " 2>/dev/null || true
 
 echo "📦 [5/5] Menjalankan pembaruan data Desa Babang, Diskominfo, tema babang-gov & pembersihan cache..."
@@ -114,6 +120,7 @@ docker exec -u www-data opensid_staging_app php artisan optimize:clear || true
 docker exec opensid_staging_app chown -R www-data:www-data /var/www/html/storage /var/www/html/desa || true
 docker exec opensid_staging_app chmod -R 777 /var/www/html/storage /var/www/html/desa || true
 docker restart opensid_staging_web opensid_staging_app
+bash scripts/setup_domain_babang.sh || true
 
 echo ""
 echo "🎉 PEMBARUAN DESA BABANG DARI GITHUB BERHASIL DITERAPKAN DI VPS!"

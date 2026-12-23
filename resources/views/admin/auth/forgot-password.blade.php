@@ -6,8 +6,7 @@
         <div class="alert alert-warning mt-4 text-left">
             <h5 class="mb-3"><strong>Tautan lupa password tidak dapat digunakan karena email atau telegram belum diatur di sistem.</strong></h5>
             <p>
-                Jika Anda mempunyai akses ke server, ikuti petunjuk <a href="https://panduan.opendesa.id/opensid/halaman-administrasi#siteman" target="_blank">Panduan Lupa Sandi</a>.
-                <br><br>Jika tidak mempunyai akses ke server, Anda perlu menghubungi pihak yang mengelola server. Apabila pelanggan SiapPakai atau Pengguna Diskomino yang PKS dengan OpenDesa, dapat menghubungi DevOps OpenDesa untuk dibantu.
+                Silakan hubungi Administrator Sistem Pemerintah Desa Babang atau Tim Pengelola Server Diskominfo Kabupaten Banggai Kepulauan untuk bantuan pemulihan kata sandi akun Anda.
             </p>
         </div>
     @else

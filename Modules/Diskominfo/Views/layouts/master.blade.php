@@ -340,7 +340,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div>
-            © 2026 Dinas Komunikasi dan Informatika Kabupaten Banggai Kepulauan. Sistem Terpadu SaaS OpenSID.
+            © 2026 Dinas Komunikasi dan Informatika Kabupaten Banggai Kepulauan. Sistem Informasi Desa Terpadu.
         </div>
         <div>
             Pilot Project: <strong>Desa Babang</strong> (Kec. Bulagi Selatan) • Versi 2607.0.1 Enterprise

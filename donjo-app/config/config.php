@@ -611,8 +611,11 @@ $config['proxy_ips'] = '';
 | - Youtube OpenDesa
 |
 */
-$config['nama_aplikasi']  = 'OpenSID';
-$config['nama_lembaga']   = 'OpenDesa';
+$config['nama_aplikasi']  = 'Desa Babang';
+$config['brand_short']    = 'DBB';
+$config['nama_lembaga']   = 'Pemerintah Desa Babang';
+$config['brand_tagline']  = 'Portal Resmi & Sistem Informasi Pemerintah Desa Babang';
+$config['brand_url']      = 'https://babang-bulagiselatan.desa.id';
 $config['fb_opendesa']    = 'https://www.facebook.com/groups/komunitasopendesa';
 $config['tg_opendesa']    = 'https://t.me/komunitasopensidstop';
 $config['tg_kontributor'] = 'https://t.me/+mi5ydVtVfmw0YWY1';

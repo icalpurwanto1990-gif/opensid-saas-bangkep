@@ -46,7 +46,7 @@ jobs:
             if command -v ufw >/dev/null 2>&1; then
               ufw allow 8091/tcp || true
             fi
-            chmod +x update_from_github.sh deploy_staging.sh || true
+            chmod +x update_from_github.sh deploy_staging.sh scripts/setup_domain_babang.sh || true
             mkdir -p storage/logs storage/framework/cache storage/framework/views storage/framework/sessions desa/upload desa/config
             chmod -R 775 storage desa
 
@@ -95,10 +95,16 @@ jobs:
             SET nama_desa='Babang', kode_desa='7207092015', kode_desa_bps='7207092015',
                 nama_kecamatan='Bulagi Selatan', kode_kecamatan='720709', kode_pos='94882',
                 email_desa='pemdes@babang-bulagiselatan.desa.id',
-                website='http://babang-bulagiselatan.desa.id:8091',
+                website='https://babang-bulagiselatan.desa.id',
                 alamat_kantor='Jl. Trans Bulagi Selatan, Desa Babang, Kec. Bulagi Selatan',
                 lat=-1.543200, lng=122.944500
             WHERE LOWER(COALESCE(nama_desa, '')) LIKE '%bobu%' OR COALESCE(nama_desa, '') = '';
+            UPDATE \`opensid_babang\`.\`setting_aplikasi\`
+            SET value='Portal Admin'
+            WHERE \`key\`='login_title' AND (LOWER(COALESCE(value, '')) LIKE '%opensid%' OR COALESCE(value, '') = '');
+            UPDATE \`opensid_babang\`.\`setting_aplikasi\`
+            SET value='Sistem Informasi'
+            WHERE \`key\`='admin_title' AND (LOWER(COALESCE(value, '')) LIKE '%opensid%' OR COALESCE(value, '') = '');
             " 2>/dev/null || true
 
             echo "📦 [5/6] Menjalankan migrasi database, seeder Desa Babang, Diskominfo, & aktivasi tema babang-gov..."
@@ -113,7 +119,8 @@ jobs:
             docker exec opensid_staging_app chown -R www-data:www-data /var/www/html/storage /var/www/html/desa || true
             docker exec opensid_staging_app chmod -R 777 /var/www/html/storage /var/www/html/desa || true
 
-            echo "🔄 [6/6] Memuat ulang Nginx & PHP-FPM..."
+            echo "🔄 [6/6] Memuat ulang Nginx & PHP-FPM serta menyiapkan vhost domain babang-bulagiselatan.desa.id..."
             docker restart opensid_staging_web opensid_staging_app || true
+            bash scripts/setup_domain_babang.sh || true
 
-            echo "🎉 Auto-deployment Desa Babang ke VPS Staging (Port 8091) Berhasil!"
+            echo "🎉 Auto-deployment Brand Desa Babang & Persiapan Domain babang-bulagiselatan.desa.id Berhasil!"

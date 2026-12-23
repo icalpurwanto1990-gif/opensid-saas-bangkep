@@ -48,9 +48,10 @@ class TenantManager
             $cleanHost = explode(':', $rawHost)[0];
 
             $domainMap = [
-                'babang-bulagiselatan.desa.id' => 'babang',
-                'babang.banggaikep.go.id'      => 'babang',
-                'babang.desa.id'               => 'babang',
+                'babang-bulagiselatan.desa.id'     => 'babang',
+                'www.babang-bulagiselatan.desa.id' => 'babang',
+                'babang.banggaikep.go.id'          => 'babang',
+                'babang.desa.id'                   => 'babang',
             ];
 
             if (isset($domainMap[$cleanHost])) {

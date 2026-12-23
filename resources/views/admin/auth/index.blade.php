@@ -69,7 +69,7 @@
                             @yield('content')
 
                             <hr style="margin-top: 5px; margin-bottom: 5px;" />
-                            <div class="login-footer-bottom"><a href="https://github.com/OpenSID/OpenSID" target="_blank">OpenSID</a> v{{ AmbilVersi() }}</div>
+                            <div class="login-footer-bottom"><a href="{{ config_item('brand_url') ?: site_url('/') }}" target="_blank">{{ config_item('nama_aplikasi') ?: 'Desa Babang' }}</a> • {{ config_item('nama_lembaga') ?: 'Pemerintah Desa Babang' }}</div>
                         </div>
                     </div>
                 </div>
