@@ -37,6 +37,7 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    overflow-x: clip;
 }
 
 body {
@@ -47,7 +48,13 @@ body {
     margin: 0;
     padding: 0;
     top: 0 !important;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: rgba(14, 116, 144, 0.14);
+}
+
+button, a {
+    touch-action: manipulation;
 }
 
 /* Hide Google Translate top iframe bar cleanly */
@@ -898,4 +905,220 @@ body.a11y-underline-links a {
     margin-top: 42px;
     font-size: 0.76rem;
     color: #94a3b8;
+}
+
+/* ==========================================================================
+   MOBILE OPTIMIZATION — ANDROID COMPACT (SAMSUNG A05s / A5s 360px–430px)
+   ========================================================================== */
+@media (max-width: 639px) {
+    /* Topbar & Glass Navbar: zero crowding or horizontal clip on 360px */
+    .babang-topbar {
+        padding: 5px 0;
+        font-size: 0.7rem;
+    }
+
+    .babang-info-pill {
+        font-size: 0.62rem;
+        padding: 3.5px 9px;
+        gap: 4px;
+    }
+
+    .babang-top-gold-btn {
+        font-size: 0.66rem;
+        padding: 4.5px 10px;
+        gap: 5px;
+    }
+
+    .babang-navbar {
+        padding: 8px 0;
+    }
+
+    .babang-brand-badge {
+        font-size: 0.52rem;
+        padding: 1px 6px;
+    }
+
+    .babang-brand-name {
+        font-size: 0.94rem;
+        letter-spacing: 0.01em;
+    }
+
+    .babang-brand-sub {
+        font-size: 0.62rem;
+    }
+
+    .babang-subpage-offset {
+        padding-top: 96px;
+    }
+
+    /* Full-bleed Hero proportioned for 360x800 Android viewport */
+    .babang-hero-section {
+        min-height: auto;
+        padding: 118px 0 64px 0;
+    }
+
+    .babang-hero-glass-pill {
+        flex-direction: column;
+        gap: 5px;
+        padding: 7px 14px;
+        border-radius: 16px;
+        font-size: 0.7rem;
+        margin-bottom: 14px;
+        max-width: 100%;
+    }
+
+    .babang-hero-pill-gold {
+        font-size: 0.64rem;
+        padding: 3px 10px;
+    }
+
+    .babang-hero-tagline {
+        font-size: 1.05rem;
+        margin-bottom: 6px;
+    }
+
+    .babang-hero-title {
+        font-size: clamp(2rem, 9.5vw, 2.75rem);
+        margin-bottom: 12px;
+        line-height: 1.08;
+    }
+
+    .babang-hero-desc {
+        font-size: 0.875rem;
+        line-height: 1.65;
+        margin-bottom: 22px;
+        padding: 0 2px;
+    }
+
+    .btn-babang-gold,
+    .btn-babang-glass {
+        width: 100%;
+        min-height: 46px;
+        padding: 12px 20px;
+        font-size: 0.86rem;
+    }
+
+    /* Floating Overlap Stats: airy 2-column vertical cards (zero crushed text on 360px) */
+    .babang-stat-section {
+        margin-top: -26px;
+        padding-bottom: 16px;
+    }
+
+    .babang-stat-grid {
+        gap: 10px;
+    }
+
+    .babang-stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 13px 14px;
+        gap: 8px;
+        border-radius: 16px;
+    }
+
+    .babang-stat-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        font-size: 1rem;
+    }
+
+    .babang-stat-number {
+        font-size: 1.2rem;
+    }
+
+    .babang-stat-label {
+        font-size: 0.7rem;
+        line-height: 1.3;
+    }
+
+    /* Potensi & Service Cards comfortable spacing */
+    .babang-potensi-visual {
+        height: 155px;
+        padding: 14px;
+    }
+
+    .babang-service-card {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .babang-service-title {
+        font-size: 1rem;
+    }
+
+    /* Floating Visitor & Accessibility Widgets: compact & collision-free */
+    .babang-floating-visitor {
+        left: 10px;
+        bottom: 12px;
+    }
+
+    .babang-visitor-pill {
+        gap: 8px;
+        padding: 7px 12px;
+    }
+
+    .babang-visitor-popover {
+        width: min(245px, calc(100vw - 24px));
+    }
+
+    .babang-floating-a11y {
+        right: 10px;
+        bottom: 12px;
+    }
+
+    .babang-a11y-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+
+    .babang-a11y-panel {
+        width: min(265px, calc(100vw - 24px));
+    }
+
+    /* Footer clearance so floating widgets never obscure copyright bar */
+    .babang-footer-wave svg {
+        height: 34px;
+    }
+
+    .babang-footer {
+        padding-top: 34px;
+        padding-bottom: 84px;
+    }
+
+    .babang-footer-bottom {
+        margin-top: 28px;
+        text-align: center;
+    }
+
+    /* Responsive tables & media inside sub-pages (Arsip, APBDes, Statistik, Artikel) */
+    .prose table,
+    .table-responsive,
+    main table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    main img,
+    main iframe {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 375px) {
+    .babang-brand-name {
+        font-size: 0.88rem;
+    }
+
+    .babang-brand-sub {
+        font-size: 0.58rem;
+    }
+
+    .babang-visitor-pill {
+        padding: 6px 10px;
+        gap: 6px;
+    }
 }

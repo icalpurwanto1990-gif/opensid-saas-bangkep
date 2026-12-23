@@ -1,5 +1,5 @@
 @php
-    $themeVersion = 'v2.0.0';
+    $themeVersion = 'v2.0.1';
     $seg1 = request()->segment(1);
     $seg2 = request()->segment(2);
     $isHomePage = empty($cari) && (empty($seg1) || in_array($seg1, ['index.php', 'first', 'home'])) && empty($seg2);
@@ -17,7 +17,7 @@
     @stack('styles')
 </head>
 
-<body class="bg-white text-[#1e293b] antialiased flex flex-col min-h-screen selection:bg-[#0e7490] selection:text-white font-['Plus_Jakarta_Sans',sans-serif]">
+<body class="bg-white text-[#1e293b] antialiased flex flex-col min-h-screen overflow-x-clip selection:bg-[#0e7490] selection:text-white font-['Plus_Jakarta_Sans',sans-serif]">
     <div id="google_translate_element" class="hidden" aria-hidden="true"></div>
     @include('theme::commons.loading_screen')
     @include('theme::commons.header', ['isHomePage' => $isHomePage])

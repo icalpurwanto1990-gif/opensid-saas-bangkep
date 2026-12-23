@@ -18,7 +18,7 @@
 @endif
 
 @section('content')
-    <div id="berita" class="mb-6 pb-4 border-b border-slate-200 flex items-end justify-between gap-3">
+    <div id="berita" class="mb-6 pb-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
             <div class="babang-section-badge mb-2">
                 <i class="fas fa-newspaper text-[#f5b82e]"></i>

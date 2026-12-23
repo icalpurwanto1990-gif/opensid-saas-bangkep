@@ -82,9 +82,9 @@
 </nav>
 
 <!-- Mobile Toggle Button -->
-<div class="lg:hidden flex items-center gap-2">
+<div class="lg:hidden flex items-center gap-2 shrink-0">
     <button id="govMobileMenuBtn" type="button"
-            class="inline-flex items-center gap-2 bg-[#f5b82e] hover:bg-[#eab308] text-[#062f3f] px-4 py-2 rounded-full text-xs font-extrabold shadow-md transition">
+            class="inline-flex items-center gap-1.5 sm:gap-2 bg-[#f5b82e] hover:bg-[#eab308] text-[#062f3f] px-3.5 sm:px-4 py-2 min-h-[38px] rounded-full text-xs font-extrabold shadow-md transition">
         <i class="fas fa-bars"></i>
         <span>Menu</span>
     </button>

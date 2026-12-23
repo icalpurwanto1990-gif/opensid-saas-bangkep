@@ -73,15 +73,15 @@
 
     <!-- 2. MAIN GLASS NAVIGATION BAR -->
     <div class="babang-navbar px-3 lg:px-8">
-        <div class="container mx-auto flex items-center justify-between gap-4">
+        <div class="container mx-auto flex items-center justify-between gap-2.5 sm:gap-4">
             <!-- Brand Crest & Identity -->
-            <a href="{{ site_url('/') }}" class="flex items-center gap-3 group shrink-0">
+            <a href="{{ site_url('/') }}" class="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1 lg:flex-initial lg:shrink-0">
                 <img src="{{ gambar_desa($desa['logo']) }}" alt="Logo Desa {{ ucwords($namaDesa) }}"
-                     class="w-11 h-11 lg:w-12 lg:h-12 object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-300">
-                <div>
+                     class="w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 object-contain shrink-0 drop-shadow-md group-hover:scale-105 transition-transform duration-300">
+                <div class="min-w-0">
                     <span class="babang-brand-badge">PEMERINTAH DESA</span>
-                    <div class="babang-brand-name">DESA {{ strtoupper($namaDesa) }}</div>
-                    <div class="babang-brand-sub">{{ ucwords($namaKec) }} &bull; {{ ucwords($namaKab) }}</div>
+                    <div class="babang-brand-name truncate">DESA {{ strtoupper($namaDesa) }}</div>
+                    <div class="babang-brand-sub truncate">{{ ucwords($namaKec) }} &bull; {{ ucwords($namaKab) }}</div>
                 </div>
             </a>
 

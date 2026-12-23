@@ -133,13 +133,13 @@
         </div>
 
         <!-- Footer Bottom Bar -->
-        <div class="babang-footer-bottom flex flex-col md:flex-row items-center justify-between gap-4 pb-10 md:pb-0">
+        <div class="babang-footer-bottom flex flex-col md:flex-row items-center justify-between gap-3 md:gap-4 text-center md:text-left">
             <div>
                 &copy; {{ date('Y') }} Pemerintah Desa {{ ucwords($namaDesa) }}. Hak cipta dilindungi undang-undang.
             </div>
-            <div class="flex items-center gap-3 text-xs">
+            <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs">
                 <span>Portal Resmi: <strong class="text-white">Desa {{ ucwords($namaDesa) }}</strong></span>
-                <span class="text-sky-300/30">|</span>
+                <span class="hidden sm:inline text-sky-300/30">|</span>
                 <span>Didukung oleh <strong class="text-[#f5b82e]">Pemerintah Desa {{ ucwords($namaDesa) }} &amp; Diskominfo Bangkep</strong></span>
             </div>
         </div>

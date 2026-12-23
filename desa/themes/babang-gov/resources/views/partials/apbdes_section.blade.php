@@ -98,21 +98,21 @@
                                 src="https://www.openstreetmap.org/export/embed.html?bbox=122.84%2C-1.60%2C123.04%2C-1.48&amp;layer=mapnik&amp;marker={{ $lat }}%2C{{ $lng }}"
                                 class="w-full h-full border-0" loading="lazy">
                         </iframe>
-                        <div class="absolute bottom-3 left-3 right-3 bg-[#062f3f]/90 backdrop-blur-md text-white p-3 rounded-[14px] border border-sky-300/25 flex items-center justify-between shadow-lg">
-                            <div class="flex items-center gap-2">
-                                <i class="fas fa-map-pin text-[#f5b82e]"></i>
-                                <span class="text-xs font-bold">Kantor Desa {{ ucwords($namaDesa) }}</span>
+                        <div class="absolute bottom-2.5 left-2.5 right-2.5 bg-[#062f3f]/90 backdrop-blur-md text-white p-2.5 sm:p-3 rounded-[14px] border border-sky-300/25 flex flex-wrap items-center justify-between gap-1 shadow-lg">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <i class="fas fa-map-pin text-[#f5b82e] shrink-0"></i>
+                                <span class="text-[11px] sm:text-xs font-bold truncate">Kantor Desa {{ ucwords($namaDesa) }}</span>
                             </div>
-                            <span class="text-[10px] text-sky-200 font-mono">{{ $lat }}, {{ $lng }}</span>
+                            <span class="text-[10px] text-sky-200 font-mono shrink-0">{{ $lat }}, {{ $lng }}</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="pt-4 flex items-center justify-between gap-2">
-                    <span class="text-xs text-slate-600 font-medium truncate">
+                <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <span class="text-xs text-slate-600 font-medium leading-relaxed">
                         <i class="fas fa-building text-[#0e7490] mr-1"></i> {{ $alamatKantor }}
                     </span>
-                    <a href="{{ site_url('peta') }}" class="btn-babang-green !text-xs shrink-0">
+                    <a href="{{ site_url('peta') }}" class="btn-babang-green w-full sm:w-auto !text-xs shrink-0">
                         <i class="fas fa-external-link-alt text-xs"></i> Peta Penuh
                     </a>
                 </div>

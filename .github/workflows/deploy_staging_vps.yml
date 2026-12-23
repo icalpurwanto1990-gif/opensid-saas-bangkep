@@ -60,6 +60,8 @@ jobs:
               sed -i 's/^KECAMATAN=Tinangkung Selatan/KECAMATAN=Bulagi Selatan/' .env
               sed -i 's/^DESA_PILOT=Desa Bobu/DESA_PILOT=Desa Babang/' .env
               sed -i 's/^SUBDOMAIN_PILOT=bobu\.banggaikep\.go\.id/SUBDOMAIN_PILOT=babang.banggaikep.go.id/' .env
+              sed -i 's/^CI_ENV=development/CI_ENV=production/' .env
+              sed -i 's/^APP_DEBUG=true/APP_DEBUG=false/' .env
             else
               cp .env.docker .env
             fi

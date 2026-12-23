@@ -50,12 +50,12 @@
         </p>
 
         <!-- Dual Signature Pill CTAs -->
-        <div class="flex flex-wrap items-center justify-center gap-4">
-            <a href="#potensi-unggulan" class="btn-babang-gold">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
+            <a href="#potensi-unggulan" class="btn-babang-gold w-full sm:w-auto">
                 <i class="fas fa-compass"></i>
                 <span>Jelajahi Potensi Desa</span>
             </a>
-            <a href="{{ site_url('layanan-mandiri') }}" class="btn-babang-glass">
+            <a href="{{ site_url('layanan-mandiri') }}" class="btn-babang-glass w-full sm:w-auto">
                 <i class="fas fa-id-card"></i>
                 <span>Layanan Surat Mandiri</span>
             </a>

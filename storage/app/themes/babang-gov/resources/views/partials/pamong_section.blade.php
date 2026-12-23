@@ -17,14 +17,14 @@
                 </a>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-5">
                 @foreach (array_slice($aparatur_desa['daftar_perangkat'], 0, 6) as $pamong)
-                    <div class="p-5 rounded-[20px] bg-white border border-slate-200/80 shadow-sm text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:border-[#7dd3fc]">
+                    <div class="p-3.5 sm:p-5 rounded-[18px] sm:rounded-[20px] bg-white border border-slate-200/80 shadow-sm text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:border-[#7dd3fc]">
                         <img src="{{ $pamong['foto'] }}" alt="{{ $pamong['nama'] }}"
-                             class="w-20 h-20 rounded-full mx-auto mb-3 object-cover border-2 border-[#0e7490]/25 shadow-sm"
+                             class="w-16 h-16 sm:w-20 sm:h-20 rounded-full mx-auto mb-2.5 sm:mb-3 object-cover border-2 border-[#0e7490]/25 shadow-sm"
                              onerror="this.src='{{ base_url('assets/images/kuser.png') }}'">
                         <h4 class="text-xs font-extrabold text-[#062f3f] line-clamp-1 mb-1.5" title="{{ $pamong['nama'] }}">{{ $pamong['nama'] }}</h4>
-                        <div class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#0e7490] bg-[#f0f9ff] line-clamp-1 border border-sky-200" title="{{ $pamong['jabatan'] }}">
+                        <div class="inline-block max-w-full px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#0e7490] bg-[#f0f9ff] truncate border border-sky-200" title="{{ $pamong['jabatan'] }}">
                             {{ $pamong['jabatan'] }}
                         </div>
                     </div>

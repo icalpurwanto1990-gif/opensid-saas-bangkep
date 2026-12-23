@@ -15,7 +15,7 @@ services:
       - DB_USERNAME=${DB_USERNAME:-opensid_user}
       - DB_PASSWORD=${DB_PASSWORD:-opensid_password}
       - CI_ENV=${CI_ENV:-production}
-      - APP_DEBUG=${APP_DEBUG:-true}
+      - APP_DEBUG=${APP_DEBUG:-false}
     networks:
       - opensid_staging_net
     depends_on:
