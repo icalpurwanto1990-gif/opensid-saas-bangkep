@@ -120,8 +120,11 @@ jobs:
             SET value='Sistem Informasi'
             WHERE \`key\`='admin_title' AND (LOWER(COALESCE(value, '')) LIKE '%opensid%' OR COALESCE(value, '') = '');
             UPDATE \`opensid_babang\`.\`artikel\`
-            SET isi = REPLACE(isi, 'berbasis OpenSID SaaS Cloud Terpadu', 'berbasis Platform Digital Desa Terpadu')
-            WHERE isi LIKE '%OpenSID SaaS Cloud Terpadu%';
+            SET isi = REPLACE(REPLACE(isi, 'OpenSID SaaS Cloud', 'Platform Digital Desa Terpadu'), 'OpenSID', 'Sistem Informasi Desa')
+            WHERE isi LIKE '%OpenSID%';
+            UPDATE \`opensid_babang\`.\`artikel\`
+            SET judul = REPLACE(judul, 'OpenSID', 'Sistem Informasi Desa')
+            WHERE judul LIKE '%OpenSID%';
             " 2>/dev/null || true
 
             echo "📦 [5/6] Menjalankan migrasi database, seeder Desa Babang, Diskominfo, & aktivasi tema babang-gov..."
