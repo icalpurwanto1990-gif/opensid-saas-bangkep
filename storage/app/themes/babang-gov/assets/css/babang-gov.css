@@ -1,5 +1,6 @@
 /* ==========================================================================
-   TEMA PORTAL RESMI DESA BABANG — COASTAL TROPICAL MODERN (v2.0)
+   TEMA PORTAL RESMI DESA BABANG — COASTAL TROPICAL MODERN (v2.1)
+   100% Self-Contained Responsive CSS (Android 360px Samsung A05s/A5s -> Desktop)
    Wilayah: Desa Babang, Kec. Bulagi Selatan, Kab. Banggai Kepulauan
    Typography: Playfair Display (Italic Accent) + Plus Jakarta Sans (300–900)
    Palette: Deep Ocean Navy (#062f3f), Ocean Teal (#0e7490), Lagoon (#14b8a6),
@@ -34,6 +35,10 @@
 }
 
 /* Global Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 html {
     scroll-behavior: smooth;
     font-size: 16px;
@@ -82,6 +87,23 @@ a:hover {
     color: var(--babang-navy);
 }
 
+/* Shared Self-Contained Container */
+.babang-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+@media (min-width: 1024px) {
+    .babang-container {
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+}
+
 /* ==========================================================================
    FLOATING FIXED HEADER WRAPPER (TOP BAR + GLASS NAVBAR)
    ========================================================================== */
@@ -98,28 +120,53 @@ a:hover {
 .babang-topbar {
     background: linear-gradient(90deg, #052634 0%, #07394d 50%, #062f3f 100%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 7px 0;
-    font-size: 0.76rem;
+    padding: 6px 0;
+    font-size: 0.75rem;
     color: rgba(255, 255, 255, 0.92);
+}
+
+.babang-topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.babang-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.babang-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
 }
 
 .babang-info-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     background: var(--babang-gold);
     color: #062f3f;
     font-weight: 800;
-    font-size: 0.68rem;
+    font-size: 0.65rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    padding: 4px 12px;
+    padding: 4px 10px;
     border-radius: var(--radius-pill);
     white-space: nowrap;
+    flex-shrink: 0;
     box-shadow: 0 2px 8px rgba(245, 184, 46, 0.35);
 }
 
+/* Marquee hidden on compact mobile (< 640px) */
 .babang-marquee-wrap {
+    display: none;
     flex: 1;
     min-width: 0;
     overflow: hidden;
@@ -128,11 +175,20 @@ a:hover {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
 
+@media (min-width: 640px) {
+    .babang-marquee-wrap {
+        display: block;
+    }
+}
+
 .babang-marquee-track {
     display: inline-flex;
     align-items: center;
     gap: 2.5rem;
     white-space: nowrap;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #e0f2fe;
     animation: babangMarquee 28s linear infinite;
 }
 
@@ -140,12 +196,29 @@ a:hover {
     animation-play-state: paused;
 }
 
+.babang-marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.babang-marquee-dot {
+    font-size: 5px;
+    color: var(--babang-gold);
+}
+
+.babang-marquee-link {
+    color: var(--babang-gold) !important;
+    text-decoration: underline;
+    font-weight: 700;
+}
+
 @keyframes babangMarquee {
     0%   { transform: translateX(15%); }
     100% { transform: translateX(-100%); }
 }
 
-/* Language Switcher Pill */
+/* Language Switcher Pill — Topbar version hidden on < 768px so 360px never overflows! */
 .babang-lang-pill {
     display: inline-flex;
     align-items: center;
@@ -156,6 +229,16 @@ a:hover {
     gap: 2px;
 }
 
+.babang-lang-pill-desktop {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .babang-lang-pill-desktop {
+        display: inline-flex;
+    }
+}
+
 .babang-lang-btn {
     display: inline-flex;
     align-items: center;
@@ -164,7 +247,7 @@ a:hover {
     border-radius: var(--radius-pill);
     font-size: 0.7rem;
     font-weight: 700;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.88);
     background: transparent;
     border: none;
     cursor: pointer;
@@ -183,9 +266,18 @@ a:hover {
     background: rgba(255, 255, 255, 0.12);
 }
 
-/* Topbar Quick CTA Buttons */
+.babang-flag-id {
+    display: inline-block;
+    width: 14px;
+    height: 10px;
+    border-radius: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: linear-gradient(to bottom, #dc2626 50%, #ffffff 50%);
+}
+
+/* Topbar Quick CTA Buttons — Layanan Mandiri hidden on < 640px (available in Hero & Drawer) */
 .babang-top-glass-btn {
-    display: inline-flex;
+    display: none;
     align-items: center;
     gap: 6px;
     padding: 4px 13px;
@@ -199,6 +291,12 @@ a:hover {
     transition: all 0.22s ease;
 }
 
+@media (min-width: 640px) {
+    .babang-top-glass-btn {
+        display: inline-flex;
+    }
+}
+
 .babang-top-glass-btn:hover {
     background: rgba(20, 184, 166, 0.4);
     transform: translateY(-1px);
@@ -208,11 +306,11 @@ a:hover {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 14px;
+    padding: 4.5px 12px;
     border-radius: var(--radius-pill);
     background: var(--babang-gold);
     color: #062f3f !important;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 800;
     white-space: nowrap;
     box-shadow: 0 3px 10px rgba(245, 184, 46, 0.35);
@@ -227,14 +325,14 @@ a:hover {
 
 /* 2. Main Navigation Bar (Transparent on Hero -> Frosted Ocean on Scroll/Subpage) */
 .babang-navbar {
-    background: linear-gradient(180deg, rgba(6, 47, 63, 0.58) 0%, rgba(6, 47, 63, 0.08) 100%);
-    padding: 10px 0;
+    background: linear-gradient(180deg, rgba(6, 47, 63, 0.62) 0%, rgba(6, 47, 63, 0.14) 100%);
+    padding: 8px 0;
     transition: all 0.35s ease;
 }
 
 .babang-header-wrapper.header-scrolled .babang-navbar,
 .babang-header-wrapper.header-solid .babang-navbar {
-    background: rgba(6, 47, 63, 0.95);
+    background: rgba(6, 47, 63, 0.96);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     box-shadow: 0 10px 30px rgba(4, 29, 40, 0.28);
@@ -242,54 +340,147 @@ a:hover {
     padding: 8px 0;
 }
 
+.babang-navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.babang-brand-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+@media (min-width: 1024px) {
+    .babang-brand-link {
+        flex: 0 0 auto;
+        gap: 12px;
+    }
+}
+
+/* Explicit locked logo dimensions — prevents oversized logo collision on 360px! */
+.babang-brand-logo {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    max-width: 38px;
+    max-height: 38px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+    transition: transform 0.25s ease;
+}
+
+@media (min-width: 640px) {
+    .babang-brand-logo {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        max-width: 46px;
+        max-height: 46px;
+    }
+}
+
+.babang-brand-link:hover .babang-brand-logo {
+    transform: scale(1.05);
+}
+
+.babang-brand-text {
+    min-width: 0;
+    overflow: hidden;
+}
+
 .babang-brand-badge {
     display: inline-block;
     background: var(--babang-gold);
     color: #062f3f;
-    font-size: 0.58rem;
+    font-size: 0.54rem;
     font-weight: 900;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 1.5px 7px;
-    border-radius: 5px;
-    line-height: 1.4;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    line-height: 1.35;
 }
 
 .babang-brand-name {
-    font-size: 1.12rem;
+    font-size: 0.96rem;
     font-weight: 900;
     color: #ffffff;
     letter-spacing: 0.02em;
-    line-height: 1.1;
+    line-height: 1.15;
     margin: 2px 0 1px 0;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (min-width: 640px) {
+    .babang-brand-name {
+        font-size: 1.12rem;
+    }
 }
 
 .babang-brand-sub {
-    font-size: 0.68rem;
+    font-size: 0.64rem;
     font-weight: 500;
-    color: rgba(224, 242, 254, 0.9);
+    color: rgba(224, 242, 254, 0.92);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* Desktop Nav Items */
+/* Desktop Navigation (hidden below 1024px) */
+.babang-desktop-nav {
+    display: none;
+    align-items: center;
+    gap: 2px;
+}
+
+@media (min-width: 1024px) {
+    .babang-desktop-nav {
+        display: flex;
+    }
+}
+
 .babang-nav-item {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     font-size: 0.82rem;
     font-weight: 700;
-    color: rgba(255, 255, 255, 0.94) !important;
-    padding: 8px 11px;
+    color: rgba(255, 255, 255, 0.95) !important;
+    padding: 8px 10px;
     border-bottom: 2.5px solid transparent;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
     transition: all 0.2s ease;
     white-space: nowrap;
+    cursor: pointer;
 }
 
 .babang-nav-item i {
     color: var(--babang-gold);
     font-size: 0.78rem;
-    opacity: 0.92;
+}
+
+.babang-nav-item .babang-nav-chevron {
+    font-size: 9px;
+    color: #bae6fd;
+    margin-left: 2px;
+    transition: transform 0.2s ease;
+}
+
+.babang-nav-group {
+    position: relative;
+}
+
+.babang-nav-group:hover .babang-nav-chevron {
+    transform: rotate(180deg);
 }
 
 .babang-nav-item:hover,
@@ -298,14 +489,381 @@ a:hover {
     border-bottom-color: var(--babang-gold);
 }
 
-/* Sub-page Top Offset when header is solid */
-.babang-subpage-offset {
-    padding-top: 112px;
+.babang-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: 8px;
+    min-width: 235px;
+    z-index: 75;
 }
 
-@media (max-width: 1023px) {
+.babang-nav-group:hover > .babang-dropdown {
+    display: block;
+}
+
+.babang-dropdown-card {
+    background: rgba(6, 47, 63, 0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(125, 211, 252, 0.22);
+    border-radius: 16px;
+    box-shadow: 0 20px 44px rgba(4, 29, 40, 0.45);
+    padding: 8px 0;
+}
+
+.babang-dropdown-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 16px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #f0f9ff !important;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.babang-dropdown-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--babang-gold) !important;
+}
+
+.babang-sub-group {
+    position: relative;
+}
+
+.babang-sub-dropdown {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    padding-left: 6px;
+    min-width: 210px;
+    z-index: 80;
+}
+
+.babang-sub-group:hover > .babang-sub-dropdown {
+    display: block;
+}
+
+/* Mobile Gold Menu Button (explicit self-contained pill — always vibrant on 360px!) */
+.babang-mobile-menu-wrap {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+    .babang-mobile-menu-wrap {
+        display: none;
+    }
+}
+
+.babang-mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--babang-gold);
+    color: #062f3f;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 0.76rem;
+    padding: 8px 14px;
+    min-height: 38px;
+    border-radius: var(--radius-pill);
+    border: none;
+    box-shadow: 0 4px 14px rgba(245, 184, 46, 0.42);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.babang-mobile-menu-btn:hover,
+.babang-mobile-menu-btn:active {
+    background: var(--babang-gold-hover);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   MOBILE SLIDE-OUT DRAWER (100% SELF-CONTAINED — ZERO TAILWIND GAPS)
+   ========================================================================== */
+.babang-mobile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 29, 40, 0.78);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 90;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.babang-mobile-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.babang-mobile-drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 310px;
+    max-width: 86vw;
+    background: #062f3f;
+    color: #ffffff;
+    z-index: 100;
+    transform: translateX(-105%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    font-family: var(--font-sans);
+}
+
+.babang-mobile-drawer.is-open {
+    transform: translateX(0);
+}
+
+.babang-drawer-head {
+    padding: 16px 18px;
+    background: #041d28;
+    border-bottom: 1px solid rgba(125, 211, 252, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.babang-drawer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.babang-drawer-logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.babang-drawer-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-top: 2px;
+}
+
+.babang-drawer-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.12);
+    color: #e0f2fe;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.babang-drawer-close:hover {
+    background: var(--babang-gold);
+    color: #062f3f;
+}
+
+.babang-drawer-tools {
+    padding: 14px 16px;
+    background: rgba(7, 57, 77, 0.65);
+    border-bottom: 1px solid rgba(125, 211, 252, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.babang-drawer-lang-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.babang-drawer-lang-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #bae6fd;
+}
+
+.babang-drawer-search {
+    position: relative;
+}
+
+.babang-drawer-search input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 0.78rem;
+    border-radius: var(--radius-pill);
+    padding: 9px 14px 9px 36px;
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    outline: none;
+}
+
+.babang-drawer-search input::placeholder {
+    color: rgba(186, 230, 253, 0.72);
+}
+
+.babang-drawer-search input:focus {
+    border-color: var(--babang-gold);
+}
+
+.babang-drawer-search i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--babang-gold);
+    font-size: 0.75rem;
+}
+
+.babang-drawer-actions {
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    border-bottom: 1px solid rgba(125, 211, 252, 0.14);
+}
+
+.babang-drawer-btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--babang-gold);
+    color: #062f3f !important;
+    font-size: 0.74rem;
+    font-weight: 800;
+}
+
+.babang-drawer-btn-teal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--babang-teal);
+    color: #ffffff !important;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.babang-drawer-nav {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.babang-drawer-home {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    background: rgba(245, 184, 46, 0.16);
+    color: var(--babang-gold) !important;
+    border: 1px solid rgba(245, 184, 46, 0.32);
+    margin-bottom: 4px;
+}
+
+.babang-drawer-group-title {
+    padding: 10px 12px 4px 12px;
+    margin-top: 6px;
+    border-top: 1px solid rgba(125, 211, 252, 0.12);
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #7dd3fc;
+}
+
+.babang-drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #e0f2fe !important;
+}
+
+.babang-drawer-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--babang-gold) !important;
+}
+
+.babang-drawer-sublink {
+    padding-left: 22px;
+    font-size: 0.76rem;
+}
+
+.babang-drawer-foot {
+    padding: 14px 16px;
+    background: #041d28;
+    border-top: 1px solid rgba(125, 211, 252, 0.14);
+    text-align: center;
+}
+
+.babang-drawer-admin-btn {
+    display: block;
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.12);
+    color: #e0f2fe !important;
+    font-size: 0.76rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.babang-drawer-admin-btn:hover {
+    background: var(--babang-gold);
+    color: #062f3f !important;
+}
+
+.babang-drawer-loc {
+    font-size: 0.68rem;
+    color: rgba(186, 230, 253, 0.72);
+}
+
+/* Sub-page Top Offset when header is solid */
+.babang-subpage-offset {
+    padding-top: 102px;
+}
+
+@media (min-width: 1024px) {
     .babang-subpage-offset {
-        padding-top: 100px;
+        padding-top: 118px;
     }
 }
 
@@ -314,15 +872,22 @@ a:hover {
    ========================================================================== */
 .babang-hero-section {
     position: relative;
-    min-height: 92vh;
+    min-height: auto;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 148px 0 92px 0;
+    padding: 124px 0 68px 0;
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
     overflow: hidden;
+}
+
+@media (min-width: 640px) {
+    .babang-hero-section {
+        min-height: 90vh;
+        padding: 152px 0 96px 0;
+    }
 }
 
 .babang-hero-overlay {
@@ -330,9 +895,9 @@ a:hover {
     inset: 0;
     background: linear-gradient(
         180deg,
-        rgba(6, 47, 63, 0.72) 0%,
-        rgba(7, 59, 76, 0.36) 44%,
-        rgba(6, 47, 63, 0.78) 100%
+        rgba(6, 47, 63, 0.76) 0%,
+        rgba(7, 59, 76, 0.38) 44%,
+        rgba(6, 47, 63, 0.82) 100%
     );
     z-index: 1;
 }
@@ -347,64 +912,114 @@ a:hover {
 
 .babang-hero-glass-pill {
     display: inline-flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    background: rgba(6, 47, 63, 0.42);
+    gap: 5px;
+    background: rgba(6, 47, 63, 0.48);
     border: 1px solid rgba(255, 255, 255, 0.32);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    padding: 6px 18px 6px 7px;
-    border-radius: var(--radius-pill);
+    padding: 7px 14px;
+    border-radius: 16px;
     color: #ffffff;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    margin-bottom: 16px;
+    max-width: 100%;
+}
+
+@media (min-width: 640px) {
+    .babang-hero-glass-pill {
+        flex-direction: row;
+        gap: 10px;
+        padding: 6px 18px 6px 7px;
+        border-radius: var(--radius-pill);
+        font-size: 0.78rem;
+        margin-bottom: 20px;
+    }
 }
 
 .babang-hero-pill-gold {
     background: var(--babang-gold);
     color: #062f3f;
     font-weight: 900;
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    padding: 4px 13px;
+    padding: 3.5px 12px;
     border-radius: var(--radius-pill);
+}
+
+@media (min-width: 640px) {
+    .babang-hero-pill-gold {
+        font-size: 0.7rem;
+        padding: 4px 13px;
+    }
 }
 
 .babang-hero-tagline {
     font-family: var(--font-display);
     font-style: italic;
     font-weight: 600;
-    font-size: clamp(1.2rem, 2.3vw, 1.75rem);
+    font-size: clamp(1.05rem, 2.3vw, 1.75rem);
     color: var(--babang-sky);
-    text-shadow: 0 2px 14px rgba(4, 29, 40, 0.55);
-    margin-bottom: 10px;
+    text-shadow: 0 2px 14px rgba(4, 29, 40, 0.6);
+    margin-bottom: 8px;
 }
 
 .babang-hero-title {
     font-family: var(--font-sans);
     font-weight: 900;
-    font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+    font-size: clamp(2.1rem, 9.2vw, 4.75rem);
     color: #ffffff;
     text-transform: uppercase;
     letter-spacing: -0.02em;
     line-height: 1.06;
     text-shadow: 0 8px 28px rgba(4, 29, 40, 0.55);
-    margin: 0 0 20px 0;
+    margin: 0 0 14px 0;
+}
+
+@media (min-width: 640px) {
+    .babang-hero-title {
+        margin-bottom: 20px;
+    }
 }
 
 .babang-hero-desc {
-    font-size: clamp(0.98rem, 1.35vw, 1.15rem);
+    font-size: clamp(0.88rem, 1.35vw, 1.15rem);
     color: rgba(255, 255, 255, 0.94);
-    line-height: 1.75;
+    line-height: 1.68;
     max-width: 720px;
-    margin: 0 auto 32px auto;
-    text-shadow: 0 2px 10px rgba(4, 29, 40, 0.5);
+    margin: 0 auto 24px auto;
+    text-shadow: 0 2px 10px rgba(4, 29, 40, 0.55);
     font-weight: 500;
+}
+
+@media (min-width: 640px) {
+    .babang-hero-desc {
+        margin-bottom: 32px;
+        line-height: 1.75;
+    }
+}
+
+.babang-hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+    .babang-hero-actions {
+        flex-direction: row;
+        max-width: none;
+        gap: 16px;
+    }
 }
 
 /* Signature Hero & Section Pill Buttons */
@@ -413,11 +1028,13 @@ a:hover {
     align-items: center;
     justify-content: center;
     gap: 9px;
+    width: 100%;
+    min-height: 46px;
     background: var(--babang-gold);
     color: #062f3f !important;
     font-weight: 800;
-    font-size: 0.9rem;
-    padding: 13px 28px;
+    font-size: 0.88rem;
+    padding: 12px 24px;
     border-radius: var(--radius-pill);
     border: 2px solid var(--babang-gold);
     box-shadow: 0 10px 24px rgba(245, 184, 46, 0.35);
@@ -428,7 +1045,7 @@ a:hover {
 .btn-babang-gold:hover {
     background: var(--babang-gold-hover);
     border-color: var(--babang-gold-hover);
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow: 0 14px 30px rgba(245, 184, 46, 0.48);
 }
 
@@ -437,15 +1054,17 @@ a:hover {
     align-items: center;
     justify-content: center;
     gap: 9px;
-    background: rgba(6, 47, 63, 0.35);
+    width: 100%;
+    min-height: 46px;
+    background: rgba(6, 47, 63, 0.42);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     color: #ffffff !important;
     font-weight: 700;
-    font-size: 0.9rem;
-    padding: 13px 28px;
+    font-size: 0.88rem;
+    padding: 12px 24px;
     border-radius: var(--radius-pill);
-    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    border: 1.5px solid rgba(255, 255, 255, 0.68);
     transition: all 0.25s ease;
     cursor: pointer;
 }
@@ -453,7 +1072,16 @@ a:hover {
 .btn-babang-glass:hover {
     background: rgba(255, 255, 255, 0.2);
     border-color: #ffffff;
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+}
+
+@media (min-width: 640px) {
+    .btn-babang-gold,
+    .btn-babang-glass {
+        width: auto;
+        font-size: 0.9rem;
+        padding: 13px 28px;
+    }
 }
 
 .btn-babang-primary {
@@ -461,10 +1089,11 @@ a:hover {
     align-items: center;
     justify-content: center;
     gap: 8px;
+    min-height: 42px;
     background: linear-gradient(135deg, var(--babang-teal) 0%, #0b5d73 100%);
     color: #ffffff !important;
     font-weight: 700;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     padding: 10px 22px;
     border-radius: var(--radius-pill);
     border: 1px solid transparent;
@@ -484,10 +1113,11 @@ a:hover {
     align-items: center;
     justify-content: center;
     gap: 8px;
+    min-height: 42px;
     background: linear-gradient(135deg, var(--babang-emerald) 0%, var(--babang-teal-bright) 100%);
     color: #ffffff !important;
     font-weight: 700;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     padding: 10px 22px;
     border-radius: var(--radius-pill);
     border: 1px solid transparent;
@@ -506,10 +1136,11 @@ a:hover {
     align-items: center;
     justify-content: center;
     gap: 8px;
+    min-height: 42px;
     background: #ffffff;
     color: var(--babang-navy) !important;
     font-weight: 700;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     padding: 10px 22px;
     border-radius: var(--radius-pill);
     border: 1.5px solid #cbd5e1;
@@ -524,42 +1155,148 @@ a:hover {
     transform: translateY(-2px);
 }
 
+.babang-btn-block {
+    width: 100%;
+}
+
 /* ==========================================================================
-   SECTION BADGES & HEADINGS
+   SHARED SECTION LAYOUTS, HEADINGS & GRIDS (SELF-CONTAINED)
    ========================================================================== */
+.babang-section {
+    padding: 48px 0;
+}
+
+@media (min-width: 768px) {
+    .babang-section {
+        padding: 64px 0;
+    }
+}
+
+.babang-section-white {
+    background: #ffffff;
+}
+
+.babang-section-ice {
+    background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
+    border-top: 1px solid #e0f2fe;
+    border-bottom: 1px solid #e0f2fe;
+}
+
 .babang-section-badge {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--babang-teal);
     background: var(--babang-ice);
     border: 1px solid #bae6fd;
-    padding: 5px 15px;
+    padding: 5px 14px;
     border-radius: var(--radius-pill);
+    margin-bottom: 10px;
 }
 
-.babang-section-ice {
-    background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
+.babang-section-title {
+    font-size: clamp(1.5rem, 4.2vw, 2.25rem);
+    font-weight: 900;
+    color: var(--babang-navy);
+    margin: 0 0 8px 0;
+    line-height: 1.2;
+}
+
+.babang-section-sub {
+    font-size: 0.86rem;
+    color: var(--babang-text-muted);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.babang-accent-teal {
+    color: var(--babang-teal);
+}
+
+.babang-accent-gold {
+    color: var(--babang-gold);
+}
+
+.babang-head-center {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 36px auto;
+}
+
+.babang-head-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 32px;
+}
+
+@media (min-width: 768px) {
+    .babang-head-row {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+}
+
+/* Responsive Multi-Column Grids */
+.babang-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    .babang-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px;
+    }
+}
+
+.babang-grid-services {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+@media (min-width: 640px) {
+    .babang-grid-services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .babang-grid-services {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
 }
 
 /* ==========================================================================
    STATISTIK LIVE DESA (FLOATING OVERLAP GRID)
    ========================================================================== */
 .babang-stat-section {
-    margin-top: -44px;
+    margin-top: -28px;
     position: relative;
     z-index: 15;
-    padding-bottom: 24px;
+    padding-bottom: 18px;
+}
+
+@media (min-width: 768px) {
+    .babang-stat-section {
+        margin-top: -44px;
+        padding-bottom: 24px;
+    }
 }
 
 .babang-stat-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 10px;
 }
 
 @media (min-width: 768px) {
@@ -570,16 +1307,27 @@ a:hover {
 }
 
 .babang-stat-card {
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(226, 232, 240, 0.9);
-    border-radius: var(--radius-card);
-    padding: 18px 20px;
+    border: 1px solid rgba(226, 232, 240, 0.92);
+    border-radius: 16px;
+    padding: 13px 14px;
     box-shadow: var(--shadow-card);
     display: flex;
-    align-items: center;
-    gap: 15px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
     transition: all 0.28s ease;
+}
+
+@media (min-width: 640px) {
+    .babang-stat-card {
+        flex-direction: row;
+        align-items: center;
+        padding: 18px 20px;
+        gap: 14px;
+        border-radius: var(--radius-card);
+    }
 }
 
 .babang-stat-card:hover {
@@ -589,28 +1337,43 @@ a:hover {
 }
 
 .babang-stat-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
+    font-size: 1rem;
     flex-shrink: 0;
 }
 
+@media (min-width: 640px) {
+    .babang-stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        font-size: 1.2rem;
+    }
+}
+
 .babang-stat-number {
-    font-size: 1.45rem;
+    font-size: 1.2rem;
     font-weight: 900;
     color: var(--babang-navy);
-    line-height: 1.1;
+    line-height: 1.15;
+}
+
+@media (min-width: 640px) {
+    .babang-stat-number {
+        font-size: 1.45rem;
+    }
 }
 
 .babang-stat-label {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 600;
     color: var(--babang-text-muted);
-    margin-top: 3px;
+    margin-top: 2px;
 }
 
 /* ==========================================================================
@@ -618,7 +1381,7 @@ a:hover {
    ========================================================================== */
 .babang-potensi-card {
     position: relative;
-    border-radius: 22px;
+    border-radius: 20px;
     overflow: hidden;
     background: #ffffff;
     border: 1px solid var(--babang-border);
@@ -629,25 +1392,41 @@ a:hover {
 }
 
 .babang-potensi-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
     box-shadow: var(--shadow-hover);
     border-color: #7dd3fc;
 }
 
 .babang-potensi-visual {
     position: relative;
-    height: 190px;
+    height: 155px;
     display: flex;
     align-items: flex-end;
-    padding: 18px;
+    padding: 16px;
     overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .babang-potensi-visual {
+        height: 185px;
+        padding: 18px;
+    }
 }
 
 .babang-potensi-visual::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(6, 47, 63, 0.1) 0%, rgba(6, 47, 63, 0.75) 100%);
+    background: linear-gradient(180deg, rgba(6, 47, 63, 0.08) 0%, rgba(6, 47, 63, 0.75) 100%);
+}
+
+.babang-potensi-bgicon {
+    position: absolute;
+    right: -12px;
+    top: -12px;
+    font-size: 98px;
+    color: rgba(255, 255, 255, 0.14);
+    pointer-events: none;
 }
 
 .babang-potensi-visual-inner {
@@ -659,52 +1438,357 @@ a:hover {
     justify-content: space-between;
 }
 
+.babang-potensi-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--babang-gold);
+    color: #062f3f;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.babang-potensi-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.babang-potensi-body {
+    padding: 20px;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.babang-potensi-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--babang-navy);
+    margin: 0 0 8px 0;
+}
+
+.babang-potensi-desc {
+    font-size: 0.82rem;
+    color: #475569;
+    line-height: 1.65;
+    margin: 0;
+}
+
 /* ==========================================================================
    LAYANAN TERINTEGRASI CARDS
    ========================================================================== */
 .babang-service-card {
     background: #ffffff;
     border: 1px solid var(--babang-border);
-    border-radius: var(--radius-card);
-    padding: 24px;
+    border-radius: 18px;
+    padding: 20px;
     box-shadow: var(--shadow-soft);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 16px;
     transition: all 0.3s ease;
 }
 
+@media (min-width: 768px) {
+    .babang-service-card {
+        padding: 24px;
+        border-radius: var(--radius-card);
+    }
+}
+
 .babang-service-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     box-shadow: var(--shadow-hover);
     border-color: rgba(14, 116, 144, 0.35);
 }
 
 .babang-service-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
     background: var(--babang-ice);
     color: var(--babang-teal);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.25rem;
-    margin-bottom: 16px;
+    font-size: 1.2rem;
+    margin-bottom: 14px;
 }
 
 .babang-service-title {
-    font-size: 1.08rem;
+    font-size: 1.04rem;
     font-weight: 800;
     color: var(--babang-navy);
-    margin-bottom: 8px;
+    margin: 0 0 8px 0;
 }
 
 .babang-service-desc {
     font-size: 0.82rem;
     color: var(--babang-text-muted);
     line-height: 1.62;
-    margin-bottom: 18px;
+    margin: 0;
+}
+
+/* ==========================================================================
+   APBDES & PETA WILAYAH SECTION
+   ========================================================================== */
+.babang-grid-apbdes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+    .babang-grid-apbdes {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .babang-span-7 {
+        grid-column: span 7 / span 7;
+    }
+    .babang-span-5 {
+        grid-column: span 5 / span 5;
+    }
+}
+
+.babang-col-flex {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.babang-grid-apbdes-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+    .babang-grid-apbdes-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.babang-apbdes-card {
+    background: #ffffff;
+    border: 1px solid var(--babang-border);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow-soft);
+}
+
+.babang-apbdes-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.babang-apbdes-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.babang-apbdes-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+}
+
+.babang-apbdes-amount {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--babang-navy);
+    margin-bottom: 4px;
+}
+
+.babang-progress-track {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.babang-progress-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+}
+
+.babang-apbdes-fallback {
+    background: #ffffff;
+    border: 1px solid var(--babang-border);
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+@media (min-width: 640px) {
+    .babang-apbdes-fallback {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.babang-map-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    min-height: 220px;
+    margin-top: 16px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--babang-border);
+    background: #ffffff;
+    box-shadow: var(--shadow-soft);
+}
+
+.babang-map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.babang-map-overlay {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(6, 47, 63, 0.92);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(125, 211, 252, 0.25);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 0.72rem;
+}
+
+.babang-map-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+@media (min-width: 640px) {
+    .babang-map-footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+/* ==========================================================================
+   APARATUR PEMERINTAH DESA (PAMONG)
+   ========================================================================== */
+.babang-grid-pamong {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (min-width: 640px) {
+    .babang-grid-pamong {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .babang-grid-pamong {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+.babang-pamong-card {
+    padding: 14px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid var(--babang-border);
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+    transition: all 0.25s ease;
+}
+
+.babang-pamong-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--babang-sky);
+    box-shadow: var(--shadow-hover);
+}
+
+.babang-pamong-photo {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 10px auto;
+    display: block;
+    border: 2px solid rgba(14, 116, 144, 0.25);
+}
+
+@media (min-width: 640px) {
+    .babang-pamong-photo {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+.babang-pamong-name {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--babang-navy);
+    margin: 0 0 6px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.babang-pamong-role {
+    display: inline-block;
+    max-width: 100%;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--babang-teal);
+    background: var(--babang-ice);
+    border: 1px solid #bae6fd;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* ==========================================================================
@@ -712,25 +1796,39 @@ a:hover {
    ========================================================================== */
 .babang-floating-visitor {
     position: fixed;
-    left: 18px;
-    bottom: 18px;
+    left: 10px;
+    bottom: 12px;
     z-index: 55;
+}
+
+@media (min-width: 640px) {
+    .babang-floating-visitor {
+        left: 18px;
+        bottom: 18px;
+    }
 }
 
 .babang-visitor-pill {
     display: inline-flex;
     align-items: center;
-    gap: 11px;
-    background: rgba(10, 82, 106, 0.92);
+    gap: 8px;
+    background: rgba(10, 82, 106, 0.94);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     color: #ffffff;
-    border: 1px solid rgba(125, 211, 252, 0.38);
+    border: 1px solid rgba(125, 211, 252, 0.4);
     border-radius: var(--radius-pill);
-    padding: 9px 16px;
-    box-shadow: 0 12px 28px rgba(4, 29, 40, 0.35);
+    padding: 6px 12px;
+    box-shadow: 0 10px 26px rgba(4, 29, 40, 0.36);
     cursor: pointer;
     transition: all 0.25s ease;
+}
+
+@media (min-width: 640px) {
+    .babang-visitor-pill {
+        gap: 11px;
+        padding: 9px 16px;
+    }
 }
 
 .babang-visitor-pill:hover {
@@ -738,11 +1836,32 @@ a:hover {
     transform: translateY(-2px);
 }
 
+.babang-visitor-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: #7dd3fc;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+    .babang-visitor-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 0.88rem;
+    }
+}
+
 .babang-visitor-popover {
     position: absolute;
     bottom: calc(100% + 10px);
     left: 0;
-    width: 245px;
+    width: min(245px, calc(100vw - 24px));
     background: #ffffff;
     color: var(--babang-text);
     border: 1px solid var(--babang-border);
@@ -758,29 +1877,44 @@ a:hover {
 
 .babang-floating-a11y {
     position: fixed;
-    right: 18px;
-    bottom: 18px;
+    right: 10px;
+    bottom: 12px;
     z-index: 55;
 }
 
+@media (min-width: 640px) {
+    .babang-floating-a11y {
+        right: 18px;
+        bottom: 18px;
+    }
+}
+
 .babang-a11y-btn {
-    width: 48px;
-    height: 48px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background: linear-gradient(135deg, #0e7490 0%, #062f3f 100%);
     color: #ffffff;
-    border: 2px solid rgba(125, 211, 252, 0.55);
-    box-shadow: 0 10px 26px rgba(6, 47, 63, 0.35);
+    border: 2px solid rgba(125, 211, 252, 0.58);
+    box-shadow: 0 10px 26px rgba(6, 47, 63, 0.36);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     cursor: pointer;
     transition: all 0.25s ease;
 }
 
+@media (min-width: 640px) {
+    .babang-a11y-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+    }
+}
+
 .babang-a11y-btn:hover {
-    transform: scale(1.08);
+    transform: scale(1.07);
     border-color: var(--babang-gold);
 }
 
@@ -788,7 +1922,7 @@ a:hover {
     position: absolute;
     bottom: calc(100% + 12px);
     right: 0;
-    width: 265px;
+    width: min(265px, calc(100vw - 24px));
     background: #ffffff;
     border: 1px solid var(--babang-border);
     border-radius: 18px;
@@ -859,22 +1993,61 @@ body.a11y-underline-links a {
 .babang-footer-wave svg {
     display: block;
     width: 100%;
-    height: 54px;
+    height: 36px;
+}
+
+@media (min-width: 768px) {
+    .babang-footer-wave svg {
+        height: 54px;
+    }
 }
 
 .babang-footer {
     background: linear-gradient(180deg, #062f3f 0%, #041d28 100%);
     color: #cbd5e1;
-    padding-top: 48px;
-    padding-bottom: 34px;
+    padding-top: 38px;
+    padding-bottom: 86px;
     margin-top: auto;
+}
+
+@media (min-width: 768px) {
+    .babang-footer {
+        padding-top: 48px;
+        padding-bottom: 36px;
+    }
+}
+
+.babang-grid-footer {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+}
+
+@media (min-width: 768px) {
+    .babang-grid-footer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .babang-grid-footer {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.babang-footer-logo {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 .babang-footer h4 {
     color: #ffffff;
     font-size: 1rem;
     font-weight: 800;
-    margin-bottom: 18px;
+    margin: 0 0 16px 0;
     position: relative;
     padding-bottom: 10px;
 }
@@ -901,224 +2074,37 @@ body.a11y-underline-links a {
 
 .babang-footer-bottom {
     border-top: 1px solid rgba(125, 211, 252, 0.14);
-    padding-top: 22px;
-    margin-top: 42px;
+    padding-top: 20px;
+    margin-top: 32px;
     font-size: 0.76rem;
     color: #94a3b8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: center;
 }
 
-/* ==========================================================================
-   MOBILE OPTIMIZATION — ANDROID COMPACT (SAMSUNG A05s / A5s 360px–430px)
-   ========================================================================== */
-@media (max-width: 639px) {
-    /* Topbar & Glass Navbar: zero crowding or horizontal clip on 360px */
-    .babang-topbar {
-        padding: 5px 0;
-        font-size: 0.7rem;
-    }
-
-    .babang-info-pill {
-        font-size: 0.62rem;
-        padding: 3.5px 9px;
-        gap: 4px;
-    }
-
-    .babang-top-gold-btn {
-        font-size: 0.66rem;
-        padding: 4.5px 10px;
-        gap: 5px;
-    }
-
-    .babang-navbar {
-        padding: 8px 0;
-    }
-
-    .babang-brand-badge {
-        font-size: 0.52rem;
-        padding: 1px 6px;
-    }
-
-    .babang-brand-name {
-        font-size: 0.94rem;
-        letter-spacing: 0.01em;
-    }
-
-    .babang-brand-sub {
-        font-size: 0.62rem;
-    }
-
-    .babang-subpage-offset {
-        padding-top: 96px;
-    }
-
-    /* Full-bleed Hero proportioned for 360x800 Android viewport */
-    .babang-hero-section {
-        min-height: auto;
-        padding: 118px 0 64px 0;
-    }
-
-    .babang-hero-glass-pill {
-        flex-direction: column;
-        gap: 5px;
-        padding: 7px 14px;
-        border-radius: 16px;
-        font-size: 0.7rem;
-        margin-bottom: 14px;
-        max-width: 100%;
-    }
-
-    .babang-hero-pill-gold {
-        font-size: 0.64rem;
-        padding: 3px 10px;
-    }
-
-    .babang-hero-tagline {
-        font-size: 1.05rem;
-        margin-bottom: 6px;
-    }
-
-    .babang-hero-title {
-        font-size: clamp(2rem, 9.5vw, 2.75rem);
-        margin-bottom: 12px;
-        line-height: 1.08;
-    }
-
-    .babang-hero-desc {
-        font-size: 0.875rem;
-        line-height: 1.65;
-        margin-bottom: 22px;
-        padding: 0 2px;
-    }
-
-    .btn-babang-gold,
-    .btn-babang-glass {
-        width: 100%;
-        min-height: 46px;
-        padding: 12px 20px;
-        font-size: 0.86rem;
-    }
-
-    /* Floating Overlap Stats: airy 2-column vertical cards (zero crushed text on 360px) */
-    .babang-stat-section {
-        margin-top: -26px;
-        padding-bottom: 16px;
-    }
-
-    .babang-stat-grid {
-        gap: 10px;
-    }
-
-    .babang-stat-card {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 13px 14px;
-        gap: 8px;
-        border-radius: 16px;
-    }
-
-    .babang-stat-icon {
-        width: 38px;
-        height: 38px;
-        border-radius: 11px;
-        font-size: 1rem;
-    }
-
-    .babang-stat-number {
-        font-size: 1.2rem;
-    }
-
-    .babang-stat-label {
-        font-size: 0.7rem;
-        line-height: 1.3;
-    }
-
-    /* Potensi & Service Cards comfortable spacing */
-    .babang-potensi-visual {
-        height: 155px;
-        padding: 14px;
-    }
-
-    .babang-service-card {
-        padding: 18px;
-        border-radius: 16px;
-    }
-
-    .babang-service-title {
-        font-size: 1rem;
-    }
-
-    /* Floating Visitor & Accessibility Widgets: compact & collision-free */
-    .babang-floating-visitor {
-        left: 10px;
-        bottom: 12px;
-    }
-
-    .babang-visitor-pill {
-        gap: 8px;
-        padding: 7px 12px;
-    }
-
-    .babang-visitor-popover {
-        width: min(245px, calc(100vw - 24px));
-    }
-
-    .babang-floating-a11y {
-        right: 10px;
-        bottom: 12px;
-    }
-
-    .babang-a11y-btn {
-        width: 44px;
-        height: 44px;
-        font-size: 1.1rem;
-    }
-
-    .babang-a11y-panel {
-        width: min(265px, calc(100vw - 24px));
-    }
-
-    /* Footer clearance so floating widgets never obscure copyright bar */
-    .babang-footer-wave svg {
-        height: 34px;
-    }
-
-    .babang-footer {
-        padding-top: 34px;
-        padding-bottom: 84px;
-    }
-
+@media (min-width: 768px) {
     .babang-footer-bottom {
-        margin-top: 28px;
-        text-align: center;
-    }
-
-    /* Responsive tables & media inside sub-pages (Arsip, APBDes, Statistik, Artikel) */
-    .prose table,
-    .table-responsive,
-    main table {
-        display: block;
-        width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    main img,
-    main iframe {
-        max-width: 100%;
+        flex-direction: row;
+        text-align: left;
+        margin-top: 42px;
     }
 }
 
-@media (max-width: 375px) {
-    .babang-brand-name {
-        font-size: 0.88rem;
-    }
+/* Responsive tables & embeds inside sub-pages */
+.prose table,
+.table-responsive,
+main table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
 
-    .babang-brand-sub {
-        font-size: 0.58rem;
-    }
-
-    .babang-visitor-pill {
-        padding: 6px 10px;
-        gap: 6px;
-    }
+main img,
+main iframe {
+    max-width: 100%;
 }

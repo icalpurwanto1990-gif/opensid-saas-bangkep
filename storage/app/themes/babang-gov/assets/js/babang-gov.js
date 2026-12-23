@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
         window.addEventListener('scroll', updateHeaderScroll, { passive: true });
     }
 
-    // 2. Mobile Menu Drawer Toggle
+    // 2. Mobile Menu Drawer Toggle (Self-contained .is-open state)
     const mobileMenuBtn = document.getElementById('govMobileMenuBtn');
     const mobileDrawer = document.getElementById('govMobileDrawer');
     const mobileOverlay = document.getElementById('govMobileOverlay');
@@ -27,16 +27,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function openMobileMenu() {
         if (mobileDrawer && mobileOverlay) {
-            mobileDrawer.classList.remove('-translate-x-full');
-            mobileOverlay.classList.remove('hidden');
+            mobileDrawer.classList.add('is-open');
+            mobileOverlay.classList.add('is-open');
             document.body.style.overflow = 'hidden';
         }
     }
 
     function closeMobileMenu() {
         if (mobileDrawer && mobileOverlay) {
-            mobileDrawer.classList.add('-translate-x-full');
-            mobileOverlay.classList.add('hidden');
+            mobileDrawer.classList.remove('is-open');
+            mobileOverlay.classList.remove('is-open');
             document.body.style.overflow = '';
         }
     }
@@ -44,6 +44,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
     if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', closeMobileMenu);
     if (mobileOverlay) mobileOverlay.addEventListener('click', closeMobileMenu);
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeMobileMenu();
+    });
 
     // 3. Animated Counter for Village Live Stats
     const counters = document.querySelectorAll('.gov-counter');

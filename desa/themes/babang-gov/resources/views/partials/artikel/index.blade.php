@@ -18,16 +18,16 @@
 @endif
 
 @section('content')
-    <div id="berita" class="mb-6 pb-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+    <div id="berita" class="babang-head-row" style="margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0;">
         <div>
-            <div class="babang-section-badge mb-2">
-                <i class="fas fa-newspaper text-[#f5b82e]"></i>
+            <div class="babang-section-badge">
+                <i class="fas fa-newspaper babang-accent-gold"></i>
                 <span>Warta &amp; Kabar Desa</span>
             </div>
-            <h2 class="text-2xl md:text-3xl font-black text-[#062f3f]">{{ $title }}</h2>
+            <h2 class="babang-section-title" style="margin-bottom: 0;">{{ $title }}</h2>
         </div>
-        <a href="{{ site_url('arsip') }}" class="text-xs font-bold text-[#0e7490] hover:text-[#062f3f] flex items-center gap-1.5 shrink-0">
-            Arsip Lengkap <i class="fas fa-chevron-right text-[10px]"></i>
+        <a href="{{ site_url('arsip') }}" style="font-size: 0.78rem; font-weight: 800; color: #0e7490; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;">
+            Arsip Lengkap <i class="fas fa-chevron-right" style="font-size: 10px;"></i>
         </a>
     </div>
 

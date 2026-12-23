@@ -23,70 +23,69 @@
 <!-- FLOATING VISITOR COUNTER (BOTTOM-LEFT) -->
 <div class="babang-floating-visitor notranslate" translate="no">
     <div id="babangVisitorPopover" class="babang-visitor-popover">
-        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
-            <span class="text-xs font-extrabold text-[#062f3f]"><i class="fas fa-chart-line text-[#0e7490] mr-1.5"></i> Statistik Pengunjung</span>
-            <span class="w-2 h-2 rounded-full bg-[#14b8a6]"></span>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid #f1f5f9;">
+            <span style="font-size:0.75rem;font-weight:800;color:#062f3f;"><i class="fas fa-chart-line" style="color:#0e7490;margin-right:6px;"></i> Statistik Pengunjung</span>
+            <span style="width:8px;height:8px;border-radius:50%;background:#14b8a6;display:inline-block;"></span>
         </div>
-        <div class="space-y-2 text-xs">
-            <div class="flex items-center justify-between">
-                <span class="text-slate-500">Hari Ini</span>
-                <strong class="text-[#062f3f]">{{ number_format($vHariIni, 0, ',', '.') }}</strong>
+        <div style="display:flex;flex-direction:column;gap:7px;font-size:0.75rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="color:#64748b;">Hari Ini</span>
+                <strong style="color:#062f3f;">{{ number_format($vHariIni, 0, ',', '.') }}</strong>
             </div>
-            <div class="flex items-center justify-between">
-                <span class="text-slate-500">Kemarin</span>
-                <strong class="text-[#062f3f]">{{ number_format($vKemarin, 0, ',', '.') }}</strong>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="color:#64748b;">Kemarin</span>
+                <strong style="color:#062f3f;">{{ number_format($vKemarin, 0, ',', '.') }}</strong>
             </div>
-            <div class="flex items-center justify-between pt-1.5 border-t border-slate-100">
-                <span class="text-slate-600 font-semibold">Total Kunjungan</span>
-                <strong class="text-[#0e7490]">{{ number_format($vTotal, 0, ',', '.') }}</strong>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:6px;border-top:1px solid #f1f5f9;">
+                <span style="color:#475569;font-weight:600;">Total Kunjungan</span>
+                <strong style="color:#0e7490;">{{ number_format($vTotal, 0, ',', '.') }}</strong>
             </div>
         </div>
     </div>
 
     <button id="babangVisitorToggle" type="button" class="babang-visitor-pill" aria-label="Statistik Pengunjung">
-        <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-[#7dd3fc] text-sm">
+        <span class="babang-visitor-icon">
             <i class="fas fa-chart-bar"></i>
         </span>
-        <div class="text-left leading-tight">
-            <div class="text-[10px] font-semibold text-sky-200">Pengunjung Hari Ini</div>
-            <div class="text-sm font-black text-white">{{ number_format($vHariIni, 0, ',', '.') }}</div>
+        <div style="text-align:left;line-height:1.15;">
+            <div style="font-size:10px;font-weight:600;color:#bae6fd;">Pengunjung Hari Ini</div>
+            <div style="font-size:0.84rem;font-weight:900;color:#ffffff;">{{ number_format($vHariIni, 0, ',', '.') }}</div>
         </div>
-        <i id="babangVisitorChevron" class="fas fa-chevron-up text-[10px] text-sky-200 ml-1 transition-transform duration-200"></i>
+        <i id="babangVisitorChevron" class="fas fa-chevron-up" style="font-size:10px;color:#bae6fd;margin-left:2px;transition:transform 0.2s;"></i>
     </button>
 </div>
 
 <!-- FLOATING ACCESSIBILITY WIDGET (BOTTOM-RIGHT) -->
 <div class="babang-floating-a11y notranslate" translate="no">
     <div id="babangA11yPanel" class="babang-a11y-panel">
-        <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-100">
-            <span class="text-xs font-extrabold text-[#062f3f]">
-                <i class="fas fa-universal-access text-[#0e7490] mr-1.5"></i> Menu Aksesibilitas
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid #f1f5f9;">
+            <span style="font-size:0.75rem;font-weight:800;color:#062f3f;">
+                <i class="fas fa-universal-access" style="color:#0e7490;margin-right:6px;"></i> Menu Aksesibilitas
             </span>
-            <button id="a11yReset" type="button" class="text-[10px] font-bold text-rose-600 hover:underline">Reset</button>
+            <button id="a11yReset" type="button" style="font-size:11px;font-weight:700;color:#e11d48;background:none;border:none;cursor:pointer;">Reset</button>
         </div>
 
-        <!-- Font Scale -->
-        <div class="flex items-center justify-between mb-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="text-xs font-bold text-[#062f3f]">Ukuran Teks</span>
-            <div class="flex items-center gap-1.5">
-                <button id="a11yFontDec" type="button" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-xs font-extrabold text-[#062f3f] hover:border-[#0e7490]">A-</button>
-                <span id="a11yFontVal" class="text-[11px] font-bold text-[#0e7490] w-9 text-center">100%</span>
-                <button id="a11yFontInc" type="button" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-xs font-extrabold text-[#062f3f] hover:border-[#0e7490]">A+</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:8px 10px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <span style="font-size:0.75rem;font-weight:700;color:#062f3f;">Ukuran Teks</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+                <button id="a11yFontDec" type="button" style="width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid #cbd5e1;font-size:0.75rem;font-weight:800;color:#062f3f;cursor:pointer;">A-</button>
+                <span id="a11yFontVal" style="font-size:11px;font-weight:700;color:#0e7490;min-width:36px;text-align:center;">100%</span>
+                <button id="a11yFontInc" type="button" style="width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid #cbd5e1;font-size:0.75rem;font-weight:800;color:#062f3f;cursor:pointer;">A+</button>
             </div>
         </div>
 
-        <div class="space-y-2">
+        <div style="display:flex;flex-direction:column;gap:8px;">
             <button type="button" class="babang-a11y-opt" data-a11y-toggle="contrast">
-                <span><i class="fas fa-adjust mr-1.5"></i> Kontras Tinggi</span>
-                <i class="fas fa-toggle-on text-sm"></i>
+                <span><i class="fas fa-adjust" style="margin-right:6px;"></i> Kontras Tinggi</span>
+                <i class="fas fa-toggle-on"></i>
             </button>
             <button type="button" class="babang-a11y-opt" data-a11y-toggle="grayscale">
-                <span><i class="fas fa-eye mr-1.5"></i> Mode Abu-abu</span>
-                <i class="fas fa-toggle-on text-sm"></i>
+                <span><i class="fas fa-eye" style="margin-right:6px;"></i> Mode Abu-abu</span>
+                <i class="fas fa-toggle-on"></i>
             </button>
             <button type="button" class="babang-a11y-opt" data-a11y-toggle="underline">
-                <span><i class="fas fa-underline mr-1.5"></i> Garis Bawah Tautan</span>
-                <i class="fas fa-toggle-on text-sm"></i>
+                <span><i class="fas fa-underline" style="margin-right:6px;"></i> Garis Bawah Tautan</span>
+                <i class="fas fa-toggle-on"></i>
             </button>
         </div>
     </div>

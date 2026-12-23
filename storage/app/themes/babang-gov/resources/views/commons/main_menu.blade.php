@@ -15,8 +15,8 @@
     };
 @endphp
 
-<!-- Desktop Navigation -->
-<nav class="hidden lg:flex items-center gap-1" role="navigation">
+<!-- Desktop Navigation (100% Self-Contained CSS) -->
+<nav class="babang-desktop-nav" role="navigation">
     <a href="{{ site_url('/') }}" class="babang-nav-item {{ request()->is('/') ? 'active' : '' }}" title="Beranda Utama">
         <i class="fas fa-home"></i>
         <span>Beranda</span>
@@ -28,36 +28,33 @@
                 $has_dropdown = count($menu['childrens'] ?? []) > 0;
                 $menuIcon = $resolveMenuIcon((string) ($menu['nama'] ?? ''));
             @endphp
-            <div class="relative group">
-                <a href="{{ $has_dropdown ? '#!' : $menu['link_url'] }}"
-                   class="babang-nav-item cursor-pointer">
+            <div class="babang-nav-group">
+                <a href="{{ $has_dropdown ? '#!' : $menu['link_url'] }}" class="babang-nav-item">
                     <i class="fas {{ $menuIcon }}"></i>
                     <span>{!! $menu['nama'] !!}</span>
                     @if ($has_dropdown)
-                        <i class="fas fa-chevron-down !text-[9px] !text-sky-200 ml-0.5 transition-transform duration-200 group-hover:rotate-180"></i>
+                        <i class="fas fa-chevron-down babang-nav-chevron"></i>
                     @endif
                 </a>
 
                 @if ($has_dropdown)
-                    <div class="absolute right-0 lg:left-0 top-full pt-2 hidden group-hover:block z-50 min-w-[235px]">
-                        <div class="bg-[#062f3f]/95 backdrop-blur-xl border border-sky-300/20 rounded-[18px] shadow-2xl py-2 overflow-hidden">
+                    <div class="babang-dropdown">
+                        <div class="babang-dropdown-card">
                             @foreach ($menu['childrens'] as $child)
                                 @php $child_has_dropdown = count($child['childrens'] ?? []) > 0; @endphp
-                                <div class="relative group/sub">
-                                    <a href="{{ $child_has_dropdown ? '#!' : $child['link_url'] }}"
-                                       class="flex items-center justify-between px-4 py-2.5 text-xs font-bold text-sky-50 hover:text-[#f5b82e] hover:bg-white/10 transition-colors">
+                                <div class="babang-sub-group">
+                                    <a href="{{ $child_has_dropdown ? '#!' : $child['link_url'] }}" class="babang-dropdown-link">
                                         <span>{!! $child['nama'] !!}</span>
                                         @if ($child_has_dropdown)
-                                            <i class="fas fa-chevron-right text-[9px] text-sky-300"></i>
+                                            <i class="fas fa-chevron-right" style="font-size: 9px; color: #7dd3fc;"></i>
                                         @endif
                                     </a>
 
                                     @if ($child_has_dropdown)
-                                        <div class="absolute left-full top-0 pl-1 hidden group-hover/sub:block z-50 min-w-[215px]">
-                                            <div class="bg-[#062f3f]/95 backdrop-blur-xl border border-sky-300/20 rounded-[18px] shadow-2xl py-2 overflow-hidden">
+                                        <div class="babang-sub-dropdown">
+                                            <div class="babang-dropdown-card">
                                                 @foreach ($child['childrens'] as $grandchild)
-                                                    <a href="{{ $grandchild['link_url'] }}"
-                                                       class="block px-4 py-2 text-xs font-semibold text-sky-50 hover:text-[#f5b82e] hover:bg-white/10 transition-colors">
+                                                    <a href="{{ $grandchild['link_url'] }}" class="babang-dropdown-link">
                                                         {!! $grandchild['nama'] !!}
                                                     </a>
                                                 @endforeach
@@ -81,10 +78,9 @@
     @endif
 </nav>
 
-<!-- Mobile Toggle Button -->
-<div class="lg:hidden flex items-center gap-2 shrink-0">
-    <button id="govMobileMenuBtn" type="button"
-            class="inline-flex items-center gap-1.5 sm:gap-2 bg-[#f5b82e] hover:bg-[#eab308] text-[#062f3f] px-3.5 sm:px-4 py-2 min-h-[38px] rounded-full text-xs font-extrabold shadow-md transition">
+<!-- Mobile Toggle Button (Explicit Gold Pill) -->
+<div class="babang-mobile-menu-wrap">
+    <button id="govMobileMenuBtn" type="button" class="babang-mobile-menu-btn" aria-label="Buka Menu Navigasi">
         <i class="fas fa-bars"></i>
         <span>Menu</span>
     </button>

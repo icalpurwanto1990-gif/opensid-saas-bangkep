@@ -37,17 +37,17 @@
 
 @if (!empty($statsData))
     <section class="babang-stat-section">
-        <div class="container mx-auto px-4 lg:px-8">
+        <div class="babang-container">
             <div class="babang-stat-grid">
                 @foreach ($statsData as $stat)
                     <div class="babang-stat-card">
                         <div class="babang-stat-icon" style="background-color: {{ $stat['bg'] }}; color: {{ $stat['color'] }};">
                             <i class="fas {{ $stat['icon'] }}"></i>
                         </div>
-                        <div>
+                        <div style="min-width: 0;">
                             <div class="babang-stat-number gov-counter" data-target="{{ $stat['value'] }}">
                                 {{ number_format($stat['value'], 0, ',', '.') }}
-                                <span class="stat-unit text-[10px] font-bold text-slate-400 font-sans ml-0.5">{{ $stat['unit'] }}</span>
+                                <span class="stat-unit" style="font-size: 11px; font-weight: 700; color: #94a3b8; margin-left: 2px;">{{ $stat['unit'] }}</span>
                             </div>
                             <div class="babang-stat-label">{{ $stat['label'] }}</div>
                         </div>
