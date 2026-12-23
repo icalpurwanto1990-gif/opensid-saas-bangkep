@@ -70,13 +70,40 @@ jobs:
               docker exec opensid_staging_db sh -c "mysqldump -u root -p'${DB_ROOT_PASS}' --single-transaction --routines --triggers opensid_bobu | mysql -u root -p'${DB_ROOT_PASS}' opensid_babang" || true
             fi
 
+            docker exec opensid_staging_db mysql -u root -p"${DB_ROOT_PASS}" -e "
+            UPDATE \`opensid_diskominfo\`.\`diskominfo_tenants\`
+            SET nama_desa='Desa Babang', slug='babang', kecamatan='Bulagi Selatan', kode_desa='72.07.09.2015',
+                subdomain='babang.banggaikep.go.id', custom_domain='babang-bulagiselatan.desa.id',
+                url_portal='http://babang-bulagiselatan.desa.id:8091', api_token='token_babang_bangkep_2026',
+                db_name='opensid_babang', lat=-1.543200, lng=122.944500
+            WHERE slug='bobu';
+            UPDATE \`opensid_diskominfo\`.\`diskominfo_tenants\`
+            SET url_portal = REPLACE(url_portal, ':8090', ':8091')
+            WHERE url_portal LIKE '%:8090%';
+            " 2>/dev/null || true
+
+            docker exec opensid_staging_db mysql -u root -p"${DB_ROOT_PASS}" -e "
+            UPDATE \`opensid_babang\`.\`config\`
+            SET nama_desa='Babang', kode_desa='7207092015', kode_desa_bps='7207092015',
+                nama_kecamatan='Bulagi Selatan', kode_kecamatan='720709', kode_pos='94882',
+                email_desa='pemdes@babang-bulagiselatan.desa.id',
+                website='http://babang-bulagiselatan.desa.id:8091',
+                alamat_kantor='Jl. Trans Bulagi Selatan, Desa Babang, Kec. Bulagi Selatan',
+                lat=-1.543200, lng=122.944500
+            WHERE LOWER(COALESCE(nama_desa, '')) LIKE '%bobu%' OR COALESCE(nama_desa, '') = '';
+            " 2>/dev/null || true
+
             echo "📦 [5/6] Menjalankan migrasi database, seeder Desa Babang, Diskominfo, & aktivasi tema babang-gov..."
-            docker exec opensid_staging_app php artisan migrate --force || true
-            docker exec opensid_staging_app php artisan opensid:seed-babang || true
-            docker exec opensid_staging_app php artisan diskominfo:setup-db || true
-            docker exec opensid_staging_app php artisan opensid:activate-theme babang-gov || true
-            docker exec opensid_staging_app php artisan view:clear || true
-            docker exec opensid_staging_app php artisan optimize:clear || true
+            docker exec opensid_staging_app chown -R www-data:www-data /var/www/html/storage /var/www/html/desa || true
+            docker exec opensid_staging_app chmod -R 777 /var/www/html/storage /var/www/html/desa || true
+            docker exec -u www-data opensid_staging_app php artisan migrate --force || true
+            docker exec -u www-data opensid_staging_app php artisan opensid:seed-babang || true
+            docker exec -u www-data opensid_staging_app php artisan diskominfo:setup-db || true
+            docker exec -u www-data opensid_staging_app php artisan opensid:activate-theme babang-gov || true
+            docker exec -u www-data opensid_staging_app php artisan view:clear || true
+            docker exec -u www-data opensid_staging_app php artisan optimize:clear || true
+            docker exec opensid_staging_app chown -R www-data:www-data /var/www/html/storage /var/www/html/desa || true
+            docker exec opensid_staging_app chmod -R 777 /var/www/html/storage /var/www/html/desa || true
 
             echo "🔄 [6/6] Memuat ulang Nginx & PHP-FPM..."
             docker restart opensid_staging_web opensid_staging_app || true

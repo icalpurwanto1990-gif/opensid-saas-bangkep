@@ -199,14 +199,22 @@ class Web_Controller extends MY_Controller
             $data = app('ci')->cache->file->get('status_langganan');
 
             // safety check kalau data kosong
-            if (empty($data->body->pemesanan)) {
-                app('ci')->header['desa']                 = collect(identitas())->toArray();
-                app('ci')->header['perbaharui_langganan'] = true;
-                PelangganService::perbaruiLangganan();
-                $data = app('ci')->cache->file->get('status_langganan');
+            if (! is_object($data) || ! isset($data->body) || empty($data->body->pemesanan)) {
+                try {
+                    app('ci')->header['desa']                 = collect(identitas())->toArray();
+                    app('ci')->header['perbaharui_langganan'] = true;
+                    PelangganService::perbaruiLangganan();
+                    $data = app('ci')->cache->file->get('status_langganan');
+                } catch (\Throwable $e) {
+                    // Abaikan kegagalan sinkronisasi langganan/token layanan eksternal agar portal publik tetap dapat diakses
+                }
             }
 
-            $pemesanan = collect($data->body->pemesanan)
+            $rawPemesanan = (is_object($data) && isset($data->body) && is_object($data->body) && isset($data->body->pemesanan))
+                ? $data->body->pemesanan
+                : [];
+
+            $pemesanan = collect($rawPemesanan)
                 ->pluck('layanan')
                 ->flatten(1)
                 ->filter(static fn ($layanan) => isset($layanan->nama_kategori) && $layanan->nama_kategori === 'Tema')

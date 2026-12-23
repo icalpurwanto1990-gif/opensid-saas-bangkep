@@ -91,23 +91,26 @@ return [
         ],
 
         'single' => [
-            'driver' => 'single',
-            'path'   => storage_path('logs/opensid.log'),
-            'level'  => 'debug',
+            'driver'     => 'single',
+            'path'       => storage_path('logs/opensid.log'),
+            'level'      => 'debug',
+            'permission' => 0666,
         ],
 
         'daily' => [
-            'driver' => 'daily',
-            'path'   => storage_path('logs/opensid.log'),
-            'level'  => 'debug',
-            'days'   => 14,
+            'driver'     => 'daily',
+            'path'       => storage_path('logs/opensid.log'),
+            'level'      => 'debug',
+            'days'       => 14,
+            'permission' => 0666,
         ],
 
         'query' => [
-            'driver' => 'single',
-            'path'   => storage_path('logs/query.log'),
-            'level'  => 'debug',
-            'days'   => 14,
+            'driver'     => 'single',
+            'path'       => storage_path('logs/query.log'),
+            'level'      => 'debug',
+            'days'       => 14,
+            'permission' => 0666,
         ],
 
         'slack' => [
