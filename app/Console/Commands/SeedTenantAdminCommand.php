@@ -114,7 +114,7 @@ class SeedTenantAdminCommand extends Command
                     $pdo->exec("USE `opensid_diskominfo`");
                     $pdo->prepare("UPDATE `diskominfo_tenants` SET `url_portal` = ?, `custom_domain` = ? WHERE `slug` = ?")
                         ->execute([
-                            "http://{$domainResmi}:8090",
+                            "http://{$domainResmi}:8091",
                             $domainResmi,
                             $slug,
                         ]);
@@ -130,10 +130,10 @@ class SeedTenantAdminCommand extends Command
                     ['Basis Data Fisik', $dbName],
                     ['Username Admin Desa', $user],
                     ['Password Admin Desa', $pass],
-                    ['Domain Resmi Desa', "{$domainResmi}:8090"],
-                    ['URL Login Mandiri Desa (Domain)', "http://{$domainResmi}:8090/index.php/siteman"],
-                    ['URL Login Alternatif (IP VPS)', "http://148.230.102.95:8090/index.php/siteman?desa={$slug}"],
-                    ['Portal Publik Desa', "http://{$domainResmi}:8090"],
+                    ['Domain Resmi Desa', "{$domainResmi}:8091"],
+                    ['URL Login Mandiri Desa (Domain)', "http://{$domainResmi}:8091/index.php/siteman"],
+                    ['URL Login Alternatif (IP VPS)', "http://148.230.102.95:8091/index.php/siteman?desa={$slug}"],
+                    ['Portal Publik Desa', "http://{$domainResmi}:8091"],
                 ]
             );
 

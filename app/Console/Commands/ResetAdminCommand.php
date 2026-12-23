@@ -74,7 +74,7 @@ class ResetAdminCommand extends Command
         $this->info("   Config ID : {$configId}");
         $this->info("   Status    : Aktif (Active = 1)");
         $this->info('================================================================');
-        $this->info('👉 Silakan login di: http://148.230.102.95:8090/index.php/siteman');
+        $this->info('👉 Silakan login di: http://148.230.102.95:8091/index.php/siteman');
 
         return Command::SUCCESS;
     }

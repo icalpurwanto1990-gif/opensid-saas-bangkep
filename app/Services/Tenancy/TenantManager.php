@@ -226,7 +226,7 @@ class TenantManager
                 'slug'            => 'babang',
                 'subdomain'       => 'babang.banggaikep.go.id',
                 'custom_domain'   => 'babang-bulagiselatan.desa.id',
-                'url_portal'      => 'http://babang-bulagiselatan.desa.id:8090',
+                'url_portal'      => 'http://babang-bulagiselatan.desa.id:8091',
                 'kecamatan'       => 'Bulagi Selatan',
                 'kabupaten'       => 'Banggai Kepulauan',
                 'provinsi'        => 'Sulawesi Tengah',

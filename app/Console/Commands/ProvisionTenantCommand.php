@@ -141,8 +141,8 @@ class ProvisionTenantCommand extends Command
             $this->info("🎉 SUKSES! Basis Data Desa {$namaDesa} Berhasil Dibuat & Terisolasi!");
             $this->info('===============================================================');
             $this->info("👉 Basis Data Fisik : {$targetDb}");
-            $this->info("👉 Portal Publik    : http://148.230.102.95:8090/index.php?desa={$slug}");
-            $this->info("👉 Admin Login      : http://148.230.102.95:8090/index.php/siteman?desa={$slug}");
+            $this->info("👉 Portal Publik    : http://148.230.102.95:8091/index.php?desa={$slug}");
+            $this->info("👉 Admin Login      : http://148.230.102.95:8091/index.php/siteman?desa={$slug}");
             $this->info("👉 Kredensial Default : Username: admin | Password: sid304");
             $this->info('===============================================================');
 

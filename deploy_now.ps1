@@ -1,4 +1,4 @@
-# ==============================================================================
+﻿# ==============================================================================
 # SCRIPT SATU PINTU: OTOMATIS COMMIT, PUSH KE GITHUB & TRIGGER DEPLOY VPS
 # Proyek: OpenSID SaaS & Diskominfo Command Center Banggai Kepulauan
 # ==============================================================================
@@ -56,7 +56,7 @@ if ($LASTEXITCODE -eq 0) {
     Write-Host "======================================================================" -ForegroundColor Green
     Write-Host "💡 GitHub Actions sedang memproses pengiriman otomatis ke server VPS Anda." -ForegroundColor White
     Write-Host "   Dalam 30-60 detik, aplikasi di VPS langsung terupdate di:" -ForegroundColor White
-    Write-Host "   🌐 http://148.230.102.95:8090/index.php/diskominfo" -ForegroundColor Green
+    Write-Host "   🌐 http://148.230.102.95:8091/index.php/diskominfo" -ForegroundColor Green
     Write-Host "======================================================================" -ForegroundColor Green
 } else {
     Write-Host ""

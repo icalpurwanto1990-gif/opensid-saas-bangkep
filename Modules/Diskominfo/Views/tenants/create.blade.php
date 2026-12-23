@@ -170,7 +170,7 @@
             </p>
             <pre style="background: rgba(0, 0, 0, 0.5); padding: 0.75rem; border-radius: 6px; font-size: 0.72rem; color: #38bdf8; overflow-x: auto; font-family: 'JetBrains Mono', monospace; border: 1px solid rgba(255, 255, 255, 0.08); margin: 0;">
 curl -X POST \
-  http://148.230.102.95:8090/index.php/diskominfo/api/ingest \
+  http://148.230.102.95:8091/index.php/diskominfo/api/ingest \
   -H "X-Diskominfo-Token: KAB_BANGKEP_SECURE_TOKEN_2026" \
   -H "Content-Type: application/json" \
   -d '{

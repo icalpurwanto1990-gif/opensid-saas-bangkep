@@ -34,12 +34,17 @@ jobs:
 
             echo "🔧 [2/6] Menyiapkan .env (migrasi aman Desa Babang) & hak akses direktori..."
             if [ -f .env ]; then
+              sed -i 's/^APP_PORT=8090/APP_PORT=8091/' .env
+              sed -i 's/^PMA_PORT=8091/PMA_PORT=8092/' .env
               sed -i 's/^DB_DATABASE=opensid_bobu/DB_DATABASE=opensid_babang/' .env
               sed -i 's/^KECAMATAN=Tinangkung Selatan/KECAMATAN=Bulagi Selatan/' .env
               sed -i 's/^DESA_PILOT=Desa Bobu/DESA_PILOT=Desa Babang/' .env
               sed -i 's/^SUBDOMAIN_PILOT=bobu\.banggaikep\.go\.id/SUBDOMAIN_PILOT=babang.banggaikep.go.id/' .env
             else
               cp .env.docker .env
+            fi
+            if command -v ufw >/dev/null 2>&1; then
+              ufw allow 8091/tcp || true
             fi
             chmod +x update_from_github.sh deploy_staging.sh || true
             mkdir -p storage/logs storage/framework/cache storage/framework/views storage/framework/sessions desa/upload desa/config
@@ -76,4 +81,4 @@ jobs:
             echo "🔄 [6/6] Memuat ulang Nginx & PHP-FPM..."
             docker restart opensid_staging_web opensid_staging_app || true
 
-            echo "🎉 Auto-deployment Desa Babang ke VPS Staging Berhasil!"
+            echo "🎉 Auto-deployment Desa Babang ke VPS Staging (Port 8091) Berhasil!"

@@ -2,7 +2,7 @@
 
 **Aplikasi**: OpenSID SaaS Multi-Tenant & Diskominfo Command Center  
 **Wilayah**: Kabupaten Banggai Kepulauan (Pilot: Desa Babang, Kec. Bulagi Selatan)  
-**Port Bebas Bentrok**: Web App `8090` • phpMyAdmin `8091` • MariaDB `3308`  
+**Port Bebas Bentrok**: Web App `8091` • phpMyAdmin `8092` • MariaDB `3308`  
 
 ---
 
@@ -22,12 +22,12 @@
    ```bash
    docker compose up -d --build
    ```
-5. Buka browser Anda dan akses port **8090**:
-   - **Command Center Diskominfo**: [http://localhost:8090/index.php/diskominfo](http://localhost:8090/index.php/diskominfo)
-   - **Manajemen Desa SaaS**: [http://localhost:8090/index.php/diskominfo/desa](http://localhost:8090/index.php/diskominfo/desa)
-   - **WebGIS Spasial Bangkep**: [http://localhost:8090/index.php/diskominfo/gis](http://localhost:8090/index.php/diskominfo/gis)
-   - **Portal Desa Babang**: [http://localhost:8090/index.php?desa=babang](http://localhost:8090/index.php?desa=babang)
-   - **phpMyAdmin (Kelola DB)**: [http://localhost:8091](http://localhost:8091) *(User: `root`, Password: `opensid_root_secret`)*
+5. Buka browser Anda dan akses port **8091**:
+   - **Command Center Diskominfo**: [http://localhost:8091/index.php/diskominfo](http://localhost:8091/index.php/diskominfo)
+   - **Manajemen Desa SaaS**: [http://localhost:8091/index.php/diskominfo/desa](http://localhost:8091/index.php/diskominfo/desa)
+   - **WebGIS Spasial Bangkep**: [http://localhost:8091/index.php/diskominfo/gis](http://localhost:8091/index.php/diskominfo/gis)
+   - **Portal Desa Babang**: [http://localhost:8091/index.php?desa=babang](http://localhost:8091/index.php?desa=babang)
+   - **phpMyAdmin (Kelola DB)**: [http://localhost:8092](http://localhost:8092) *(User: `root`, Password: `opensid_root_secret`)*
 
 ---
 
@@ -59,11 +59,11 @@ bash deploy_staging.sh
 ```
 
 ### Langkah 4: Akses Aplikasi di Server VPS Staging
-Setelah proses selesai, aplikasi langsung aktif di port **8090**:
-- **Diskominfo Command Center**: `http://<IP_VPS_ANDA>:8090/index.php/diskominfo`
-- **Monitoring Desa Terintegrasi**: `http://<IP_VPS_ANDA>:8090/index.php/diskominfo/desa`
-- **Peta WebGIS Banggai Kepulauan**: `http://<IP_VPS_ANDA>:8090/index.php/diskominfo/gis`
-- **Portal Percontohan Desa Babang**: `http://<IP_VPS_ANDA>:8090/index.php?desa=babang`
+Setelah proses selesai, aplikasi langsung aktif di port **8091**:
+- **Diskominfo Command Center**: `http://<IP_VPS_ANDA>:8091/index.php/diskominfo`
+- **Monitoring Desa Terintegrasi**: `http://<IP_VPS_ANDA>:8091/index.php/diskominfo/desa`
+- **Peta WebGIS Banggai Kepulauan**: `http://<IP_VPS_ANDA>:8091/index.php/diskominfo/gis`
+- **Portal Percontohan Desa Babang**: `http://<IP_VPS_ANDA>:8091/index.php?desa=babang`
 
 ---
 
@@ -96,7 +96,7 @@ docker exec -it opensid_staging_app php artisan migrate
 #### Cara B: Melalui Web Installer Wizard
 Buka browser Anda dan akses:
 ```text
-http://<IP_VPS_ANDA>:8090/install
+http://<IP_VPS_ANDA>:8091/install
 ```
 Ikuti petunjuk konfigurasi di layar untuk inisialisasi basis data interaktif.
 
@@ -174,7 +174,7 @@ Kapan pun Anda selesai mengedit kode di laptop, buka PowerShell di folder `app_b
 Skrip ini akan otomatis:
 1. Men-stage dan men-commit semua perubahan terbaru.
 2. Melakukan `git push origin main` ke GitHub Anda.
-3. Memicu GitHub Actions untuk meng-update kontainer di VPS (`148.230.102.95:8090`).
+3. Memicu GitHub Actions untuk meng-update kontainer di VPS (`148.230.102.95:8091`).
 
 ---
 

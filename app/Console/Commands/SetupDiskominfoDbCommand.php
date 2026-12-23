@@ -158,7 +158,7 @@ class SetupDiskominfoDbCommand extends Command
                 `nama_propinsi` VARCHAR(100) NOT NULL DEFAULT 'Sulawesi Tengah',
                 `kode_pos` VARCHAR(10) NOT NULL DEFAULT '94785',
                 `email_desa` VARCHAR(100) NULL DEFAULT 'diskominfo@banggaikep.go.id',
-                `website` VARCHAR(150) NULL DEFAULT 'http://148.230.102.95:8090/index.php/diskominfo'
+                `website` VARCHAR(150) NULL DEFAULT 'http://148.230.102.95:8091/index.php/diskominfo'
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 
             $pdo->exec("INSERT IGNORE INTO `config` (`id`, `nama_desa`, `kode_desa`) VALUES (1, 'Diskominfo Kabupaten Banggai Kepulauan', '7207000000')");
@@ -239,7 +239,7 @@ class SetupDiskominfoDbCommand extends Command
                     kode_desa = '72.07.09.2015',
                     subdomain = 'babang.banggaikep.go.id',
                     custom_domain = 'babang-bulagiselatan.desa.id',
-                    url_portal = 'http://babang-bulagiselatan.desa.id:8090',
+                    url_portal = 'http://babang-bulagiselatan.desa.id:8091',
                     api_token = 'token_babang_bangkep_2026',
                     db_name = 'opensid_babang',
                     lat = -1.543200,
@@ -248,6 +248,8 @@ class SetupDiskominfoDbCommand extends Command
             } elseif ($legacyCheck && $babangCheck) {
                 $pdo->prepare("DELETE FROM diskominfo_tenants WHERE id = ?")->execute([$legacyCheck['id']]);
             }
+            // Sinkronisasi port 8090 -> 8091 untuk seluruh tenant internal SaaS yang sudah ada
+            $pdo->exec("UPDATE diskominfo_tenants SET url_portal = REPLACE(url_portal, ':8090', ':8091') WHERE url_portal LIKE '%:8090%'");
 
             $tenantsData = [
                 [
@@ -260,7 +262,7 @@ class SetupDiskominfoDbCommand extends Command
                     'vendor_contact'  => 'diskominfo@banggaikep.go.id / 0821-9988-7766',
                     'subdomain'       => 'babang.banggaikep.go.id',
                     'custom_domain'   => 'babang-bulagiselatan.desa.id',
-                    'url_portal'      => 'http://babang-bulagiselatan.desa.id:8090',
+                    'url_portal'      => 'http://babang-bulagiselatan.desa.id:8091',
                     'sla_target'      => 99.50,
                     'uptime_pct'      => 99.92,
                     'latency_ms'      => 45,
@@ -284,7 +286,7 @@ class SetupDiskominfoDbCommand extends Command
                     'tipe_server'     => 'internal_saas',
                     'vendor_name'     => 'Diskominfo Banggai Kepulauan (Cloud)',
                     'vendor_contact'  => 'diskominfo@banggaikep.go.id',
-                    'url_portal'      => 'http://148.230.102.95:8090/index.php?desa=mansamat',
+                    'url_portal'      => 'http://148.230.102.95:8091/index.php?desa=mansamat',
                     'sla_target'      => 99.50,
                     'uptime_pct'      => 99.80,
                     'latency_ms'      => 52,
@@ -380,7 +382,7 @@ class SetupDiskominfoDbCommand extends Command
                     'tipe_server'     => 'internal_saas',
                     'vendor_name'     => 'Diskominfo Banggai Kepulauan (Cloud)',
                     'vendor_contact'  => 'diskominfo@banggaikep.go.id',
-                    'url_portal'      => 'http://148.230.102.95:8090/index.php?desa=tataba',
+                    'url_portal'      => 'http://148.230.102.95:8091/index.php?desa=tataba',
                     'sla_target'      => 99.50,
                     'uptime_pct'      => 99.88,
                     'latency_ms'      => 48,
@@ -431,7 +433,7 @@ class SetupDiskominfoDbCommand extends Command
             $this->line(" • Basis Data        : {$targetDb}");
             $this->line(" • Username Admin    : {$adminUser}");
             $this->line(" • Password Admin    : {$adminPass}");
-            $this->line(" • URL Admin         : http://148.230.102.95:8090/index.php/diskominfo/login");
+            $this->line(" • URL Admin         : http://148.230.102.95:8091/index.php/diskominfo/login");
             $this->info('========================================================================');
 
             return 0;

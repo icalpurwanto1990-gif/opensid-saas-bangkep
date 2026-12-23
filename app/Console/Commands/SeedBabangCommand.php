@@ -52,7 +52,7 @@ class SeedBabangCommand extends Command
         $this->flushCache();
 
         $this->info('🎉 Data Desa Babang berhasil terpasang dan aktif di database!');
-        $this->info('👉 Silakan akses: http://148.230.102.95:8090/index.php?desa=babang');
+        $this->info('👉 Silakan akses: http://148.230.102.95:8091/index.php?desa=babang');
 
         return Command::SUCCESS;
     }
@@ -75,7 +75,7 @@ class SeedBabangCommand extends Command
             'kode_pos'          => '94882',
             'email_desa'        => 'pemdes@babang-bulagiselatan.desa.id',
             'telepon'           => '082199887766',
-            'website'           => 'http://babang-bulagiselatan.desa.id:8090',
+            'website'           => 'http://babang-bulagiselatan.desa.id:8091',
             'alamat_kantor'     => 'Jl. Trans Bulagi Selatan, Desa Babang, Kec. Bulagi Selatan',
             'nama_kepala_camat' => 'Camat Bulagi Selatan',
             'lat'               => -1.543200,
@@ -93,6 +93,9 @@ class SeedBabangCommand extends Command
                     $config->update($data);
                     $this->info('✅ [1/5] Identitas Desa Babang (Kec. Bulagi Selatan) berhasil dimigrasikan di tabel config.');
                 } else {
+                    if (str_contains((string) ($config->website ?? ''), ':8090')) {
+                        $config->update(['website' => str_replace(':8090', ':8091', (string) $config->website)]);
+                    }
                     $this->info("ℹ️ [1/5] Identitas desa sudah '{$config->nama_desa}'; mempertahankan kustomisasi admin panel (gunakan --force untuk menimpa).");
                 }
             } else {
