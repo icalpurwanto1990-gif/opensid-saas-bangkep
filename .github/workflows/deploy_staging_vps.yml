@@ -90,7 +90,7 @@ jobs:
             UPDATE \`opensid_diskominfo\`.\`diskominfo_tenants\`
             SET nama_desa='Desa Babang', slug='babang', kecamatan='Bulagi Selatan', kode_desa='72.07.09.2015',
                 subdomain='babang.banggaikep.go.id', custom_domain='babang-bulagiselatan.desa.id',
-                url_portal='http://babang-bulagiselatan.desa.id:8091', api_token='token_babang_bangkep_2026',
+                url_portal='https://babang-bulagiselatan.desa.id', api_token='token_babang_bangkep_2026',
                 db_name='opensid_babang', lat=-1.543200, lng=122.944500
             WHERE slug='bobu';
             UPDATE \`opensid_diskominfo\`.\`diskominfo_tenants\`
@@ -99,6 +99,9 @@ jobs:
             UPDATE \`opensid_diskominfo\`.\`diskominfo_tenants\`
             SET custom_domain = CONCAT(slug, '.desa.id')
             WHERE custom_domain IS NULL OR custom_domain = '';
+            UPDATE \`opensid_diskominfo\`.\`diskominfo_tenants\`
+            SET url_portal = 'https://babang-bulagiselatan.desa.id', custom_domain = 'babang-bulagiselatan.desa.id'
+            WHERE slug = 'babang';
             UPDATE \`opensid_diskominfo\`.\`diskominfo_tenants\`
             SET url_portal = REPLACE(url_portal, ':8090', ':8091')
             WHERE url_portal LIKE '%:8090%';

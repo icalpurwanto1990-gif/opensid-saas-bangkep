@@ -1,58 +1,43 @@
-# 🌐 Panduan Aktivasi Domain Resmi `babang-bulagiselatan.desa.id`
+# 🌐 Panduan Domain Resmi & SSL Cloudflare `babang-bulagiselatan.desa.id`
 
-Dokumen ini memandu aktivasi domain resmi **Pemerintah Desa Babang, Kec. Bulagi Selatan, Kab. Banggai Kepulauan** pada VPS Staging/Produksi (`148.230.102.95`).
-
----
-
-## 1. Status Kesiapan Server (Sudah Terpasang Otomatis)
-
-Seluruh persiapan sisi aplikasi & server VPS **sudah aktif siap pakai (*plug-and-play*)**:
-- **Virtual Host Nginx Host Ubuntu**: `/etc/nginx/sites-available/babang-bulagiselatan.desa.id` → meneruskan trafik ke kontainer portal Desa Babang (`127.0.0.1:8091`) secara terisolasi tanpa mengganggu *Labotan Plus* (`:8090`).
-- **Reverse Proxy HTTPS Detection**: `APP_URL` otomatis membaca header `X-Forwarded-Proto: https` sehingga bebas *mixed-content* saat HTTPS aktif.
-- **Multi-Tenant Domain Mapping**: `babang-bulagiselatan.desa.id` dan `www.babang-bulagiselatan.desa.id` langsung mengarah ke database `opensid_babang` dan tema `babang-gov`.
-- **Akses Staging Sementara (Aktif Sekarang)**:
-  - Portal Publik: `http://148.230.102.95:8091/`
-  - Admin Desa: `http://148.230.102.95:8091/index.php/siteman`
-  - Command Center Diskominfo: `http://148.230.102.95:8091/index.php/diskominfo`
+Dokumen ini merupakan panduan operasional domain produksi resmi **Pemerintah Desa Babang, Kec. Bulagi Selatan, Kab. Banggai Kepulauan** pada VPS `148.230.102.95` melalui **Cloudflare Proxy**.
 
 ---
 
-## 2. Pengaturan DNS (Setelah Pengajuan `.desa.id` Disetujui PANDI / Kominfo)
+## 1. Status Arsitektur Produksi (Aktif & Terisolasi)
 
-Masuk ke panel DNS domain `babang-bulagiselatan.desa.id` (registrar `.desa.id` / Cloudflare) lalu tambahkan record berikut:
-
-| Tipe | Nama / Host | Target / Value | TTL | Catatan |
-| :--- | :--- | :--- | :--- | :--- |
-| **A** | `@` *(root)* | `148.230.102.95` | Auto / 300 | Wajib — IPv4 VPS |
-| **A** | `www` | `148.230.102.95` | Auto / 300 | Wajib jika ingin `www.babang-bulagiselatan.desa.id` aktif |
-| **AAAA** *(opsional)* | `@` | `2a02:4780:59:5421::1` | Auto / 300 | IPv6 VPS (opsional) |
-
-> **Catatan jika memakai Cloudflare Proxy (Awan Oranye):**
-> Set mode SSL/TLS Cloudflare ke **Full (Strict)** setelah Certbot aktif, atau **Flexible** sementara sebelum Certbot diterbitkan. Header `X-Forwarded-Proto: https` sudah didukung penuh oleh aplikasi.
+- **Domain Resmi**: `https://babang-bulagiselatan.desa.id` & `https://www.babang-bulagiselatan.desa.id`
+- **Nameserver (`domain.go.id`)**: Cloudflare (`ivan.ns.cloudflare.com`, `raphaela.ns.cloudflare.com`)
+- **Host Reverse Proxy (Ubuntu Nginx)**: `/etc/nginx/sites-available/babang-bulagiselatan.desa.id` → meneruskan ke kontainer portal Desa Babang (`127.0.0.1:8091`), terisolasi penuh dari `umkmku.online` (*Labotan Plus*, `127.0.0.1:8100–8102`) dan `diskominfo-app` (`:8080`).
+- **Cloudflare-Aware HTTPS**:
+  - Host Nginx mempertahankan header `X-Forwarded-Proto`, `CF-Visitor`, dan `CF-Connecting-IP` dari Cloudflare sehingga bebas *mixed-content*.
+  - Certbot Let's Encrypt Origin SSL diterbitkan dengan opsi `--no-redirect` agar kompatibel dengan seluruh mode SSL Cloudflare (**Flexible**, **Full**, maupun **Full (Strict)**) tanpa risiko *infinite redirect loop* (`ERR_TOO_MANY_REDIRECTS`).
+- **Akses Utama**:
+  - **Portal Web Publik**: `https://babang-bulagiselatan.desa.id/`
+  - **Layanan Mandiri Warga**: `https://babang-bulagiselatan.desa.id/index.php/layanan-mandiri/masuk`
+  - **Portal Admin Desa**: `https://babang-bulagiselatan.desa.id/index.php/siteman`
+  - **Command Center Diskominfo**: `https://babang-bulagiselatan.desa.id/index.php/diskominfo/login`
+  - **Fallback Staging IP**: `http://148.230.102.95:8091/`
 
 ---
 
-## 3. Aktivasi SSL HTTPS Otomatis (1 Perintah di VPS)
+## 2. Pengaturan Rekomendasi di Dashboard Cloudflare
 
-Begitu DNS sudah propagasi (`ping babang-bulagiselatan.desa.id` mengarah ke `148.230.102.95`), cukup jalankan **1 perintah** berikut di terminal SSH VPS (`ssh -p 2222 root@148.230.102.95`):
+1. **DNS → Records** *(Sudah aktif)*:
+   - `A` | `@` → `148.230.102.95` | **Proxied (Awan Oranye)**
+   - `A` | `www` → `148.230.102.95` | **Proxied (Awan Oranye)**
+2. **SSL/TLS → Edge Certificates**:
+   - Pastikan **Universal SSL** berstatus **`Active`**.
+   - Aktifkan **Always Use HTTPS** (ON) agar pengunjung `http://` otomatis diarahkan ke `https://` di sisi edge Cloudflare.
+3. **SSL/TLS → Overview**:
+   - Setelah sertifikat SSL Origin Let's Encrypt aktif di VPS port `443`, pilih mode **`Full (Strict)`** untuk enkripsi ujung-ke-ujung (*end-to-end*) paling aman. *(Mode `Flexible` atau `Full` juga tetap bekerja tanpa error).*
+
+---
+
+## 3. Pemeliharaan & Pembaruan Sertifikat SSL Origin
+
+Sertifikat SSL Origin Let's Encrypt diperbarui otomatis via `certbot.timer` dan juga dicek secara idempoten oleh skrip:
 
 ```bash
 sudo bash /var/www/opensid-saas/scripts/setup_domain_babang.sh
 ```
-
-Skrip tersebut akan otomatis:
-1. Memverifikasi propagasi DNS ke `148.230.102.95`.
-2. Menerbitkan sertifikat SSL gratis **Let's Encrypt** via Certbot untuk `babang-bulagiselatan.desa.id` (dan `www`).
-3. Mengaktifkan pengalihan otomatis HTTP → HTTPS (`https://babang-bulagiselatan.desa.id`).
-
----
-
-## 4. Uji Simulasi Domain Sebelum DNS Aktif
-
-Anda dapat menguji bahwa vhost domain sudah siap di VPS kapan saja lewat terminal:
-
-```bash
-curl -I -H "Host: babang-bulagiselatan.desa.id" http://148.230.102.95/
-```
-
-Jika hasilnya **`HTTP/1.1 200 OK`**, berarti server VPS sudah 100% siap menerima domain `babang-bulagiselatan.desa.id` begitu disetujui PANDI.

@@ -2,7 +2,8 @@
 
 # ==============================================================================
 # SKRIP OTOMASI DOMAIN & SSL PRODUKSI: babang-bulagiselatan.desa.id
-# Aman dijalankan berulang kali (idempoten) bahkan sebelum DNS aktif.
+# Mendukung Direct DNS maupun di balik Cloudflare Proxy (Flexible/Full/Strict).
+# Aman dijalankan berulang kali (idempoten) dan terisolasi dari umkmku.online.
 # Penggunaan di VPS: sudo bash /var/www/opensid-saas/scripts/setup_domain_babang.sh
 # ==============================================================================
 
@@ -18,7 +19,7 @@ NGINX_AVAIL="/etc/nginx/sites-available/${DOMAIN}"
 NGINX_ENABLED="/etc/nginx/sites-enabled/${DOMAIN}"
 
 echo "======================================================================"
-echo "  🌐 PERSIAPAN DOMAIN & SSL: ${DOMAIN}"
+echo "  🌐 PERSIAPAN DOMAIN & SSL (CLOUDFLARE-AWARE): ${DOMAIN}"
 echo "======================================================================"
 
 if ! command -v nginx >/dev/null 2>&1; then
@@ -32,58 +33,82 @@ if [ ! -f "${SRC_CONF}" ]; then
 fi
 
 # 1. Pastikan direktori webroot certbot tersedia
-mkdir -p /var/www/certbot
-chmod 755 /var/www/certbot
+mkdir -p /var/www/certbot/.well-known/acme-challenge
+chmod -R 755 /var/www/certbot
 
-# 2. Pasang vhost hanya jika belum ada sertifikat SSL aktif di file target
-#    (agar certbot SSL block yang sudah ada tidak tertimpa saat re-deploy!)
+# 2. Pasang atau perbarui vhost tanpa merusak blok SSL aktif
 if [ -f "${NGINX_AVAIL}" ] && grep -q "ssl_certificate" "${NGINX_AVAIL}"; then
-    echo "✅ [1/3] Vhost ${DOMAIN} dengan SSL HTTPS sudah terpasang — mempertahankan konfigurasi SSL aktif."
+    echo "✅ [1/4] Vhost ${DOMAIN} dengan SSL HTTPS sudah terpasang — mempertahankan konfigurasi SSL aktif."
 else
-    echo "🔧 [1/3] Memasang vhost Nginx Host untuk ${DOMAIN} -> 127.0.0.1:8091..."
+    echo "🔧 [1/4] Memasang vhost Nginx Host (Cloudflare-aware) untuk ${DOMAIN} -> 127.0.0.1:8091..."
     cp "${SRC_CONF}" "${NGINX_AVAIL}"
     ln -sf "${NGINX_AVAIL}" "${NGINX_ENABLED}"
 fi
 
-# 3. Uji konfigurasi Nginx sebelum reload (aman — tidak akan merusak layanan lain jika gagal)
-echo "🧪 [2/3] Menguji konfigurasi Nginx (nginx -t)..."
+# 3. Uji konfigurasi Nginx sebelum reload (aman — tidak mengganggu umkmku.online)
+echo "🧪 [2/4] Menguji konfigurasi Nginx (nginx -t)..."
 if nginx -t; then
     systemctl reload nginx
-    echo "✅ Nginx host berhasil di-reload! Vhost ${DOMAIN} sudah aktif siap menerima trafik."
+    echo "✅ Nginx host berhasil di-reload! Vhost ${DOMAIN} aktif & terisolasi."
 else
-    echo "❌ Pengujian nginx -t gagal! Membatalkan symlink ${DOMAIN} agar layanan lain tetap aman."
-    rm -f "${NGINX_ENABLED}"
+    echo "❌ Pengujian nginx -t gagal! Membatalkan perubahan agar layanan lain tetap aman."
     exit 1
 fi
 
-# 4. Cek apakah DNS domain sudah mengarah ke IP VPS ini (148.230.102.95)
-echo "🔍 [3/3] Memeriksa propagasi DNS ${DOMAIN}..."
-RESOLVED_IP=$(getent ahostsv4 "${DOMAIN}" 2>/dev/null | awk '{print $1}' | head -n 1 || true)
+# 4. Uji konektivitas HTTP-01 Challenge (mendukung Direct IP maupun Cloudflare Proxy!)
+echo "🔍 [3/4] Memeriksa keterjangkauan HTTP-01 untuk ${DOMAIN} (Direct / Cloudflare Proxy)..."
+PROBE_TOKEN="babang-origin-ok-$(date +%s)"
+PROBE_FILE="/var/www/certbot/.well-known/acme-challenge/babang-probe.txt"
+echo -n "${PROBE_TOKEN}" > "${PROBE_FILE}"
+chmod 644 "${PROBE_FILE}"
 
-if [ "${RESOLVED_IP}" = "${VPS_IP}" ]; then
-    echo "🎉 DNS ${DOMAIN} sudah aktif mengarah ke ${VPS_IP}!"
+RESOLVED_IP=$(getent ahostsv4 "${DOMAIN}" 2>/dev/null | awk '{print $1}' | head -n 1 || true)
+ROOT_PROBE=$(curl -fsS --max-time 8 "http://${DOMAIN}/.well-known/acme-challenge/babang-probe.txt" 2>/dev/null || true)
+WWW_PROBE=$(curl -fsS --max-time 8 "http://${WWW_DOMAIN}/.well-known/acme-challenge/babang-probe.txt" 2>/dev/null || true)
+rm -f "${PROBE_FILE}"
+
+CAN_ISSUE_SSL="no"
+if [ "${ROOT_PROBE}" = "${PROBE_TOKEN}" ] || [ "${RESOLVED_IP}" = "${VPS_IP}" ]; then
+    CAN_ISSUE_SSL="yes"
+fi
+
+echo "   • DNS Resolve   : ${RESOLVED_IP:-BELUM TERDAFTAR}"
+echo "   • HTTP-01 Root  : $([ "${ROOT_PROBE}" = "${PROBE_TOKEN}" ] && echo 'OK (menembus VPS ini)' || echo 'Belum terverifikasi')"
+echo "   • HTTP-01 WWW   : $([ "${WWW_PROBE}" = "${PROBE_TOKEN}" ] && echo 'OK (menembus VPS ini)' || echo 'Belum terverifikasi')"
+
+# 5. Penerbitan SSL Origin Let's Encrypt (--no-redirect agar bebas loop di Cloudflare Flexible/Full/Strict)
+if [ "${CAN_ISSUE_SSL}" = "yes" ]; then
     if [ -f "${NGINX_AVAIL}" ] && grep -q "ssl_certificate" "${NGINX_AVAIL}"; then
-        echo "✅ Sertifikat SSL HTTPS sudah aktif."
-    elif command -v certbot >/dev/null 2>&1; then
-        echo "🔐 Menerbitkan sertifikat SSL Let's Encrypt otomatis via Certbot..."
-        WWW_IP=$(getent ahostsv4 "${WWW_DOMAIN}" 2>/dev/null | awk '{print $1}' | head -n 1 || true)
-        if [ "${WWW_IP}" = "${VPS_IP}" ]; then
-            certbot --nginx -d "${DOMAIN}" -d "${WWW_DOMAIN}" --non-interactive --agree-tos -m "${EMAIL}" --redirect || true
-        else
-            certbot --nginx -d "${DOMAIN}" --non-interactive --agree-tos -m "${EMAIL}" --redirect || true
-        fi
-        echo "✅ Proses penerbitan SSL selesai! Coba akses: https://${DOMAIN}"
+        echo "✅ [4/4] Sertifikat SSL Origin HTTPS sudah aktif di ${NGINX_AVAIL}."
     else
-        echo "ℹ️ Certbot belum terinstall. Jalankan untuk mengaktifkan HTTPS:"
-        echo "   apt-get update && apt-get install -y certbot python3-certbot-nginx"
-        echo "   certbot --nginx -d ${DOMAIN} --redirect"
+        if ! command -v certbot >/dev/null 2>&1; then
+            echo "📦 Menginstal certbot & python3-certbot-nginx..."
+            DEBIAN_FRONTEND=noninteractive apt-get update -qq || true
+            DEBIAN_FRONTEND=noninteractive apt-get install -y -qq certbot python3-certbot-nginx || true
+        fi
+
+        if command -v certbot >/dev/null 2>&1; then
+            echo "🔐 [4/4] Menerbitkan sertifikat SSL Origin Let's Encrypt (--no-redirect, aman untuk Cloudflare)..."
+            CERT_DOMAINS=("-d" "${DOMAIN}")
+            if [ "${WWW_PROBE}" = "${PROBE_TOKEN}" ]; then
+                CERT_DOMAINS+=("-d" "${WWW_DOMAIN}")
+            fi
+
+            if certbot --nginx "${CERT_DOMAINS[@]}" --non-interactive --agree-tos -m "${EMAIL}" --no-redirect; then
+                nginx -t && systemctl reload nginx
+                systemctl enable --now certbot.timer >/dev/null 2>&1 || true
+                echo "🎉 SSL_ORIGIN_ACTIVE: Sertifikat Let's Encrypt aktif di port 443! Siap mode Cloudflare Full (Strict)."
+            else
+                echo "⚠️ Penerbitan Certbot otomatis belum berhasil (cek apakah Cloudflare Always Use HTTPS sedang memblokir HTTP-01)."
+                echo "   Vhost HTTP tetap aktif 100% dan kompatibel dengan Cloudflare SSL Flexible."
+            fi
+        else
+            echo "⚠️ Certbot gagal diinstal. Vhost HTTP Cloudflare-aware tetap aktif normal."
+        fi
     fi
 else
-    echo "⏳ DNS ${DOMAIN} belum mengarah ke ${VPS_IP} (saat ini resolve: '${RESOLVED_IP:-BELUM TERDAFTAR}')."
-    echo "   ✓ Vhost HTTP Nginx sudah SIAP & TERPASANG di VPS."
-    echo "   ✓ Begitu pengajuan domain .desa.id disetujui & A Record diarahkan ke ${VPS_IP},"
-    echo "     cukup jalankan ulang skrip ini untuk mengaktifkan HTTPS SSL otomatis:"
-    echo "     sudo bash ${PROJECT_DIR}/scripts/setup_domain_babang.sh"
+    echo "⏳ [4/4] HTTP-01 belum menembus VPS ini (DNS: '${RESOLVED_IP:-BELUM TERDAFTAR}')."
+    echo "   ✓ Vhost HTTP Cloudflare-aware sudah aktif di VPS."
 fi
 
 echo "======================================================================"

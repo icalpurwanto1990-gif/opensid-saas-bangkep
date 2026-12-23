@@ -249,7 +249,7 @@ class SetupDiskominfoDbCommand extends Command
                     kode_desa = '72.07.09.2015',
                     subdomain = 'babang.banggaikep.go.id',
                     custom_domain = 'babang-bulagiselatan.desa.id',
-                    url_portal = 'http://babang-bulagiselatan.desa.id:8091',
+                    url_portal = 'https://babang-bulagiselatan.desa.id',
                     api_token = 'token_babang_bangkep_2026',
                     db_name = 'opensid_babang',
                     lat = -1.543200,
@@ -258,8 +258,9 @@ class SetupDiskominfoDbCommand extends Command
             } elseif ($legacyCheck && $babangCheck) {
                 $pdo->prepare("DELETE FROM diskominfo_tenants WHERE id = ?")->execute([$legacyCheck['id']]);
             }
-            // Sinkronisasi port 8090 -> 8091 untuk seluruh tenant internal SaaS yang sudah ada
+            // Sinkronisasi port 8090 -> 8091 untuk seluruh tenant internal SaaS, dan domain resmi HTTPS untuk Desa Babang
             $pdo->exec("UPDATE diskominfo_tenants SET url_portal = REPLACE(url_portal, ':8090', ':8091') WHERE url_portal LIKE '%:8090%'");
+            $pdo->exec("UPDATE diskominfo_tenants SET custom_domain = 'babang-bulagiselatan.desa.id', url_portal = 'https://babang-bulagiselatan.desa.id' WHERE slug = 'babang'");
 
             $tenantsData = [
                 [
@@ -272,7 +273,7 @@ class SetupDiskominfoDbCommand extends Command
                     'vendor_contact'  => 'diskominfo@banggaikep.go.id / 0821-9988-7766',
                     'subdomain'       => 'babang.banggaikep.go.id',
                     'custom_domain'   => 'babang-bulagiselatan.desa.id',
-                    'url_portal'      => 'http://babang-bulagiselatan.desa.id:8091',
+                    'url_portal'      => 'https://babang-bulagiselatan.desa.id',
                     'sla_target'      => 99.50,
                     'uptime_pct'      => 99.92,
                     'latency_ms'      => 45,
