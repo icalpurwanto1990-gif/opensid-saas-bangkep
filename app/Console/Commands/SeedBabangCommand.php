@@ -200,6 +200,13 @@ class SeedBabangCommand extends Command
                 ->where('slug', 'selamat-datang-di-portal-resmi-desa-babang')
                 ->exists();
 
+            // Pastikan artikel demo yang sudah ada tidak lagi memuat label brand legacy OpenSID
+            DB::table('artikel')
+                ->where('isi', 'like', '%OpenSID%')
+                ->update([
+                    'isi' => DB::raw("REPLACE(REPLACE(REPLACE(isi, 'OpenSID SaaS Cloud Terpadu', 'Platform Digital Desa Terpadu'), 'OpenSID SaaS Cloud', 'Platform Digital Desa Terpadu'), 'OpenSID', 'Sistem Informasi Desa')"),
+                ]);
+
             if (! $force && $hasBabangArtikel && $deletedLegacy === 0) {
                 $this->info('ℹ️ [4/5] Artikel sambutan Desa Babang sudah tersedia.');
                 return;
