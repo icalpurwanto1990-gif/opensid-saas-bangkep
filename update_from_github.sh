@@ -106,6 +106,9 @@ WHERE \`key\`='login_title' AND (LOWER(COALESCE(value, '')) LIKE '%opensid%' OR 
 UPDATE \`opensid_babang\`.\`setting_aplikasi\`
 SET value='Sistem Informasi'
 WHERE \`key\`='admin_title' AND (LOWER(COALESCE(value, '')) LIKE '%opensid%' OR COALESCE(value, '') = '');
+UPDATE \`opensid_babang\`.\`artikel\`
+SET isi = REPLACE(isi, 'berbasis OpenSID SaaS Cloud Terpadu', 'berbasis Platform Digital Desa Terpadu')
+WHERE isi LIKE '%OpenSID SaaS Cloud Terpadu%';
 " 2>/dev/null || true
 
 echo "📦 [5/5] Menjalankan pembaruan data Desa Babang, Diskominfo, tema babang-gov & pembersihan cache..."

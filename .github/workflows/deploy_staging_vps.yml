@@ -105,6 +105,9 @@ jobs:
             UPDATE \`opensid_babang\`.\`setting_aplikasi\`
             SET value='Sistem Informasi'
             WHERE \`key\`='admin_title' AND (LOWER(COALESCE(value, '')) LIKE '%opensid%' OR COALESCE(value, '') = '');
+            UPDATE \`opensid_babang\`.\`artikel\`
+            SET isi = REPLACE(isi, 'berbasis OpenSID SaaS Cloud Terpadu', 'berbasis Platform Digital Desa Terpadu')
+            WHERE isi LIKE '%OpenSID SaaS Cloud Terpadu%';
             " 2>/dev/null || true
 
             echo "📦 [5/6] Menjalankan migrasi database, seeder Desa Babang, Diskominfo, & aktivasi tema babang-gov..."

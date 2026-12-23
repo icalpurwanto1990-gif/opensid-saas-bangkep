@@ -221,7 +221,7 @@ class SeedBabangCommand extends Command
                 [
                     'judul'          => 'Transformasi Digital: Desa Babang Resmi Menjadi Pilot Project Smart Village Banggai Kepulauan',
                     'slug'           => 'transformasi-digital-desa-babang-pilot-project-smart-village',
-                    'isi'            => '<p>Dinas Komunikasi dan Informatika (Diskominfo) Kabupaten Banggai Kepulauan secara resmi menetapkan Desa Babang sebagai Desa Percontohan (Pilot Project) implementasi Smart Village berbasis OpenSID SaaS Cloud Terpadu.</p><p>Dengan integrasi ini, seluruh data kependudukan dan statistik desa tersinkronisasi secara otomatis ke dashboard pimpinan daerah di Salakan guna mendukung perumusan kebijakan yang akurat dan berbasis data real-time.</p>',
+                    'isi'            => '<p>Dinas Komunikasi dan Informatika (Diskominfo) Kabupaten Banggai Kepulauan secara resmi menetapkan Desa Babang sebagai Desa Percontohan (Pilot Project) implementasi Smart Village berbasis Platform Digital Desa Terpadu.</p><p>Dengan integrasi ini, seluruh data kependudukan dan statistik desa tersinkronisasi secara otomatis ke dashboard pimpinan daerah di Salakan guna mendukung perumusan kebijakan yang akurat dan berbasis data real-time.</p>',
                     'enabled'        => 1,
                     'headline'       => 0,
                     'slider'         => 1,

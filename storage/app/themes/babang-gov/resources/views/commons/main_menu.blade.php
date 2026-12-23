@@ -8,7 +8,7 @@
                 <span>Beranda</span>
             </a>
 
-            <!-- Dynamic OpenSID Menus -->
+            <!-- Dynamic Village Menus -->
             @if (menu_tema())
                 @foreach (menu_tema() as $menu)
                     @php $has_dropdown = count($menu['childrens'] ?? []) > 0 @endphp

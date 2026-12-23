@@ -9,7 +9,7 @@
         </form>
     </div>
 
-    <!-- Tampilkan Widget Aktif OpenSID -->
+    <!-- Tampilkan Widget Aktif Desa Babang -->
     @if (!empty($widgetAktif))
         @foreach ($widgetAktif as $widget)
             @php
