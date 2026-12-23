@@ -100,6 +100,16 @@ class SetupDiskominfoDbCommand extends Command
                 `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+            // Pastikan kolom subdomain & custom_domain tersedia pada tabel eksisting
+            $colSubdomain = $pdo->query("SHOW COLUMNS FROM `diskominfo_tenants` LIKE 'subdomain'")->fetch();
+            if (! $colSubdomain) {
+                $pdo->exec("ALTER TABLE `diskominfo_tenants` ADD COLUMN `subdomain` VARCHAR(100) NULL AFTER `vendor_contact`");
+            }
+            $colCustomDomain = $pdo->query("SHOW COLUMNS FROM `diskominfo_tenants` LIKE 'custom_domain'")->fetch();
+            if (! $colCustomDomain) {
+                $pdo->exec("ALTER TABLE `diskominfo_tenants` ADD COLUMN `custom_domain` VARCHAR(150) NULL AFTER `subdomain`");
+            }
             $this->info("   ✓ Tabel 'diskominfo_tenants' siap.");
 
             // 4. Buat tabel diskominfo_sla_pings

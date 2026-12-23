@@ -71,12 +71,20 @@ jobs:
             fi
 
             docker exec opensid_staging_db mysql -u root -p"${DB_ROOT_PASS}" -e "
+            ALTER TABLE \`opensid_diskominfo\`.\`diskominfo_tenants\` ADD COLUMN IF NOT EXISTS subdomain VARCHAR(100) NULL AFTER vendor_contact;
+            ALTER TABLE \`opensid_diskominfo\`.\`diskominfo_tenants\` ADD COLUMN IF NOT EXISTS custom_domain VARCHAR(150) NULL AFTER subdomain;
             UPDATE \`opensid_diskominfo\`.\`diskominfo_tenants\`
             SET nama_desa='Desa Babang', slug='babang', kecamatan='Bulagi Selatan', kode_desa='72.07.09.2015',
                 subdomain='babang.banggaikep.go.id', custom_domain='babang-bulagiselatan.desa.id',
                 url_portal='http://babang-bulagiselatan.desa.id:8091', api_token='token_babang_bangkep_2026',
                 db_name='opensid_babang', lat=-1.543200, lng=122.944500
             WHERE slug='bobu';
+            UPDATE \`opensid_diskominfo\`.\`diskominfo_tenants\`
+            SET subdomain = CONCAT(slug, '.banggaikep.go.id')
+            WHERE subdomain IS NULL OR subdomain = '';
+            UPDATE \`opensid_diskominfo\`.\`diskominfo_tenants\`
+            SET custom_domain = CONCAT(slug, '.desa.id')
+            WHERE custom_domain IS NULL OR custom_domain = '';
             UPDATE \`opensid_diskominfo\`.\`diskominfo_tenants\`
             SET url_portal = REPLACE(url_portal, ':8090', ':8091')
             WHERE url_portal LIKE '%:8090%';
