@@ -106,13 +106,16 @@ jobs:
 
             docker exec opensid_staging_db mysql -u root -p"${DB_ROOT_PASS}" -e "
             UPDATE \`opensid_babang\`.\`config\`
-            SET nama_desa='Babang', kode_desa='7207092015', kode_desa_bps='7207092015',
+            SET nama_desa='Babang', kode_desa='7207092015',
                 nama_kecamatan='Bulagi Selatan', kode_kecamatan='720709', kode_pos='94882',
                 email_desa='pemdes@babang-bulagiselatan.desa.id',
                 website='https://babang-bulagiselatan.desa.id',
                 alamat_kantor='Jl. Trans Bulagi Selatan, Desa Babang, Kec. Bulagi Selatan',
                 lat=-1.543200, lng=122.944500
             WHERE LOWER(COALESCE(nama_desa, '')) LIKE '%bobu%' OR COALESCE(nama_desa, '') = '';
+            " 2>/dev/null || true
+
+            docker exec opensid_staging_db mysql -u root -p"${DB_ROOT_PASS}" -e "
             UPDATE \`opensid_babang\`.\`setting_aplikasi\`
             SET value='Portal Admin'
             WHERE \`key\`='login_title' AND (LOWER(COALESCE(value, '')) LIKE '%opensid%' OR COALESCE(value, '') = '');
@@ -120,7 +123,7 @@ jobs:
             SET value='Sistem Informasi'
             WHERE \`key\`='admin_title' AND (LOWER(COALESCE(value, '')) LIKE '%opensid%' OR COALESCE(value, '') = '');
             UPDATE \`opensid_babang\`.\`artikel\`
-            SET isi = REPLACE(REPLACE(isi, 'OpenSID SaaS Cloud', 'Platform Digital Desa Terpadu'), 'OpenSID', 'Sistem Informasi Desa')
+            SET isi = REPLACE(REPLACE(REPLACE(isi, 'OpenSID SaaS Cloud Terpadu', 'Platform Digital Desa Terpadu'), 'OpenSID SaaS Cloud', 'Platform Digital Desa Terpadu'), 'OpenSID', 'Sistem Informasi Desa')
             WHERE isi LIKE '%OpenSID%';
             UPDATE \`opensid_babang\`.\`artikel\`
             SET judul = REPLACE(judul, 'OpenSID', 'Sistem Informasi Desa')
