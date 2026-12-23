@@ -113,9 +113,7 @@
     @include('admin.layouts.components.konfirmasi_cookie', ['cookie_name' => 'pengunjung'])
     @include('admin.layouts.components.aktifkan_cookie')
 
-    <!-- jQuery 3 -->
-    <script src="{{ asset('bootstrap/js/jquery.min.js') }}"></script>
-    <!-- Bootstrap 3.3.7 -->
+    <!-- Bootstrap 3.3.7 (jQuery sudah dimuat di head sebelum jquery.cookie & anti-csrf) -->
     <script src="{{ asset('bootstrap/js/bootstrap.min.js') }}"></script>
     <!-- bootstrap Moment -->
     <script src="{{ asset('bootstrap/js/moment.min.js') }}"></script>

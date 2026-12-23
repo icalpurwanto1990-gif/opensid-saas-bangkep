@@ -9,21 +9,36 @@ $(document).ready(function () {
     .then((fp) => fp.get())
     .then((result) => {
       if (navigator.cookieEnabled) {
-        if (readCookie("pengunjung") == null) {
+        const existingCookie = readCookie("pengunjung");
+        if (existingCookie == null) {
           $("#konfirmasi-cookie").data("fingerprint", result.visitorId);
-          $("#konfirmasi-cookie").modal("show");
+          if (sessionStorage.getItem("cookie_rejected") !== "1") {
+            $("#konfirmasi-cookie").modal("show");
+          }
         } else {
-          // Tampilkan ke browser
-          document.getElementById("pengunjung").innerHTML = readCookie("pengunjung");
+          // Tampilkan ke browser jika elemen #pengunjung tersedia di halaman
+          const elPengunjung = document.getElementById("pengunjung");
+          if (elPengunjung) {
+            elPengunjung.innerHTML = existingCookie;
+          }
         }
       } else {
         $("#aktifkan-cookie").modal("show");
       }
+    })
+    .catch(function () {
+      // Abaikan jika modul fingerprint gagal dimuat agar halaman tetap dapat digunakan
     });
 });
 
 function rejectCookie() {
-  $(`<div class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  try {
+    sessionStorage.setItem("cookie_rejected", "1");
+  } catch (e) {}
+
+  $("#konfirmasi-cookie").modal("hide");
+
+  const $warnModal = $(`<div class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -31,22 +46,39 @@ function rejectCookie() {
                 <h4 class="modal-title">Peringatan</h4>
             </div>
             <div class="modal-body bg-danger">
-                Id pengujung tidak dapat digunakan karena tidak ada akses cookies dari browser
+                Id pengunjung tidak digunakan karena akses cookie ditolak pada sesi browser ini.
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-social btn-flat btn-danger btn-sm" data-dismiss="modal"><i class='fa fa-sign-out'></i> Tutup</button>
             </div>
         </div>
     </div>
-</div>`).modal();
+</div>`);
+
+  $warnModal.on("hidden.bs.modal", function () {
+    $(this).remove();
+  });
+  $warnModal.modal("show");
 }
 
 function buatPengunjungCookie(name) {
+  const cookieName = name || "pengunjung";
   // This is the visitor identifier:
-  const browserId = $("#konfirmasi-cookie").data("fingerprint");
-  // Tampilkan ke browser
-  document.getElementById("pengunjung").innerHTML = browserId;
-  createCookie("pengunjung", browserId, 360);
+  const browserId =
+    $("#konfirmasi-cookie").data("fingerprint") ||
+    "visitor-" + Date.now().toString(36);
+
+  try {
+    sessionStorage.removeItem("cookie_rejected");
+  } catch (e) {}
+
+  // Tampilkan ke browser jika elemen #pengunjung tersedia di halaman
+  const elPengunjung = document.getElementById("pengunjung");
+  if (elPengunjung) {
+    elPengunjung.innerHTML = browserId;
+  }
+
+  createCookie(cookieName, browserId, 360);
   $("#konfirmasi-cookie").modal("hide");
 }
 
@@ -82,6 +114,7 @@ function eraseCookie(name) {
 
 $(".copy").on("click", function () {
   var text = $("#pengunjung").get(0);
+  if (!text) return;
   var selection = window.getSelection();
   var range = document.createRange();
   range.selectNodeContents(text);
