@@ -16,14 +16,24 @@ jobs:
 
     steps:
       - name: Check VPS SSH Port Reachability
+        continue-on-error: true
         env:
           TARGET_HOST: ${{ secrets.VPS_HOST || vars.VPS_HOST || '148.230.102.95' }}
           TARGET_PORT: ${{ secrets.VPS_PORT || vars.VPS_PORT || 2222 }}
         run: |
           echo "🔌 Menguji konektivitas TCP & banner SSH ke VPS..."
-          timeout 15 bash -c 'exec 3<>/dev/tcp/"$TARGET_HOST"/"$TARGET_PORT" && IFS= read -r -t 10 banner <&3 && echo "SSH_BANNER_OK: ${banner:0:40}"'
+          for i in 1 2 3; do
+            if timeout 15 bash -c 'exec 3<>/dev/tcp/"$TARGET_HOST"/"$TARGET_PORT" && IFS= read -r -t 10 banner <&3 && echo "SSH_BANNER_OK: ${banner:0:40}"'; then
+              exit 0
+            fi
+            echo "⏳ Percobaan $i gagal/timeout, mencoba ulang dalam 5 detik..."
+            sleep 5
+          done
+          echo "⚠️ Pre-flight gagal, tetap melanjutkan ke step SSH utama..."
+          exit 1
 
       - name: Deploy via SSH to VPS
+        id: deploy_primary
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.VPS_HOST || vars.VPS_HOST || '148.230.102.95' }}
