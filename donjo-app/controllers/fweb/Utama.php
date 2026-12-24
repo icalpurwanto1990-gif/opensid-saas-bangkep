@@ -57,7 +57,7 @@ class Utama extends Web_Controller
         $data['artikel'] = collect([]);
         $artikel         = Artikel::withOnly(['author', 'category', 'comments'])
             ->enable()
-            ->where('headline', '!=', Artikel::HEADLINE)
+            ->when($cari === '', static fn ($q) => $q->where('headline', '!=', Artikel::HEADLINE))
             ->where('tgl_upload', '<=', Carbon::now())
             ->when($cari, static fn ($q) => $q->cari($cari))
             ->sitemap()

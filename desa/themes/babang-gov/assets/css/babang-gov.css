@@ -713,9 +713,9 @@ a:hover {
     width: 100%;
     background: rgba(255, 255, 255, 0.1);
     color: #ffffff;
-    font-size: 0.78rem;
+    font-size: 14px;
     border-radius: var(--radius-pill);
-    padding: 9px 14px 9px 36px;
+    padding: 9px 44px 9px 15px;
     border: 1px solid rgba(125, 211, 252, 0.28);
     outline: none;
 }
@@ -728,13 +728,27 @@ a:hover {
     border-color: var(--babang-gold);
 }
 
-.babang-drawer-search i {
+.babang-drawer-search-btn {
     position: absolute;
-    left: 13px;
+    right: 4px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--babang-gold);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--babang-gold);
+    color: #062f3f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-size: 0.75rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.babang-drawer-search-btn:hover {
+    background: var(--babang-gold-hover);
 }
 
 .babang-drawer-actions {
@@ -2107,4 +2121,331 @@ main table {
 main img,
 main iframe {
     max-width: 100%;
+}
+
+/* ==========================================================================
+   SEARCH BERITA WIDGET, INLINE SEARCH BAR & COASTAL SIDEBAR (v2.2)
+   ========================================================================== */
+.babang-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.babang-search-card {
+    background: #ffffff;
+    border: 1px solid var(--babang-border);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow-soft);
+}
+
+.babang-search-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--babang-navy);
+    margin: 0 0 12px 0;
+}
+
+.babang-search-card-title i {
+    color: var(--babang-teal);
+}
+
+.babang-search-form {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+}
+
+.babang-search-input-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.babang-search-icon-left {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.8rem;
+    pointer-events: none;
+}
+
+.babang-search-input {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 34px 9px 36px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: var(--babang-navy);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.babang-search-input::placeholder {
+    color: #94a3b8;
+}
+
+.babang-search-input:focus {
+    background: #ffffff;
+    border-color: var(--babang-teal);
+    box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.14);
+}
+
+.babang-search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    transition: all 0.18s ease;
+}
+
+.babang-search-clear:hover {
+    background: #0e7490;
+    color: #ffffff !important;
+}
+
+.babang-search-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: linear-gradient(135deg, #0e7490 0%, #062f3f 100%);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(14, 116, 144, 0.26);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.babang-search-submit:hover {
+    background: linear-gradient(135deg, #14b8a6 0%, #0e7490 100%);
+    transform: translateY(-1px);
+}
+
+.babang-inline-search-wrap {
+    margin-bottom: 20px;
+}
+
+.babang-search-banner {
+    background: linear-gradient(135deg, #f0f9ff 0%, #ecfeff 100%);
+    border: 1px solid #bae6fd;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.babang-search-banner-info {
+    font-size: 0.82rem;
+    color: #062f3f;
+    line-height: 1.5;
+}
+
+.babang-search-keyword {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--babang-gold);
+    color: #062f3f;
+    font-weight: 800;
+    font-size: 0.78rem;
+}
+
+.babang-search-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+    border: 1.5px solid #0e7490;
+    color: #0e7490 !important;
+    font-size: 0.75rem;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.babang-search-reset-btn:hover {
+    background: #0e7490;
+    color: #ffffff !important;
+}
+
+/* Empty State Card (Search Zero-Results & Empty Category) */
+.babang-empty-state {
+    background: linear-gradient(180deg, #f8fafc 0%, #f0f9ff 100%);
+    border: 1.5px dashed #7dd3fc;
+    border-radius: 20px;
+    padding: 36px 22px;
+    text-align: center;
+    margin: 8px 0 24px 0;
+}
+
+.babang-empty-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 100%);
+    color: var(--babang-teal);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 20px rgba(14, 116, 144, 0.12);
+}
+
+.babang-empty-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--babang-navy);
+    margin: 0 0 8px 0;
+}
+
+.babang-empty-desc {
+    font-size: 0.84rem;
+    color: var(--babang-text-muted);
+    max-width: 440px;
+    margin: 0 auto 20px auto;
+    line-height: 1.6;
+}
+
+.babang-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Coastal Tropical Unified Sidebar Widgets (Overrides legacy cream boxes) */
+.babang-widget-card {
+    background: #ffffff;
+    border: 1px solid var(--babang-border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 0.25s ease;
+}
+
+.babang-widget-card:hover {
+    box-shadow: var(--shadow-card);
+}
+
+.babang-sidebar .box {
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.babang-sidebar .box-header {
+    background: linear-gradient(135deg, #062f3f 0%, #0e7490 100%) !important;
+    color: #ffffff !important;
+    padding: 13px 18px !important;
+    border-bottom: 2.5px solid var(--babang-gold) !important;
+}
+
+.babang-sidebar .box-title,
+.babang-sidebar .box-title a {
+    color: #ffffff !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.9rem !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.babang-sidebar .box-title i {
+    color: var(--babang-gold) !important;
+}
+
+.babang-sidebar .box-body {
+    padding: 14px 18px !important;
+    background: #ffffff !important;
+}
+
+.babang-sidebar .box-body ul {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.babang-sidebar .box-body > ul > li {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.babang-sidebar .box-body > ul > li:last-child {
+    border-bottom: none;
+}
+
+.babang-sidebar .box-body ul li a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 4px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #1e293b;
+    transition: all 0.2s ease;
+}
+
+.babang-sidebar .box-body ul li a::before {
+    content: "\f105";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 0.72rem;
+    color: var(--babang-teal);
+    flex-shrink: 0;
+}
+
+.babang-sidebar .box-body ul li a:hover {
+    color: var(--babang-teal);
+    padding-left: 8px;
+}
+
+.babang-sidebar .box-body ul ul {
+    padding-left: 16px !important;
+}
+
+@media (max-width: 400px) {
+    .babang-search-submit {
+        padding: 0 14px;
+        font-size: 0.76rem;
+    }
 }

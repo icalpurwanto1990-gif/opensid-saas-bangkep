@@ -28,9 +28,11 @@
                 <button type="button" class="babang-lang-btn" data-babang-lang="en">EN</button>
             </div>
         </div>
-        <form action="{{ site_url('/') }}" method="get" class="babang-drawer-search">
-            <input type="text" name="cari" placeholder="Cari berita, layanan...">
-            <i class="fas fa-search"></i>
+        <form action="{{ site_url('/') }}" method="get" role="search" class="babang-drawer-search">
+            <input type="text" name="cari" value="{{ trim((string) request('cari', '')) }}" placeholder="Cari berita, layanan..." aria-label="Cari berita atau layanan">
+            <button type="submit" class="babang-drawer-search-btn" aria-label="Cari">
+                <i class="fas fa-search"></i>
+            </button>
         </form>
     </div>
 

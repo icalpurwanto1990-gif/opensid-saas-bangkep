@@ -1,11 +1,32 @@
-<aside class="space-y-6 sidebar">
-    <!-- Quick Search Widget -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
-        <form action="{{ site_url('/') }}" method="get" role="form" class="relative">
-            <input type="text" name="cari" value="{{ request('cari') }}"
-                   class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:bg-white transition"
-                   placeholder="Cari berita atau informasi...">
-            <i class="fas fa-search absolute left-3.5 top-3.5 text-slate-400 text-xs"></i>
+@php
+    $cariAktif = trim((string) request('cari', ''));
+@endphp
+
+<aside class="babang-sidebar sidebar">
+    <!-- Quick Search Widget (Coastal Modern v2.2 — Self-Contained CSS) -->
+    <div class="babang-search-card">
+        <h3 class="babang-search-card-title">
+            <i class="fas fa-search"></i>
+            <span>Cari Berita &amp; Informasi</span>
+        </h3>
+        <form action="{{ site_url('/') }}" method="get" role="search" class="babang-search-form">
+            <div class="babang-search-input-wrap">
+                <i class="fas fa-search babang-search-icon-left" aria-hidden="true"></i>
+                <input type="text"
+                       name="cari"
+                       value="{{ $cariAktif }}"
+                       class="babang-search-input"
+                       placeholder="Cari berita, layanan..."
+                       aria-label="Cari berita atau informasi">
+                @if ($cariAktif !== '')
+                    <a href="{{ site_url('/') }}#berita" class="babang-search-clear" title="Hapus pencarian" aria-label="Hapus pencarian">
+                        <i class="fas fa-times"></i>
+                    </a>
+                @endif
+            </div>
+            <button type="submit" class="babang-search-submit" aria-label="Mulai pencarian berita">
+                <span>Cari</span>
+            </button>
         </form>
     </div>
 
@@ -17,7 +38,7 @@
                     'judul_widget' => str_replace('Desa', ucwords(setting('sebutan_desa')), strip_tags($widget['judul'])),
                 ];
             @endphp
-            <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden transition-all hover:shadow-md">
+            <div class="babang-widget-card">
                 @includeIf("theme::widgets.{$widget['isi']}", $judul_widget)
             </div>
         @endforeach
