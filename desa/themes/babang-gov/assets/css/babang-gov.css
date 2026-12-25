@@ -112,7 +112,7 @@ a:hover {
     top: 0;
     left: 0;
     right: 0;
-    z-index: 60;
+    z-index: var(--z-header);
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -595,7 +595,7 @@ a:hover {
     background: rgba(4, 29, 40, 0.78);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
-    z-index: 90;
+    z-index: var(--z-overlay);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -617,7 +617,7 @@ a:hover {
     max-width: 86vw;
     background: #062f3f;
     color: #ffffff;
-    z-index: 100;
+    z-index: var(--z-drawer);
     transform: translateX(-105%);
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     display: flex;
@@ -1812,7 +1812,7 @@ a:hover {
     position: fixed;
     left: 10px;
     bottom: 12px;
-    z-index: 55;
+    z-index: var(--z-floating);
 }
 
 @media (min-width: 640px) {
@@ -1893,7 +1893,7 @@ a:hover {
     position: fixed;
     right: 10px;
     bottom: 12px;
-    z-index: 55;
+    z-index: var(--z-floating);
 }
 
 @media (min-width: 640px) {
@@ -2448,4 +2448,55 @@ main iframe {
         padding: 0 14px;
         font-size: 0.76rem;
     }
+}
+
+/* ==========================================================================
+   Z-INDEX STACKING CONTRACT (v2.3)
+   Peta Leaflet/MapLibre memakai z-index internal 400-1000. Kontainer peta
+   dikurung (isolation) agar tidak pernah bisa melewati header fixed,
+   widget mengambang, drawer mobile, maupun modal.
+   Urutan: konten(0-15) < floating(1050) < header(1100) < overlay(1200)
+           < drawer(1210) < modal(1300) < fancybox(99992)
+   ========================================================================== */
+:root {
+    --z-content:  0;
+    --z-floating: 1050;
+    --z-header:   1100;
+    --z-overlay:  1200;
+    --z-drawer:   1210;
+    --z-modal:    1300;
+}
+
+/* Jangkar (#berita, #layanan, ...) tidak tertutup header fixed */
+html {
+    scroll-padding-top: 124px;
+}
+
+@media (max-width: 1023px) {
+    html {
+        scroll-padding-top: 104px;
+    }
+}
+
+/* Kurung semua kontainer peta: z-index internal tidak bocor ke halaman.
+   (isolation saja — tanpa mengubah position/ukuran kontainer peta) */
+.leaflet-container,
+.maplibregl-map,
+.mapboxgl-map,
+.babang-map-frame,
+#map,
+#map_canvas,
+#map_wilayah,
+#map-pembangunan {
+    isolation: isolate;
+}
+
+/* Modal/backdrop (mis. tombol "Detail" pada widget Peta Lokasi Kantor)
+   harus tetap di atas header fixed */
+.modal {
+    z-index: var(--z-modal);
+}
+
+.modal-backdrop {
+    z-index: calc(var(--z-modal) - 10);
 }
