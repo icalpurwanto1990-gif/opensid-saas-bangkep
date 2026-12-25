@@ -465,7 +465,10 @@ class SeedBabangCommand extends Command
         try {
             IndeksDesa::ensureTableExists();
 
-            // Migrasikan menu IDM bawaan (status-idm/...) menjadi Indeks Desa (indeks-desa) secara aman
+            $configId = (int) (DB::table('config')->value('id') ?? 1);
+
+            // Migrasikan menu IDM bawaan (status-idm/...) menjadi Indeks Desa (indeks-desa) secara aman,
+            // atau tambahkan submenu 'Indeks Desa' di bawah 'Data & Statistik' bila belum ada sama sekali.
             if (Schema::hasTable('menu')) {
                 $migratedMenus = DB::table('menu')
                     ->where(static function ($q): void {
@@ -476,14 +479,48 @@ class SeedBabangCommand extends Command
                         'nama'      => 'Indeks Desa',
                         'link'      => 'indeks-desa',
                         'link_tipe' => 5,
+                        'enabled'   => Menu::UNLOCK,
                     ]);
 
                 if ($migratedMenus > 0) {
                     $this->info("✅ [5d] {$migratedMenus} tautan menu lama (status-idm) dimigrasikan ke 'Indeks Desa' (/indeks-desa).");
                 }
+
+                $hasIndeksMenu = DB::table('menu')
+                    ->where('link', 'indeks-desa')
+                    ->where(static function ($q) use ($configId): void {
+                        $q->where('config_id', $configId)->orWhereNull('config_id');
+                    })
+                    ->exists();
+
+                if (! $hasIndeksMenu) {
+                    $parentData = DB::table('menu')
+                        ->where('parrent', 0)
+                        ->where('nama', 'Data & Statistik')
+                        ->where(static function ($q) use ($configId): void {
+                            $q->where('config_id', $configId)->orWhereNull('config_id');
+                        })
+                        ->first();
+
+                    $parentId = $parentData ? (int) $parentData->id : 0;
+                    $maxUrut  = (int) DB::table('menu')
+                        ->where('parrent', $parentId)
+                        ->max('urut');
+
+                    DB::table('menu')->insert([
+                        'config_id' => $configId,
+                        'nama'      => 'Indeks Desa',
+                        'link'      => 'indeks-desa',
+                        'parrent'   => $parentId,
+                        'link_tipe' => 5,
+                        'enabled'   => Menu::UNLOCK,
+                        'urut'      => $maxUrut + 1,
+                    ]);
+
+                    $this->info('✅ [5d] Submenu publik "Indeks Desa" (/indeks-desa) ditambahkan ke navigasi.');
+                }
             }
 
-            $configId = (int) (DB::table('config')->value('id') ?? 1);
             $existing = DB::table('indeks_desa')
                 ->where(static function ($q) use ($configId): void {
                     $q->where('config_id', $configId)->orWhereNull('config_id');
