@@ -1588,6 +1588,7 @@ if (! function_exists('menu_slug')) {
             case 'load_aparatur_wilayah':
             case 'peta':
             case 'data-wilayah':
+            case 'indeks-desa':
             case 'status-idm':
             case 'status-sdgs':
             case 'lapak':

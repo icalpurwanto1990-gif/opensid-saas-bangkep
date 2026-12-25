@@ -74,6 +74,7 @@ Route::group('', ['namespace' => 'fweb'], static function (): void {
     Route::get('/data-lembaga/{slug?}', 'Lembaga@detail')->name('fweb.lembaga.detail');
 
     // Status Desa
+    Route::get('/indeks-desa/{tahun?}', 'Idm@index')->name('fweb.indeks_desa');
     Route::get('/status-idm/{tahun?}', 'Idm@index');
     Route::get('/status-sdgs', 'Sdgs@index');
 

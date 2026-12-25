@@ -35,16 +35,54 @@
  *
  */
 
+use App\Models\IndeksDesa;
+use App\Models\Menu;
+
 defined('BASEPATH') || exit('No direct script access allowed');
 
 class Idm extends Web_Controller
 {
     public function index($tahun = null)
     {
-        $this->hak_akses_menu('status-idm/' . $tahun);
+        $menuAktif = Menu::active()
+            ->where(static function ($query) use ($tahun): void {
+                $query->where('link', 'indeks-desa')
+                    ->orWhere('link', 'like', 'indeks-desa/%')
+                    ->orWhere('link', 'status-idm')
+                    ->orWhere('link', 'like', 'status-idm/%');
+
+                if ($tahun !== null && $tahun !== '') {
+                    $query->orWhere('link', 'status-idm/' . $tahun);
+                }
+            })
+            ->exists();
+
+        if (! $menuAktif) {
+            view('theme::menu_not_active');
+
+            exit;
+        }
+
+        IndeksDesa::ensureTableExists();
+
+        $riwayat = IndeksDesa::orderByDesc('tahun')->get();
+        $record  = null;
+
+        if ($tahun !== null && is_numeric($tahun)) {
+            $record = $riwayat->firstWhere('tahun', (int) $tahun);
+        } elseif ($riwayat->isNotEmpty()) {
+            $record = $riwayat->first();
+        }
+
+        $selectedTahun = $record
+            ? (int) $record->tahun
+            : (is_numeric($tahun) ? (int) $tahun : (int) date('Y'));
 
         return view('theme::partials.idm.index', [
-            'tahun' => $tahun,
+            'tahun'       => $selectedTahun,
+            'record'      => $record,
+            'riwayat'     => $riwayat,
+            'dimensiMeta' => IndeksDesa::dimensiMeta(),
         ]);
     }
 }

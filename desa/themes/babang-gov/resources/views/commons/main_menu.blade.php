@@ -4,6 +4,7 @@
         if (str_contains($n, 'profil') || str_contains($n, 'tentang')) return 'fa-landmark';
         if (str_contains($n, 'pemerintah') || str_contains($n, 'aparatur') || str_contains($n, 'struktur')) return 'fa-shield-alt';
         if (str_contains($n, 'data') || str_contains($n, 'statistik')) return 'fa-chart-bar';
+        if (str_contains($n, 'indeks') || str_contains($n, 'idm') || str_contains($n, 'sdgs')) return 'fa-chart-line';
         if (str_contains($n, 'wisata') || str_contains($n, 'potensi')) return 'fa-water';
         if (str_contains($n, 'lapak') || str_contains($n, 'umkm') || str_contains($n, 'bumdes')) return 'fa-store';
         if (str_contains($n, 'layanan') || str_contains($n, 'surat')) return 'fa-concierge-bell';

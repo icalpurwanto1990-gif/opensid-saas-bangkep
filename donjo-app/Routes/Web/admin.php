@@ -188,6 +188,8 @@ Route::group('wilayah', static function (): void {
 Route::group('status_desa', static function (): void {
     Route::get('/', 'Status_desa@index')->name('status_desa.index');
     Route::post('/', 'Status_desa@index')->name('status_desa.index_post');
+    Route::post('/simpan_indeks', 'Status_desa@simpan_indeks')->name('status_desa.simpan_indeks');
+    Route::post('/hapus_indeks/{tahun}', 'Status_desa@hapus_indeks')->name('status_desa.hapus_indeks');
     Route::get('/perbarui_idm/{tahun}', 'Status_desa@perbarui_idm')->name('status_desa.perbarui_idm');
     Route::get('/simpan/{tahun}', 'Status_desa@simpan')->name('status_desa.simpan');
     Route::post('/perbarui_bps', 'Status_desa@perbarui_bps')->name('status_desa.perbarui_bps');

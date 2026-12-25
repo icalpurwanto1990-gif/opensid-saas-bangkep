@@ -35,22 +35,41 @@
  *
  */
 
-use App\Http\Transformers\IdmTransformer;
+use App\Models\IndeksDesa;
 
 defined('BASEPATH') || exit('No direct script access allowed');
 
 class Idm extends Api_Controller
 {
-    public function index($tahun)
+    public function index($tahun = null)
     {
-        $dataIdm = idm(identitas('kode_desa'), $tahun);
+        IndeksDesa::ensureTableExists();
 
-        if (! isset($dataIdm->error_msg)) {
-            $idm = [collect($dataIdm)->prepend(1, 'id')];
+        $record = ($tahun !== null && is_numeric($tahun))
+            ? IndeksDesa::where('tahun', (int) $tahun)->first()
+            : IndeksDesa::orderByDesc('tahun')->first();
 
-            return json($this->fractal($idm, new IdmTransformer(), 'status-idm'));
+        if (! $record) {
+            return json([
+                'status'  => 'error',
+                'message' => 'Data Indeks Desa untuk tahun tersebut belum tersedia.',
+            ], 404);
         }
 
-        return json(['status' => 'error', 'message' => $dataIdm->error_msg ?? 'Data tidak ditemukan'], 404);
+        return json([
+            'status' => 'success',
+            'data'   => [
+                'id'            => $record->id,
+                'tahun'         => $record->tahun,
+                'skor_total'    => $record->skor_total,
+                'status_desa'   => $record->status_desa,
+                'target_status' => $record->target_status,
+                'nomor_sk'      => $record->nomor_sk,
+                'catatan'       => $record->catatan,
+                'sumber_url'    => $record->sumber_url,
+                'is_demo'       => (bool) $record->is_demo,
+                'dimensi'       => $record->dimensiValues(),
+            ],
+        ]);
     }
 }

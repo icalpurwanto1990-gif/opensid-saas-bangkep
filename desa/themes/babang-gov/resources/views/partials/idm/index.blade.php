@@ -1,233 +1,362 @@
 @extends('theme::layouts.full-content')
 @include('theme::commons.asset_highcharts')
 
+@php
+    $namaDesa = ucwords((string) ($desa['nama_desa'] ?? 'Babang'));
+    $namaKec = ucwords((string) ($desa['nama_kecamatan'] ?? 'Bulagi Selatan'));
+    $namaKab = ucwords((string) ($desa['nama_kabupaten'] ?? 'Banggai Kepulauan'));
+    $namaProv = ucwords((string) ($desa['nama_propinsi'] ?? 'Sulawesi Tengah'));
+    $kodeDesaRaw = preg_replace('/[^0-9]/', '', (string) ($desa['kode_desa'] ?? '7207092015'));
+    $kodeDesaFmt = strlen($kodeDesaRaw) === 10
+        ? substr($kodeDesaRaw, 0, 2) . '.' . substr($kodeDesaRaw, 2, 2) . '.' . substr($kodeDesaRaw, 4, 2) . '.' . substr($kodeDesaRaw, 6, 4)
+        : ($desa['kode_desa'] ?? '72.07.09.2015');
+    $dimensiItems = $record ? $record->dimensiValues() : [];
+    $targetStatus = $record ? ($record->target_status ?: \App\Models\IndeksDesa::targetBerikutnya($record->status_desa)) : '-';
+    $statusSlug = $record ? \App\Models\IndeksDesa::statusSlug($record->status_desa) : 'berkembang';
+    $sumberUrl = ($record && ! empty($record->sumber_url)) ? $record->sumber_url : \App\Models\IndeksDesa::DEFAULT_SUMBER_URL;
+@endphp
+
 @section('content')
-    <nav role="navigation" aria-label="navigation" class="breadcrumb">
+    <nav role="navigation" aria-label="Breadcrumb" class="breadcrumb">
         <ol>
             <li><a href="{{ site_url('/') }}">Beranda</a></li>
-            <li aria-current="page">Status IDM</li>
+            <li aria-current="page">Indeks Desa</li>
         </ol>
     </nav>
 
-    <h1 class="text-h2">
-        Status Indeks Desa Membangun (IDM) {{ $tahun }}
-    </h1>
-    <section class="content pt-2">
-        <div id="status-error" style="display: none;">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5 max-w-full">
-                <div class="alert alert-error px-3 py-5 my-3">
-                    <p id="error-message"></p>
-                </div>
-            </div>
-        </div>
-
-        <div id="status-idm" style="display: none;">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5 max-w-full">
-                <div class="rounded overflow-hidden bg-blue-500 relative text-white py-5 px-3 lg:px-4">
-                    <div class="flex flex-col">
-                        <span class="text-lg lg:text-xl font-bold" id="skor-saat-ini"></span>
-                        <span class="text-sm">SKOR IDM SAAT INI</span>
-                    </div>
-                    <div class="icon absolute right-0 mr-5 text-5xl text-gray-300 text-opacity-30 top-1/2 transform -translate-y-1/2">
-                        <i class="ion ion-arrow-graph-up-right"></i>
-                    </div>
-                </div>
-                <div class="rounded overflow-hidden bg-yellow-500 relative text-white py-5 px-3 lg:px-4">
-                    <div class="flex flex-col">
-                        <span class="text-lg lg:text-xl font-bold" id="status-saat-ini"></span>
-                        <span class="text-sm">STATUS IDM</span>
-                    </div>
-                    <div class="icon absolute right-0 mr-5 text-5xl text-gray-300 text-opacity-30 top-1/2 transform -translate-y-1/2">
-                        <i class="ion ion-ios-pulse-strong"></i>
-                    </div>
-                </div>
-                <div class="rounded overflow-hidden bg-green-500 relative text-white py-5 px-3 lg:px-4">
-                    <div class="flex flex-col">
-                        <span class="text-lg lg:text-xl font-bold" id="target-status"></span>
-                        <span class="text-sm">TARGET STATUS</span>
-                    </div>
-                    <div class="icon absolute right-0 mr-5 text-5xl text-gray-300 text-opacity-30 top-1/2 transform -translate-y-1/2">
-                        <i class="ion ion-stats-bars"></i>
-                    </div>
-                </div>
-                <div class="rounded overflow-hidden bg-red-500 relative text-white py-5 px-3 lg:px-4">
-                    <div class="flex flex-col">
-                        <span class="text-lg lg:text-xl font-bold" id="skor-minimal"></span>
-                        <span class="text-sm">SKOR MINIMAL</span>
-                    </div>
-                    <div class="icon absolute right-0 mr-5 text-5xl text-gray-300 text-opacity-30 top-1/2 transform -translate-y-1/2">
-                        <i class="ion ion-ios-pie"></i>
-                    </div>
-                </div>
+    <div class="babang-indeks-wrap">
+        <!-- Hero Banner Indeks Desa -->
+        <section class="babang-indeks-hero">
+            <div class="babang-indeks-hero-body">
+                <span class="babang-indeks-eyebrow">
+                    <i class="fas fa-chart-line"></i>
+                    <span>INDEKS DESA KEMENDESA &bull; 6 DIMENSI</span>
+                </span>
+                <h1 class="babang-indeks-title">
+                    Indeks {{ ucwords(setting('sebutan_desa')) }} {{ $namaDesa }} {{ $tahun }}
+                </h1>
+                <p class="babang-indeks-subtitle">
+                    Pemetaan tingkat kemandirian pembangunan {{ ucwords(setting('sebutan_desa')) }} {{ $namaDesa }} berdasarkan
+                    6 dimensi resmi Kementerian Desa PDTT: Layanan Dasar, Sosial, Ekonomi, Lingkungan, Aksesibilitas, dan Tata Kelola Pemerintahan Desa.
+                </p>
             </div>
 
-            <div class="flex flex-col lg:flex-row pt-5 justify-between">
-                <div class="table-responsive">
-                    <table class="overflow-auto table-striped table text-sm capitalize">
-                        <tbody>
-                            <tr>
-                                <th class="horizontal">PROVINSI</th>
-                                <td id="nama-provinsi"></td>
-                            </tr>
-                            <tr>
-                                <th class="horizontal">KABUPATEN</th>
-                                <td id="nama-kabupaten"></td>
-                            </tr>
-                            <tr>
-                                <th class="horizontal">{{ strtoupper(setting('sebutan_kecamatan')) }}</th>
-                                <td id="nama-kecamatan"></td>
-                            </tr>
-                            <tr>
-                                <th class="horizontal">{{ strtoupper(setting('sebutan_desa')) }}</th>
-                                <td id="nama-desa"></td>
-                            </tr>
-
-                    </table>
+            @if ($riwayat->isNotEmpty())
+                <div class="babang-indeks-years" role="navigation" aria-label="Pilih Tahun Indeks Desa">
+                    <span class="babang-indeks-years-label">Tahun Penilaian:</span>
+                    <div class="babang-indeks-year-pills">
+                        @foreach ($riwayat as $item)
+                            <a
+                                href="{{ site_url('indeks-desa/' . $item->tahun) }}"
+                                class="babang-indeks-year-pill {{ (int) $item->tahun === (int) $tahun ? 'is-active' : '' }}"
+                            >
+                                {{ $item->tahun }}
+                            </a>
+                        @endforeach
+                    </div>
                 </div>
-                <figure class="highcharts-figure">
-                    <div id="container"></div>
-                </figure>
-            </div>
+            @endif
+        </section>
 
-            <div class="table-responsive text-xs">
-                <table class="table table-bordered table-striped dataTable table-hover" id="tabel-daftar">
-                    <thead class="bg-gray color-palette">
-                        <tr>
-                            <th rowspan="2" class="padat">NO</th>
-                            <th rowspan="2">INDIKATOR IDM</th>
-                            <th rowspan="2">SKOR</th>
-                            <th rowspan="2">KETERANGAN</th>
-                            <th rowspan="2" nowrap>KEGIATAN YANG DAPAT DILAKUKAN</th>
-                            <th rowspan="2">+NILAI</th>
-                            <th colspan="6" class="text-center">YANG DAPAT MELAKSANAKAN KEGIATAN</th>
-                        </tr>
-                        <tr>
-                            <th>PUSAT</th>
-                            <th>PROVINSI</th>
-                            <th>KABUPATEN</th>
-                            <th>DESA</th>
-                            <th>CSR</th>
-                            <th>LAINNYA</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    </tbody>
-                </table>
+        @if ($record && $record->is_demo)
+            <div class="babang-indeks-notice" role="status">
+                <div class="babang-indeks-notice-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <div class="babang-indeks-notice-text">
+                    <strong>Informasi Data Awal:</strong>
+                    Skor tahun {{ $record->tahun }} di bawah merupakan data simulasi awal tampilan 6 Dimensi Indeks Desa.
+                    Operator Desa dapat memperbarui angka penetapan resmi dari portal
+                    <a href="https://id.kemendesa.go.id/" target="_blank" rel="noopener noreferrer">id.kemendesa.go.id</a>
+                    melalui <em>Panel Admin &rarr; Info Desa &rarr; Status Desa</em>.
+                </div>
             </div>
-        </div>
-    </section>
+        @endif
+
+        @if ($record)
+            <!-- 4 KPI Ringkasan -->
+            <section class="babang-indeks-kpis" aria-label="Ringkasan Skor Indeks Desa">
+                <article class="babang-indeks-kpi kpi-teal">
+                    <div class="babang-indeks-kpi-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <div class="babang-indeks-kpi-meta">
+                        <span class="babang-indeks-kpi-label">Skor Indeks Desa</span>
+                        <div class="babang-indeks-kpi-val">
+                            {{ number_format((float) $record->skor_total, 2, ',', '.') }}
+                            <small>/ 100</small>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="babang-indeks-kpi kpi-gold">
+                    <div class="babang-indeks-kpi-icon"><i class="fas fa-award"></i></div>
+                    <div class="babang-indeks-kpi-meta">
+                        <span class="babang-indeks-kpi-label">Status Kemandirian</span>
+                        <div class="babang-indeks-kpi-val">
+                            <span class="babang-indeks-status-badge status-{{ $statusSlug }}">{{ $record->status_desa }}</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="babang-indeks-kpi kpi-emerald">
+                    <div class="babang-indeks-kpi-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="babang-indeks-kpi-meta">
+                        <span class="babang-indeks-kpi-label">Target Berikutnya</span>
+                        <div class="babang-indeks-kpi-val babang-indeks-kpi-val-sm">{{ $targetStatus }}</div>
+                    </div>
+                </article>
+
+                <article class="babang-indeks-kpi kpi-navy">
+                    <div class="babang-indeks-kpi-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="babang-indeks-kpi-meta">
+                        <span class="babang-indeks-kpi-label">Tahun Penilaian</span>
+                        <div class="babang-indeks-kpi-val">{{ $record->tahun }}</div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Grafik 6 Dimensi + Identitas Wilayah -->
+            <section class="babang-indeks-main">
+                <div class="babang-indeks-card">
+                    <div class="babang-indeks-card-head">
+                        <div>
+                            <h2 class="babang-indeks-card-title">Grafik Capaian 6 Dimensi Indeks Desa</h2>
+                            <p class="babang-indeks-card-sub">Perbandingan nilai per dimensi pada skala 0 hingga 100</p>
+                        </div>
+                    </div>
+                    <figure class="babang-indeks-chart-wrap">
+                        <div id="babangIndeksChart" class="babang-indeks-chart"></div>
+                    </figure>
+                </div>
+
+                <div class="babang-indeks-card">
+                    <div class="babang-indeks-card-head">
+                        <div>
+                            <h2 class="babang-indeks-card-title">Identitas &amp; Rujukan Resmi</h2>
+                            <p class="babang-indeks-card-sub">Data administratif &amp; sumber penetapan</p>
+                        </div>
+                    </div>
+
+                    <dl class="babang-indeks-id-list">
+                        <div class="babang-indeks-id-row">
+                            <dt>Provinsi</dt>
+                            <dd>{{ $namaProv }}</dd>
+                        </div>
+                        <div class="babang-indeks-id-row">
+                            <dt>Kabupaten</dt>
+                            <dd>{{ $namaKab }}</dd>
+                        </div>
+                        <div class="babang-indeks-id-row">
+                            <dt>{{ ucwords(setting('sebutan_kecamatan')) }}</dt>
+                            <dd>{{ $namaKec }}</dd>
+                        </div>
+                        <div class="babang-indeks-id-row">
+                            <dt>{{ ucwords(setting('sebutan_desa')) }}</dt>
+                            <dd>{{ $namaDesa }}</dd>
+                        </div>
+                        <div class="babang-indeks-id-row">
+                            <dt>Kode Wilayah</dt>
+                            <dd><code>{{ $kodeDesaFmt }}</code></dd>
+                        </div>
+                        @if (! empty($record->nomor_sk))
+                            <div class="babang-indeks-id-row">
+                                <dt>Nomor SK / BA</dt>
+                                <dd>{{ $record->nomor_sk }}</dd>
+                            </div>
+                        @endif
+                    </dl>
+
+                    @if (! empty($record->catatan))
+                        <div class="babang-indeks-catatan">
+                            <div class="babang-indeks-catatan-title"><i class="fas fa-clipboard-list"></i> Catatan Capaian</div>
+                            <p>{{ $record->catatan }}</p>
+                        </div>
+                    @endif
+
+                    <a href="{{ $sumberUrl }}" target="_blank" rel="noopener noreferrer" class="babang-indeks-source-btn">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>Portal Resmi Indeks Desa Kemendesa</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Rincian 6 Dimensi -->
+            <section class="babang-indeks-section">
+                <div class="babang-indeks-section-head">
+                    <h2 class="babang-indeks-section-title">Rincian 6 Dimensi Indeks Desa</h2>
+                    <span class="babang-indeks-section-meta">Tahun {{ $record->tahun }}</span>
+                </div>
+
+                <div class="babang-indeks-dim-grid">
+                    @foreach ($dimensiItems as $dim)
+                        <article class="babang-indeks-dim-card">
+                            <div class="babang-indeks-dim-top">
+                                <span class="babang-indeks-dim-icon" style="background-color: {{ $dim['color'] }}18; color: {{ $dim['color'] }};">
+                                    <i class="fas {{ $dim['icon'] }}"></i>
+                                </span>
+                                <span class="babang-indeks-dim-score" style="color: {{ $dim['color'] }};">
+                                    {{ number_format($dim['score'], 2, ',', '.') }}
+                                </span>
+                            </div>
+                            <h3 class="babang-indeks-dim-name">{{ $dim['label'] }}</h3>
+                            <div class="babang-indeks-bar-track" role="progressbar" aria-label="Skor {{ $dim['label'] }}" aria-valuenow="{{ $dim['score'] }}" aria-valuemin="0" aria-valuemax="100">
+                                <div class="babang-indeks-bar-fill" style="width: {{ min(100, max(0, $dim['score'])) }}%; background-color: {{ $dim['color'] }};"></div>
+                            </div>
+                            <p class="babang-indeks-dim-desc">{{ $dim['desc'] }}</p>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
+
+            @if ($riwayat->count() > 1)
+                <section class="babang-indeks-section">
+                    <div class="babang-indeks-section-head">
+                        <h2 class="babang-indeks-section-title">Perbandingan Riwayat Tahunan</h2>
+                        <span class="babang-indeks-section-meta">{{ $riwayat->count() }} Tahun Tercatat</span>
+                    </div>
+                    <div class="babang-indeks-table-wrap">
+                        <table class="babang-indeks-table">
+                            <thead>
+                                <tr>
+                                    <th>Tahun</th>
+                                    <th>Layanan Dasar</th>
+                                    <th>Sosial</th>
+                                    <th>Ekonomi</th>
+                                    <th>Lingkungan</th>
+                                    <th>Aksesibilitas</th>
+                                    <th>Tata Kelola</th>
+                                    <th>Skor Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($riwayat as $row)
+                                    <tr class="{{ (int) $row->tahun === (int) $record->tahun ? 'is-current' : '' }}">
+                                        <td>
+                                            <a href="{{ site_url('indeks-desa/' . $row->tahun) }}"><strong>{{ $row->tahun }}</strong></a>
+                                        </td>
+                                        <td>{{ number_format((float) $row->skor_layanan_dasar, 2, ',', '.') }}</td>
+                                        <td>{{ number_format((float) $row->skor_sosial, 2, ',', '.') }}</td>
+                                        <td>{{ number_format((float) $row->skor_ekonomi, 2, ',', '.') }}</td>
+                                        <td>{{ number_format((float) $row->skor_lingkungan, 2, ',', '.') }}</td>
+                                        <td>{{ number_format((float) $row->skor_aksesibilitas, 2, ',', '.') }}</td>
+                                        <td>{{ number_format((float) $row->skor_tata_kelola, 2, ',', '.') }}</td>
+                                        <td><strong>{{ number_format((float) $row->skor_total, 2, ',', '.') }}</strong></td>
+                                        <td>
+                                            <span class="babang-indeks-status-badge status-{{ \App\Models\IndeksDesa::statusSlug($row->status_desa) }}">
+                                                {{ $row->status_desa }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            @endif
+        @else
+            <section class="babang-indeks-empty">
+                <div class="babang-indeks-empty-icon"><i class="fas fa-chart-bar"></i></div>
+                <h2>Data Indeks Desa Tahun {{ $tahun }} Belum Tersedia</h2>
+                <p>
+                    Data skor 6 Dimensi Indeks Desa untuk tahun {{ $tahun }} belum dipublikasikan oleh Operator Desa.
+                    @if ($riwayat->isNotEmpty())
+                        Silakan pilih tahun penilaian lain yang tersedia di atas.
+                    @else
+                        Operator Desa dapat menginput rekap resmi dari portal Kemendesa melalui Panel Admin Desa.
+                    @endif
+                </p>
+                <div class="babang-indeks-empty-actions">
+                    <a href="https://id.kemendesa.go.id/" target="_blank" rel="noopener noreferrer" class="babang-indeks-source-btn">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>Lihat Portal Resmi id.kemendesa.go.id</span>
+                    </a>
+                </div>
+            </section>
+        @endif
+    </div>
 @endsection
 
-@push('scripts')
-    <script type="text/javascript">
-        $(document).ready(function() {
-            var tahun = '{{ $tahun }}';
-            var route = '{{ route('api.idm', $tahun) }}';
-
-            $.get(route, function(data) {
-                if (data['error_msg']) {
-                    $('#status-error').show();
-                    $('#status-idm').hide();
-                    $('#error-message').text(data['error_msg']);
+@if ($record)
+    @push('scripts')
+        <script type="text/javascript">
+            $(document).ready(function() {
+                if (typeof Highcharts === 'undefined') {
                     return;
                 }
 
-                $('#status-idm').show();
-                $('#status-error').hide();
+                var dimensiData = @json($dimensiItems);
 
-                var summaries = data['data'][0]['attributes']['SUMMARIES'];
-                var row = data['data'][0]['attributes']['ROW'];
-                var identitas = data['data'][0]['attributes']['IDENTITAS'][0];
-                var iks = parseFloat(row[35].SKOR ?? 0);
-                var ike = parseFloat(row[48].SKOR ?? 0);
-                var ikl = parseFloat(row[52].SKOR ?? 0);
-
-                // Skor
-                $('#skor-saat-ini').text(parseFloat(summaries.SKOR_SAAT_INI).toFixed(4));
-                $('#status-saat-ini').text(summaries.STATUS);
-                $('#skor-minimal').text(parseFloat(summaries.SKOR_MINIMAL).toFixed(4));
-                $('#target-status').text(summaries.TARGET_STATUS);
-
-                // Highcharts
-                loadHighcharts(tahun, iks, ike, ikl);
-
-                // Identitas
-                $('#nama-provinsi').text(identitas.nama_provinsi);
-                $('#nama-kabupaten').text(identitas.nama_kab_kota);
-                $('#nama-kecamatan').text(identitas.nama_kecamatan);
-                $('#nama-desa').text(identitas.nama_desa);
-
-                // Tabel
-                row.forEach(item => {
-                    var tr = `
-                    <tr class="${item.NO ?? ''}">
-                        <td class="text-center">${item.NO ?? ''}</td>
-                        <td style="min-width: 150px;">${item.INDIKATOR?? ''}</td>
-                        <td class="padat">${item.SKOR ?? ''}</td>
-                        <td style="min-width: 250px;">${item.KETERANGAN ?? ''}</td>
-                        <td>${item.KEGIATAN ?? ''}</td>
-                        <td class="padat">${item.NILAI?? ''}</td>
-                        <td>${item.PUSAT ?? ''}</td>
-                        <td>${item.PROV ?? ''}</td>
-                        <td>${item.KAB ?? ''}</td>
-                        <td>${item.DESA ?? ''}</td>
-                        <td>${item.CSR  ?? ''}</td>
-                        <td>${item.LAINNYA}</td>
-                    </tr>
-                    `;
-
-                    $('#tabel-daftar tbody').append(tr);
-                });
-            }).fail(function(xhr, status, error) {
-                $('#status-error').show();
-                $('#status-idm').hide();
-                $('#error-message').text('Data IDM tahun ' + tahun + ' tidak ditemukan.');
-            });
-
-            // Highcharts
-            function loadHighcharts(tahun, iks, ike, ikl) {
-                Highcharts.chart('container', {
+                Highcharts.chart('babangIndeksChart', {
                     chart: {
-                        type: 'pie',
-                        options3d: {
-                            enabled: true,
-                            alpha: 45
+                        type: 'column',
+                        backgroundColor: 'transparent',
+                        style: {
+                            fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"
                         }
                     },
                     title: {
-                        text: 'Indeks Desa Membangun (IDM) ' + tahun
+                        text: null
                     },
-                    subtitle: {
-                        text: 'SKOR : IKS, IKE, IKL'
-                    },
-                    plotOptions: {
-                        series: {
-                            colorByPoint: true
-                        },
-                        pie: {
-                            allowPointSelect: true,
-                            cursor: 'pointer',
-                            showInLegend: true,
-                            depth: 45,
-                            innerSize: 70,
-                            dataLabels: {
-                                enabled: true,
-                                format: '<b>{point.name}</b>: {point.y:,.2f} / {point.percentage:.1f} %'
+                    xAxis: {
+                        categories: dimensiData.map(function(item) { return item.short; }),
+                        crosshair: true,
+                        labels: {
+                            style: {
+                                color: '#334155',
+                                fontSize: '12px',
+                                fontWeight: '600'
                             }
                         }
                     },
+                    yAxis: {
+                        min: 0,
+                        max: 100,
+                        gridLineColor: '#e2e8f0',
+                        title: {
+                            text: 'Skor (0 – 100)',
+                            style: {
+                                color: '#64748b',
+                                fontWeight: '600'
+                            }
+                        }
+                    },
+                    legend: {
+                        enabled: false
+                    },
+                    tooltip: {
+                        headerFormat: '<span style="font-size:12px;font-weight:700">{point.key}</span><br/>',
+                        pointFormat: 'Skor Dimensi: <b>{point.y:.2f}</b> / 100'
+                    },
+                    plotOptions: {
+                        column: {
+                            borderRadius: 6,
+                            borderWidth: 0,
+                            dataLabels: {
+                                enabled: true,
+                                format: '{point.y:.2f}',
+                                style: {
+                                    color: '#0f172a',
+                                    fontSize: '11px',
+                                    fontWeight: '700',
+                                    textOutline: 'none'
+                                }
+                            }
+                        }
+                    },
+                    credits: {
+                        enabled: false
+                    },
                     series: [{
-                        name: 'SKOR',
-                        shadow: 1,
-                        border: 1,
-                        data: [
-                            ['IKS', parseFloat(iks)],
-                            ['IKE', parseFloat(ike)],
-                            ['IKL', parseFloat(ikl)]
-                        ]
+                        name: 'Skor Dimensi',
+                        data: dimensiData.map(function(item) {
+                            return {
+                                y: Number(item.score),
+                                color: item.color
+                            };
+                        })
                     }]
                 });
-            }
-        });
-    </script>
-@endpush
+            });
+        </script>
+    @endpush
+@endif

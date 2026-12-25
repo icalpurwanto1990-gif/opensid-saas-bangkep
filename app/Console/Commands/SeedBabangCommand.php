@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Enums\Statistik\StatistikEnum;
 use App\Enums\Statistik\StatistikJenisBantuanEnum;
 use App\Models\Config;
+use App\Models\IndeksDesa;
 use App\Models\Menu;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -57,6 +58,9 @@ class SeedBabangCommand extends Command
 
         // 5c. Menu navigasi publik (agar halaman Peta, Lapak, Pengaduan, dst. tidak "Menu Belum Aktif")
         $this->seedMenu();
+
+        // 5d. Skema, migrasi menu IDM -> Indeks Desa, & data simulasi awal Indeks Desa (6 Dimensi)
+        $this->seedIndeksDesa();
 
         // 6. Reset & Refresh Cache + Aktivasi Tema babang-gov
         $this->flushCache();
@@ -383,6 +387,7 @@ class SeedBabangCommand extends Command
                     ['Statistik Agama', ($k = $keyPenduduk('agama')) ? "statistik/{$k}" : null, 2],
                     ['Statistik Pekerjaan', ($k = $keyPenduduk('pekerjaan')) ? "statistik/{$k}" : null, 2],
                     ['Penerima Bantuan', $keyBantuan ? "statistik/{$keyBantuan}" : null, 4],
+                    ['Indeks Desa', 'indeks-desa', 5],
                     ['SDGs Desa', 'status-sdgs', 5],
                 ],
                 'Layanan' => [
@@ -452,12 +457,80 @@ class SeedBabangCommand extends Command
     }
 
     /**
+     * Siapkan tabel indeks_desa (6 Dimensi), migrasikan label menu IDM -> Indeks Desa,
+     * serta sisipkan 1 data simulasi awal (is_demo=1) hanya jika tabel masih kosong.
+     */
+    protected function seedIndeksDesa(): void
+    {
+        try {
+            IndeksDesa::ensureTableExists();
+
+            // Migrasikan menu IDM bawaan (status-idm/...) menjadi Indeks Desa (indeks-desa) secara aman
+            if (Schema::hasTable('menu')) {
+                $migratedMenus = DB::table('menu')
+                    ->where(static function ($q): void {
+                        $q->where('link', 'status-idm')
+                            ->orWhere('link', 'like', 'status-idm/%');
+                    })
+                    ->update([
+                        'nama'      => 'Indeks Desa',
+                        'link'      => 'indeks-desa',
+                        'link_tipe' => 5,
+                    ]);
+
+                if ($migratedMenus > 0) {
+                    $this->info("✅ [5d] {$migratedMenus} tautan menu lama (status-idm) dimigrasikan ke 'Indeks Desa' (/indeks-desa).");
+                }
+            }
+
+            $configId = (int) (DB::table('config')->value('id') ?? 1);
+            $existing = DB::table('indeks_desa')
+                ->where(static function ($q) use ($configId): void {
+                    $q->where('config_id', $configId)->orWhereNull('config_id');
+                })
+                ->count();
+
+            if ($existing > 0) {
+                $this->info("ℹ️ [5d] Data Indeks Desa sudah berisi {$existing} tahun penilaian; mempertahankan data resmi admin.");
+
+                return;
+            }
+
+            $now = date('Y-m-d H:i:s');
+            DB::table('indeks_desa')->insert([
+                'config_id'          => $configId,
+                'tahun'              => 2026,
+                'skor_layanan_dasar' => 74.50,
+                'skor_sosial'        => 78.20,
+                'skor_ekonomi'       => 68.40,
+                'skor_lingkungan'    => 72.80,
+                'skor_aksesibilitas' => 66.10,
+                'skor_tata_kelola'   => 81.00,
+                'skor_total'         => 73.50,
+                'status_desa'        => 'Desa Maju',
+                'target_status'      => 'Desa Mandiri',
+                'nomor_sk'           => null,
+                'catatan'            => 'Data simulasi awal 6 Dimensi Indeks Desa. Silakan perbarui melalui Panel Admin > Info Desa > Status Desa sesuai rekap resmi Kemendesa (id.kemendesa.go.id).',
+                'sumber_url'         => IndeksDesa::DEFAULT_SUMBER_URL,
+                'is_demo'            => 1,
+                'created_at'         => $now,
+                'updated_at'         => $now,
+            ]);
+
+            $this->info('✅ [5d] Data simulasi awal Indeks Desa (6 Dimensi) tahun 2026 berhasil disiapkan (is_demo=1).');
+        } catch (\Throwable $e) {
+            $this->warn('⚠️ [5d] Gagal menginisialisasi tabel/data Indeks Desa: ' . $e->getMessage());
+        }
+    }
+
+    /**
      * Bersihkan cache sistem.
      */
     protected function flushCache(): void
     {
         try {
             (new Config())->flushQueryCache();
+            (new Menu())->flushQueryCache();
         } catch (\Throwable $e) {
             // Abaikan jika cache query tidak aktif
         }

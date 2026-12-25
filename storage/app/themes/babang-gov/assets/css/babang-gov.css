@@ -2746,3 +2746,558 @@ html {
         display: none;
     }
 }
+
+/* ==========================================================================
+   HALAMAN PUBLIK INDEKS DESA (6 DIMENSI) — v2.6.0 (100% Self-Contained CSS)
+   Mobile-First 360px (Samsung A5s) -> Tablet -> Desktop
+   ========================================================================== */
+.babang-indeks-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 8px 0 24px;
+    color: var(--babang-slate, #1e293b);
+}
+
+.babang-indeks-hero {
+    background: linear-gradient(135deg, #0b2c3d 0%, #0e5a74 58%, #0e7490 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 22px 18px;
+    box-shadow: 0 12px 30px rgba(11, 44, 61, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+@media (min-width: 768px) {
+    .babang-indeks-hero {
+        padding: 28px 30px;
+    }
+}
+
+.babang-indeks-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(245, 184, 46, 0.18);
+    color: #fde68a;
+    border: 1px solid rgba(245, 184, 46, 0.45);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+}
+
+.babang-indeks-title {
+    margin: 0 0 8px;
+    font-size: 1.45rem;
+    line-height: 1.25;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+@media (min-width: 768px) {
+    .babang-indeks-title {
+        font-size: 1.9rem;
+    }
+}
+
+.babang-indeks-subtitle {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(241, 245, 249, 0.92);
+    max-width: 760px;
+}
+
+.babang-indeks-years {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.babang-indeks-years-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #bae6fd;
+}
+
+.babang-indeks-year-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.babang-indeks-year-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    min-width: 64px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.babang-indeks-year-pill:hover {
+    background: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+}
+
+.babang-indeks-year-pill.is-active {
+    background: #f5b82e;
+    color: #0b2c3d;
+    border-color: #f5b82e;
+}
+
+.babang-indeks-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 4px solid #d97706;
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: #78350f;
+    font-size: 0.86rem;
+    line-height: 1.55;
+}
+
+.babang-indeks-notice-icon {
+    font-size: 1.15rem;
+    color: #d97706;
+    padding-top: 2px;
+    flex-shrink: 0;
+}
+
+.babang-indeks-notice a {
+    color: #0e7490;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.babang-indeks-kpis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+@media (min-width: 480px) {
+    .babang-indeks-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .babang-indeks-kpis {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+.babang-indeks-kpi {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.babang-indeks-kpi-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.babang-indeks-kpi.kpi-teal .babang-indeks-kpi-icon { background: #ecfeff; color: #0e7490; }
+.babang-indeks-kpi.kpi-gold .babang-indeks-kpi-icon { background: #fef3c7; color: #b45309; }
+.babang-indeks-kpi.kpi-emerald .babang-indeks-kpi-icon { background: #ecfdf5; color: #059669; }
+.babang-indeks-kpi.kpi-navy .babang-indeks-kpi-icon { background: #eff6ff; color: #1e3a8a; }
+
+.babang-indeks-kpi-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+.babang-indeks-kpi-label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.babang-indeks-kpi-val {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+.babang-indeks-kpi-val small {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.babang-indeks-kpi-val-sm {
+    font-size: 1.05rem;
+}
+
+.babang-indeks-status-badge {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.babang-indeks-status-badge.status-mandiri { background: #d1fae5; color: #065f46; }
+.babang-indeks-status-badge.status-maju { background: #e0f2fe; color: #075985; }
+.babang-indeks-status-badge.status-berkembang { background: #fef3c7; color: #92400e; }
+.babang-indeks-status-badge.status-tertinggal { background: #ffedd5; color: #9a3412; }
+.babang-indeks-status-badge.status-sangat-tertinggal { background: #fee2e2; color: #991b1b; }
+
+.babang-indeks-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+@media (min-width: 1024px) {
+    .babang-indeks-main {
+        grid-template-columns: 1.45fr 1fr;
+        gap: 20px;
+    }
+}
+
+.babang-indeks-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.babang-indeks-card-title {
+    margin: 0 0 2px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #0b2c3d;
+}
+
+.babang-indeks-card-sub {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.babang-indeks-chart-wrap {
+    margin: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.babang-indeks-chart {
+    width: 100%;
+    min-height: 310px;
+}
+
+.babang-indeks-id-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.babang-indeks-id-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #e2e8f0;
+    font-size: 0.86rem;
+}
+
+.babang-indeks-id-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.babang-indeks-id-row dt {
+    font-weight: 700;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.babang-indeks-id-row dd {
+    margin: 0;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: right;
+    word-break: break-word;
+}
+
+.babang-indeks-catatan {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: #334155;
+}
+
+.babang-indeks-catatan-title {
+    font-weight: 800;
+    color: #0b2c3d;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.babang-indeks-catatan p {
+    margin: 0;
+}
+
+.babang-indeks-source-btn {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: #0b2c3d;
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.babang-indeks-source-btn:hover {
+    background: #0e7490;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.babang-indeks-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.babang-indeks-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.babang-indeks-section-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0b2c3d;
+}
+
+.babang-indeks-section-meta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0e7490;
+    background: #ecfeff;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.babang-indeks-dim-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+@media (min-width: 640px) {
+    .babang-indeks-dim-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .babang-indeks-dim-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+.babang-indeks-dim-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.babang-indeks-dim-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.babang-indeks-dim-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.babang-indeks-dim-score {
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.babang-indeks-dim-name {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.babang-indeks-bar-track {
+    width: 100%;
+    height: 9px;
+    background: #eef2f7;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.babang-indeks-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+.babang-indeks-dim-desc {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #475569;
+}
+
+.babang-indeks-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.babang-indeks-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    min-width: 680px;
+}
+
+.babang-indeks-table th,
+.babang-indeks-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.babang-indeks-table thead th {
+    background: #f1f5f9;
+    color: #0b2c3d;
+    font-weight: 800;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.babang-indeks-table tbody tr.is-current {
+    background: #f0f9ff;
+}
+
+.babang-indeks-empty {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 32px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.babang-indeks-empty-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: #e0f2fe;
+    color: #0e7490;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.babang-indeks-empty h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0b2c3d;
+}
+
+.babang-indeks-empty p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #475569;
+    max-width: 540px;
+    line-height: 1.6;
+}
+
+.babang-indeks-empty-actions {
+    margin-top: 4px;
+}
