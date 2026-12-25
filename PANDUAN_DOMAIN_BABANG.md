@@ -12,11 +12,11 @@ Dokumen ini merupakan panduan operasional domain produksi resmi **Pemerintah Des
 - **Cloudflare-Aware HTTPS**:
   - Host Nginx mempertahankan header `X-Forwarded-Proto`, `CF-Visitor`, dan `CF-Connecting-IP` dari Cloudflare sehingga bebas *mixed-content*.
   - Certbot Let's Encrypt Origin SSL diterbitkan dengan opsi `--no-redirect` agar kompatibel dengan seluruh mode SSL Cloudflare (**Flexible**, **Full**, maupun **Full (Strict)**) tanpa risiko *infinite redirect loop* (`ERR_TOO_MANY_REDIRECTS`).
-- **Akses Utama**:
+- **Akses Utama (Clean URL tanpa `index.php`)**:
   - **Portal Web Publik**: `https://babang-bulagiselatan.desa.id/`
-  - **Layanan Mandiri Warga**: `https://babang-bulagiselatan.desa.id/index.php/layanan-mandiri/masuk`
-  - **Portal Admin Desa**: `https://babang-bulagiselatan.desa.id/index.php/siteman`
-  - **Command Center Diskominfo**: `https://babang-bulagiselatan.desa.id/index.php/diskominfo/login`
+  - **Layanan Mandiri Warga**: `https://babang-bulagiselatan.desa.id/layanan-mandiri/masuk`
+  - **Portal Admin Desa**: `https://babang-bulagiselatan.desa.id/siteman`
+  - **Command Center Diskominfo**: `https://babang-bulagiselatan.desa.id/diskominfo/login`
   - **Fallback Staging IP**: `http://148.230.102.95:8091/`
 
 ---

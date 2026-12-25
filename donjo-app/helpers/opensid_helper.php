@@ -393,9 +393,15 @@ function fatalErrorShutdownHandler(): void
 
 function get_dynamic_title_page_from_path(): string
 {
+    $rawPath = $_SERVER['PATH_INFO'] ?? '';
+    if (trim((string) $rawPath) === '' && ! empty($_SERVER['REQUEST_URI'])) {
+        $rawPath = (string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    }
+
     $parse = str_replace([
+        '/index.php',
         '/first',
-    ], '', $_SERVER['PATH_INFO']);
+    ], '', (string) $rawPath);
     $explo = explode('/', $parse);
 
     $title   = '';

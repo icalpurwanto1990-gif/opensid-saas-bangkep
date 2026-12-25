@@ -10,6 +10,9 @@ $config['provinsi']       = 'Sulawesi Tengah';
 $config['kode_pos']       = '94882';
 $config['demo_mode']      = false;
 
+// Clean URL tanpa /index.php/ (Nginx try_files sudah aktif di docker/nginx/default.conf)
+$config['index_page']     = '';
+
 // Identitas Brand Resmi Platform (White-Label Desa Babang)
 $config['nama_aplikasi']  = 'Desa Babang';
 $config['brand_short']    = 'DBB';
