@@ -89,7 +89,9 @@ class StatistikEnum extends BaseEnum
      */
     public static function keyFromSlug(mixed $slug): ?string
     {
-        return array_search($slug, self::allStatistikMerge());
+        $key = array_search($slug, self::allStatistikMerge());
+
+        return $key === false ? null : (string) $key;
     }
 
     /**

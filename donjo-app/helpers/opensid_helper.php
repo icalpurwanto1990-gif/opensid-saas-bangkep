@@ -50,6 +50,7 @@ use App\Enums\PeristiwaPendudukEnum;
 use App\Enums\PindahEnum;
 use App\Enums\SasaranEnum;
 use App\Enums\Statistik\StatistikEnum;
+use App\Enums\Statistik\StatistikJenisBantuanEnum;
 use App\Enums\StatusDasarEnum;
 use App\Enums\StatusKawinEnum;
 use App\Enums\WargaNegaraEnum;
@@ -1563,7 +1564,7 @@ if (! function_exists('menu_slug')) {
                 break;
 
             case 'statistik':
-                $cek = StatistikEnum::slugFromKey($cut[1]);
+                $cek = StatistikEnum::slugFromKey($cut[1]) ?? StatistikJenisBantuanEnum::slugFromKey($cut[1]);
                 $url = $cek ? "data-statistik/{$cek}" : "first/{$url}";
                 break;
 
