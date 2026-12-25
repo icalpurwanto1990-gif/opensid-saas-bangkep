@@ -1,4 +1,4 @@
-@extends('theme::layouts.right-sidebar')
+@extends('theme::layouts.full-content')
 
 @section('content')
     <div class="content py-1">

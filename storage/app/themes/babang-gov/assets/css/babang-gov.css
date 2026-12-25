@@ -870,14 +870,14 @@ a:hover {
     color: rgba(186, 230, 253, 0.72);
 }
 
-/* Sub-page Top Offset when header is solid */
+/* Sub-page Top Offset when header is solid (v2.7: breathing room below fixed dual-layer header) */
 .babang-subpage-offset {
-    padding-top: 102px;
+    padding-top: 118px;
 }
 
 @media (min-width: 1024px) {
     .babang-subpage-offset {
-        padding-top: 118px;
+        padding-top: 136px;
     }
 }
 
@@ -3300,4 +3300,444 @@ html {
 
 .babang-indeks-empty-actions {
     margin-top: 4px;
+}
+
+/* ==========================================================================
+   ADAPTIVE SUBPAGE SHELL, FULL-WIDTH DATA PAGES & COMPACT EDITORIAL SIDEBAR
+   (babang-gov v2.7.0 — 100% Self-Contained CSS, Mobile 360px -> Desktop)
+   ========================================================================== */
+.babang-subpage-shell {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto 36px;
+    padding: 0 14px;
+}
+
+@media (min-width: 768px) {
+    .babang-subpage-shell {
+        padding: 0 24px;
+    }
+}
+
+.babang-full-main {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--babang-border, #e2e8f0);
+    border-radius: 18px;
+    padding: 18px 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    color: var(--babang-slate, #334155);
+}
+
+@media (min-width: 768px) {
+    .babang-full-main {
+        padding: 26px 28px;
+    }
+}
+
+.babang-full-main .breadcrumb {
+    margin-bottom: 12px;
+}
+
+.babang-full-main .text-h2 {
+    color: #0b2c3d;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.babang-full-main hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 12px 0 18px;
+}
+
+/* Polished DataTable & Filter Bar inside Full-Width Pages */
+.babang-full-main .dataTables_wrapper {
+    width: 100%;
+    font-size: 0.875rem;
+}
+
+.babang-full-main .dataTables_wrapper .dataTables_length,
+.babang-full-main .dataTables_wrapper .dataTables_filter {
+    margin-bottom: 14px;
+    color: #475569;
+    font-weight: 600;
+}
+
+.babang-full-main .dataTables_wrapper .dataTables_filter input,
+.babang-full-main .dataTables_wrapper .dataTables_length select,
+.babang-full-main select.form-control {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 7px 12px;
+    background: #ffffff;
+    color: #0f172a;
+    min-height: 38px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.babang-full-main .dataTables_wrapper .dataTables_filter input:focus,
+.babang-full-main .dataTables_wrapper .dataTables_length select:focus,
+.babang-full-main select.form-control:focus {
+    outline: none;
+    border-color: var(--babang-teal, #0e7490);
+    box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.14);
+}
+
+.babang-full-main .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.babang-full-main table.dataTable,
+.babang-full-main .table-responsive > table {
+    width: 100% !important;
+    margin: 0 !important;
+    border-collapse: collapse;
+}
+
+.babang-full-main table.dataTable thead th,
+.babang-full-main table.dataTable thead td,
+.babang-full-main .table-responsive > table thead th {
+    background: #f1f5f9;
+    color: #0b2c3d;
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 12px 14px;
+    border-bottom: 2px solid #cbd5e1;
+}
+
+.babang-full-main table.dataTable tbody td,
+.babang-full-main .table-responsive > table tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.babang-full-main table.dataTable tbody tr:hover {
+    background: #f8fafc;
+}
+
+.babang-full-main .dataTables_wrapper .dataTables_info {
+    padding-top: 14px;
+    color: #64748b;
+    font-size: 0.82rem;
+}
+
+.babang-full-main .dataTables_wrapper .dataTables_paginate {
+    padding-top: 12px;
+}
+
+.babang-full-main .dataTables_wrapper .dataTables_paginate .paginate_button {
+    border-radius: 999px !important;
+    padding: 6px 14px !important;
+    border: 1px solid #cbd5e1 !important;
+    margin-left: 4px !important;
+    font-weight: 700 !important;
+    font-size: 0.8rem !important;
+}
+
+.babang-full-main .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: #0b2c3d !important;
+    color: #ffffff !important;
+    border-color: #0b2c3d !important;
+}
+
+/* Editorial 2-Column Layout (Artikel Detail, Kategori, Hasil Pencarian) */
+.babang-editorial-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .babang-editorial-layout {
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 28px;
+    }
+
+    .babang-editorial-layout.is-left {
+        grid-template-columns: 340px minmax(0, 1fr);
+    }
+
+    .babang-editorial-aside {
+        position: sticky;
+        top: 132px;
+    }
+}
+
+.babang-editorial-main {
+    min-width: 0;
+    width: 100%;
+}
+
+.babang-editorial-aside {
+    min-width: 0;
+    width: 100%;
+}
+
+/* Compact Editorial Sidebar Cards (4 Contextual Cards) */
+.babang-ed-card {
+    background: #ffffff;
+    border: 1px solid var(--babang-border, #e2e8f0);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+.babang-ed-head {
+    background: linear-gradient(135deg, #062f3f 0%, #0e7490 100%);
+    color: #ffffff;
+    padding: 12px 16px;
+    border-bottom: 2.5px solid var(--babang-gold, #f5b82e);
+}
+
+.babang-ed-title {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.babang-ed-title i {
+    color: var(--babang-gold, #f5b82e);
+    font-size: 0.86rem;
+}
+
+.babang-ed-body {
+    padding: 14px 16px;
+}
+
+.babang-ed-cat-list,
+.babang-ed-subcat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.babang-ed-cat-list > li {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.babang-ed-cat-list > li:last-child {
+    border-bottom: none;
+}
+
+.babang-ed-subcat-list {
+    padding-left: 14px;
+}
+
+.babang-ed-cat-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 4px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #1e293b;
+    text-decoration: none;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.babang-ed-cat-link i {
+    color: var(--babang-teal, #0e7490);
+    font-size: 0.78rem;
+    flex-shrink: 0;
+}
+
+.babang-ed-cat-link.is-sub {
+    font-size: 0.82rem;
+    color: #475569;
+}
+
+.babang-ed-cat-link.is-sub i {
+    font-size: 0.42rem;
+}
+
+.babang-ed-cat-link:hover {
+    color: var(--babang-teal, #0e7490);
+    padding-left: 8px;
+}
+
+/* Compact News Tabs */
+.babang-ed-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.babang-ed-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #64748b;
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.babang-ed-tab:hover {
+    color: #0b2c3d;
+    background: #f1f5f9;
+}
+
+.babang-ed-tab.is-active {
+    color: var(--babang-teal, #0e7490);
+    border-bottom-color: var(--babang-teal, #0e7490);
+    background: #ffffff;
+}
+
+.babang-ed-panel {
+    display: none;
+}
+
+.babang-ed-panel.is-active {
+    display: flex;
+    flex-direction: column;
+}
+
+.babang-ed-post {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+    text-decoration: none;
+}
+
+.babang-ed-post:first-child {
+    padding-top: 2px;
+}
+
+.babang-ed-post:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+}
+
+.babang-ed-post-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #0f172a;
+    transition: color 0.2s ease;
+}
+
+.babang-ed-post:hover .babang-ed-post-title {
+    color: var(--babang-teal, #0e7490);
+}
+
+.babang-ed-post-meta {
+    font-size: 0.74rem;
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.babang-ed-empty {
+    margin: 6px 0;
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+.babang-ed-all-link {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #e2e8f0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--babang-teal, #0e7490);
+    text-decoration: none;
+}
+
+.babang-ed-all-link:hover {
+    color: #0b2c3d;
+}
+
+/* Quick Village Services Card */
+.babang-ed-quick-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.babang-ed-quick-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 9px 13px;
+    border-radius: 11px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.babang-ed-quick-btn:hover {
+    transform: translateY(-1px);
+}
+
+.babang-ed-quick-btn.is-gold {
+    background: #f5b82e;
+    color: #0b2c3d;
+}
+
+.babang-ed-quick-btn.is-gold:hover {
+    background: #eab308;
+    color: #0b2c3d;
+}
+
+.babang-ed-quick-btn.is-teal {
+    background: #0e7490;
+    color: #ffffff;
+}
+
+.babang-ed-quick-btn.is-teal:hover {
+    background: #0b5d74;
+    color: #ffffff;
+}
+
+.babang-ed-quick-btn.is-outline {
+    background: #f8fafc;
+    color: #0b2c3d;
+    border: 1px solid #cbd5e1;
+}
+
+.babang-ed-quick-btn.is-outline:hover {
+    background: #ecfeff;
+    border-color: #0e7490;
+    color: #0e7490;
+}
+
+.babang-ed-hours {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: #64748b;
+}
+
+.babang-ed-hours i {
+    color: var(--babang-teal, #0e7490);
+    margin-top: 2px;
+    flex-shrink: 0;
 }

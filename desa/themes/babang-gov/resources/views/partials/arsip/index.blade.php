@@ -1,4 +1,4 @@
-@extends('theme::layouts.right-sidebar')
+@extends('theme::layouts.full-content')
 
 @section('content')
     <nav role="navigation" aria-label="navigation" class="breadcrumb">

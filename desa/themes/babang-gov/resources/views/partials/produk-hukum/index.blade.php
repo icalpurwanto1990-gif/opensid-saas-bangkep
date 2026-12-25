@@ -1,4 +1,4 @@
-@extends('theme::layouts.right-sidebar')
+@extends('theme::layouts.full-content')
 @include('theme::commons.asset_sweetalert')
 
 @section('content')
@@ -13,13 +13,13 @@
     <hr>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <div class="space-y-2">
-            <label for="owner" class="text-xs lg:text-sm">Tahun</label>
+            <label for="list_tahun" class="text-xs lg:text-sm">Tahun</label>
             <select class="form-control input-sm" id="list_tahun" name="tahun">
                 <option selected="" value="">Semua</option>
             </select>
         </div>
         <div class="space-y-2">
-            <label for="email" class="text-xs lg:text-sm">Jenis Peraturan</label>
+            <label for="list_kategori" class="text-xs lg:text-sm">Jenis Peraturan</label>
             <select class="form-control input-sm" id="list_kategori" name="kategori">
                 <option selected="" value="">Semua</option>
             </select>

@@ -1,4 +1,4 @@
-@extends('theme::layouts.right-sidebar')
+@extends('theme::layouts.full-content')
 @include('theme::commons.asset_sweetalert')
 
 @section('content')

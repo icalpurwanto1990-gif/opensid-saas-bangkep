@@ -3,15 +3,17 @@
 @section('layout')
     @yield('top_showcase')
 
-    <div class="container mx-auto px-4 lg:px-8 flex flex-col lg:flex-row my-8 gap-8 justify-between">
-        {{-- Main Content Column --}}
-        <main class="lg:w-2/3 w-full">
-            @yield('content')
-        </main>
+    <div class="babang-subpage-shell">
+        <div class="babang-editorial-layout">
+            {{-- Main Editorial Column --}}
+            <main class="babang-editorial-main">
+                @yield('content')
+            </main>
 
-        {{-- Sidebar Widgets Column --}}
-        <div class="lg:w-1/3 w-full">
-            @include('theme::partials.sidebar')
+            {{-- Compact Editorial Sidebar --}}
+            <div class="babang-editorial-aside">
+                @include('theme::partials.sidebar')
+            </div>
         </div>
     </div>
 

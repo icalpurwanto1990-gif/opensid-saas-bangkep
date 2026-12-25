@@ -1,4 +1,4 @@
-@extends('theme::layouts.right-sidebar')
+@extends('theme::layouts.full-content')
 @include('core::admin.layouts.components.asset_numeral')
 
 @section('content')

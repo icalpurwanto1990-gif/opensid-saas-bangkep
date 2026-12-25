@@ -1,12 +1,18 @@
-@extends('theme::layouts.right-sidebar')
+@extends('theme::layouts.full-content')
 @include('theme::commons.asset_sweetalert')
 
 @section('content')
-    <div class="content py-1">
-        <div class="box box-danger" style="padding-bottom: 2rem;">
-            <div class="box-header with-border" style="margin-bottom: 20px;">
-                <h3 class="box-title">Informasi Publik</h3>
-            </div>
+    <nav role="navigation" aria-label="Breadcrumb" class="breadcrumb">
+        <ol>
+            <li><a href="{{ site_url('/') }}">Beranda</a></li>
+            <li aria-current="page">Informasi Publik</li>
+        </ol>
+    </nav>
+
+    <h1 class="text-h2">Informasi Publik</h1>
+    <hr>
+    <div class="content py-2">
+        <div class="box box-danger" style="padding-bottom: 1rem;">
             <div class="box-body">
                 <div class="table-responsive">
                     <table class="table table-striped table-bordered" id="tabelData">
