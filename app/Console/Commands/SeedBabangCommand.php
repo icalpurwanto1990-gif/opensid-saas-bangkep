@@ -2,7 +2,10 @@
 
 namespace App\Console\Commands;
 
+use App\Enums\Statistik\StatistikEnum;
+use App\Enums\Statistik\StatistikJenisBantuanEnum;
 use App\Models\Config;
+use App\Models\Menu;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -17,6 +20,7 @@ class SeedBabangCommand extends Command
      */
     protected $signature = 'opensid:seed-babang
                             {--force : Paksa timpa identitas desa, artikel demo, dan wilayah}
+                            {--force-menu : Lengkapi menu navigasi default walau tabel menu sudah berisi (tidak menghapus/mengubah menu yang ada)}
                             {--reset-password : Reset password akun admin menjadi Babang@2026!}';
 
     /**
@@ -50,6 +54,9 @@ class SeedBabangCommand extends Command
 
         // 5b. Sinkronisasi Brand Title pada tabel setting_aplikasi
         $this->seedBrandSettings();
+
+        // 5c. Menu navigasi publik (agar halaman Peta, Lapak, Pengaduan, dst. tidak "Menu Belum Aktif")
+        $this->seedMenu();
 
         // 6. Reset & Refresh Cache + Aktivasi Tema babang-gov
         $this->flushCache();
@@ -328,6 +335,119 @@ class SeedBabangCommand extends Command
             }
 
             $this->info('✅ [5b] Pengaturan judul brand Desa Babang pada setting_aplikasi tersinkronisasi.');
+        }
+    }
+
+    /**
+     * Isi menu navigasi publik default Desa Babang.
+     *
+     * Aman & idempoten:
+     * - hanya berjalan bila tabel menu masih "kosong hasil instalasi" (<= 1 baris, yaitu IDM bawaan)
+     *   atau bila dipanggil dengan --force-menu;
+     * - tidak pernah mengubah/menghapus menu yang sudah ada; item dengan link yang sama dilewati;
+     * - kunci statistik dicari saat runtime (tidak ditebak); yang tidak ditemukan dilewati.
+     */
+    protected function seedMenu(): void
+    {
+        if (! Schema::hasTable('menu')) {
+            return;
+        }
+
+        try {
+            $force    = (bool) $this->option('force-menu');
+            $existing = Menu::query()->where('enabled', Menu::UNLOCK)->count();
+
+            if (! $force && $existing > 1) {
+                $this->info("ℹ️ [5c] Menu navigasi sudah berisi {$existing} entri aktif; mempertahankan susunan menu admin (gunakan --force-menu untuk melengkapi menu default).");
+
+                return;
+            }
+
+            $keyPenduduk = static function (string $slug): ?string {
+                $key = StatistikEnum::keyFromSlug($slug);
+
+                return ($key === false || $key === null) ? null : (string) $key;
+            };
+            $keyBantuan = StatistikJenisBantuanEnum::keyFromSlug('bantuan-penduduk');
+
+            // [nama, link, link_tipe]; null = dilewati
+            $struktur = [
+                'Profil Desa' => [
+                    ['Pemerintah Desa', 'pemerintah', 5],
+                    ['Struktur Organisasi', 'struktur-organisasi-dan-tata-kerja', 5],
+                    ['Wilayah Administratif', 'data-wilayah', 5],
+                    ['Peta Desa', 'peta', 5],
+                ],
+                'Data & Statistik' => [
+                    ['Statistik Jenis Kelamin', ($k = $keyPenduduk('jenis-kelamin')) ? "statistik/{$k}" : null, 2],
+                    ['Statistik Agama', ($k = $keyPenduduk('agama')) ? "statistik/{$k}" : null, 2],
+                    ['Statistik Pekerjaan', ($k = $keyPenduduk('pekerjaan')) ? "statistik/{$k}" : null, 2],
+                    ['Penerima Bantuan', $keyBantuan ? "statistik/{$keyBantuan}" : null, 4],
+                    ['SDGs Desa', 'status-sdgs', 5],
+                ],
+                'Layanan' => [
+                    ['Layanan Mandiri', 'layanan-mandiri/beranda', 5],
+                    ['Pengaduan', 'pengaduan', 5],
+                    ['Lapak UMKM', 'lapak', 5],
+                    ['Informasi Publik', 'informasi_publik', 5],
+                    ['Produk Hukum', 'peraturan-desa', 5],
+                ],
+                'Informasi' => [
+                    ['Berita & Arsip', 'arsip', 5],
+                    ['Pembangunan', 'pembangunan', 5],
+                    ['Galeri', 'galeri', 5],
+                ],
+            ];
+
+            $semuaMenu     = Menu::query()->get(['link', 'enabled']);
+            $linkAda       = $semuaMenu->pluck('link')->map(static fn ($l) => (string) $l)->all();
+            $linkNonaktif  = $semuaMenu->where('enabled', '!=', Menu::UNLOCK)->pluck('link')->map(static fn ($l) => (string) $l)->all();
+            $induk         = 0;
+            $anak          = 0;
+
+            foreach ($struktur as $namaInduk => $items) {
+                $parent = Menu::query()->where('parrent', 0)->where('nama', $namaInduk)->first();
+                if (! $parent) {
+                    $parent = Menu::create([
+                        'nama'      => $namaInduk,
+                        'link'      => '#',
+                        'link_tipe' => 99,
+                        'parrent'   => 0,
+                        'enabled'   => Menu::UNLOCK,
+                    ]);
+                    $induk++;
+                }
+
+                foreach ($items as [$nama, $link, $tipe]) {
+                    if ($link === null) {
+                        $this->warn("   ↷ Menu '{$nama}' dilewati (kunci/slug tidak ditemukan).");
+
+                        continue;
+                    }
+                    if (in_array($link, $linkAda, true)) {
+                        if (in_array($link, $linkNonaktif, true)) {
+                            $this->warn("   ↷ Menu '{$nama}' ({$link}) sudah ada tetapi NONAKTIF; aktifkan manual di Admin Desa > Web > Menu.");
+                        }
+
+                        continue;
+                    }
+
+                    Menu::create([
+                        'nama'      => $nama,
+                        'link'      => $link,
+                        'link_tipe' => $tipe,
+                        'parrent'   => $parent->id,
+                        'enabled'   => Menu::UNLOCK,
+                    ]);
+                    $linkAda[] = $link;
+                    $anak++;
+                }
+            }
+
+            $this->info("✅ [5c] Menu navigasi default terpasang: {$induk} induk & {$anak} sub-menu baru (menu lama tidak diubah).");
+        } catch (\Throwable $e) {
+            // Jangan menggagalkan deploy bila menu gagal diisi; admin tetap bisa mengatur manual
+            $this->warn('⚠️ [5c] Menu navigasi default gagal diisi: ' . $e->getMessage());
         }
     }
 

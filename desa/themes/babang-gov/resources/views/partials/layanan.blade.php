@@ -1,3 +1,13 @@
+@php
+    // Tidak ada rute /bantuan. Gunakan halaman statistik bantuan bila menunya aktif; jika tidak, arahkan ke Layanan Mandiri.
+    $bantuanAktif = false;
+    try {
+        $bantuanAktif = \App\Models\Menu::active()->whereLink('statistik/bantuan_penduduk')->exists();
+    } catch (\Throwable $e) {
+        $bantuanAktif = false;
+    }
+    $bantuanUrl = $bantuanAktif ? site_url('data-statistik/bantuan-penduduk') : site_url('layanan-mandiri');
+@endphp
 <section id="layanan" class="babang-section babang-section-ice">
     <div class="babang-container">
         <div class="babang-head-row">
@@ -80,7 +90,7 @@
                     <h3 class="babang-service-title">Cek Program Bantuan</h3>
                     <p class="babang-service-desc">Keterbukaan informasi penerima manfaat program bantuan sosial (BLT Dana Desa, PKH, BPNT) di Desa {{ ucwords($desa['nama_desa'] ?? 'Babang') }}.</p>
                 </div>
-                <a href="{{ site_url('bantuan') }}" class="btn-babang-outline babang-btn-block">
+                <a href="{{ $bantuanUrl }}" class="btn-babang-outline babang-btn-block">
                     <i class="fas fa-users"></i> Informasi Bantuan Sosial
                 </a>
             </div>

@@ -4,6 +4,15 @@
     $lng = $desa['lng'] ?? '122.9445';
     $namaDesa = $desa['nama_desa'] ?? 'Babang';
     $alamatKantor = $desa['alamat_kantor'] ?? $desa['kantor_desa'] ?? 'Jl. Trans Bulagi Selatan, Desa Babang';
+
+    // Tidak ada rute /apbdes. Tautkan ke artikel bertipe keuangan terbaru; bila belum ada, tombol disembunyikan.
+    $apbdesUrl = null;
+    try {
+        $apbdesArtikel = \App\Models\Artikel::keuangan()->enable()->where('tgl_upload', '<=', now())->orderByDesc('tgl_upload')->first();
+        $apbdesUrl     = $apbdesArtikel?->url_slug;
+    } catch (\Throwable $e) {
+        $apbdesUrl = null;
+    }
 @endphp
 
 <section id="transparansi" class="babang-section babang-section-ice">
@@ -76,11 +85,13 @@
                     @endif
                 </div>
 
-                <div>
-                    <a href="{{ site_url('apbdes') }}" class="btn-babang-primary">
-                        <i class="fas fa-file-alt"></i> Lihat Detail Laporan APBDes
-                    </a>
-                </div>
+                @if ($apbdesUrl)
+                    <div>
+                        <a href="{{ $apbdesUrl }}" class="btn-babang-primary">
+                            <i class="fas fa-file-alt"></i> Lihat Detail Laporan APBDes
+                        </a>
+                    </div>
+                @endif
             </div>
 
             <!-- Right: Peta Wilayah Desa Babang (5 cols desktop) -->

@@ -2726,3 +2726,23 @@ html {
     justify-content: center;
     margin-top: 28px;
 }
+
+
+/* ==========================================================================
+   NAVIGASI DESKTOP 1024–1279px (v2.5): enam item tingkat atas tidak meluber
+   ========================================================================== */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .babang-nav-item {
+        padding: 8px 6px;
+        font-size: 0.76rem;
+        gap: 4px;
+    }
+
+    .babang-nav-item > i:not(.babang-nav-chevron) {
+        display: none;
+    }
+
+    .babang-brand-sub {
+        display: none;
+    }
+}
