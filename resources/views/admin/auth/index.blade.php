@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/login-form-elements.css') }}" media="screen">
     <link rel="stylesheet" href="{{ asset('bootstrap/css/bootstrap.bar.css') }}" media="screen">
     <link rel="stylesheet" href="{{ asset('js/sweetalert2/sweetalert2.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/babang-admin.css') }}?v=2.8.0" media="screen">
+    <link rel="stylesheet" href="{{ asset('css/babang-admin.css') }}" media="screen">
     @if (is_file('desa/pengaturan/siteman/siteman.css'))
         <link rel='stylesheet' href="{{ base_url('desa/pengaturan/siteman/siteman.css') }}">
     @endif
