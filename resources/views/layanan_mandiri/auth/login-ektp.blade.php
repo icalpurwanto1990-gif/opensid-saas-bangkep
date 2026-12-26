@@ -10,7 +10,7 @@
                 <img src="{{ asset('images/camera-scan.gif') }}" alt="scanner" class="center" style="width:30%">
             </div>
         </div>
-        <input type="hidden" name="anjungan_uuid" id="anjungan_uuid">
+        <input type="hidden" name="anjungan_uuid" id="anjungan_uuid" disabled>
         <div class="form-group form-login" style="{{ jecho($cek_anjungan == 0 || ENVIRONMENT == 'development', false, 'width: 0; height: 0; overflow: hidden;') }}">
             <input
                 name="tag_id_card"
@@ -59,10 +59,10 @@
 @push('script')
     <script type="text/javascript">
         $('document').ready(function() {
-            // Get UUID from local storage and set it to the hidden input
-            const anjungan_uuid = localStorage.getItem('anjungan_uuid');
+            // Get UUID from local storage and set it to the hidden input only if present
+            const anjungan_uuid = (localStorage.getItem('anjungan_uuid') || '').trim();
             if (anjungan_uuid) {
-                $('#anjungan_uuid').val(anjungan_uuid);
+                $('#anjungan_uuid').prop('disabled', false).val(anjungan_uuid);
             }
         });
     </script>

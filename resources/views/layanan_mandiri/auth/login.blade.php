@@ -7,8 +7,8 @@
         <div class="form-group form-login">
             <input type="text" autocomplete="off" class="form-control angka required {!! jecho($cek_anjungan['keyboard'] == 1, true, 'kbvnumber') !!}" name="nik" maxlength="16" placeholder="NIK">
         </div>
-        {{-- Hidden input for UUID from local storage --}}
-        <input type="hidden" name="anjungan_uuid" id="anjungan_uuid">
+        {{-- Hidden input for UUID from local storage (aktif hanya pada perangkat Anjungan terdaftar) --}}
+        <input type="hidden" name="anjungan_uuid" id="anjungan_uuid" disabled>
         <div class="form-group form-login">
             <input
                 type="password"
@@ -65,10 +65,10 @@
                 }
             });
             
-            // Get UUID from local storage and set it to the hidden input
-            const anjungan_uuid = localStorage.getItem('anjungan_uuid');
+            // Get UUID from local storage and set it to the hidden input only if present
+            const anjungan_uuid = (localStorage.getItem('anjungan_uuid') || '').trim();
             if (anjungan_uuid) {
-                $('#anjungan_uuid').val(anjungan_uuid);
+                $('#anjungan_uuid').prop('disabled', false).val(anjungan_uuid);
             }
         });
     </script>

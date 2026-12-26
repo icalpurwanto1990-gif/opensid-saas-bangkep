@@ -116,8 +116,9 @@ class AuthenticatedSessionController extends Web_Controller
         $request = request();
 
         if ($request->has('nik') || ($request->has('tag_id_card') && $request->has('password'))) {
-            if ($request->has('anjungan_uuid')) {
-                $anjungan = Anjungan::where('uuid', $request->anjungan_uuid)->first();
+            if ($request->filled('anjungan_uuid')) {
+                $anjunganUuid = trim((string) $request->anjungan_uuid);
+                $anjungan     = Anjungan::where('uuid', $anjunganUuid)->first();
                 if (! $anjungan) {
                     redirect_with('error', 'Anjungan tidak ditemukan.', ci_route('layanan-mandiri/masuk'));
                 }
@@ -126,7 +127,7 @@ class AuthenticatedSessionController extends Web_Controller
                     redirect_with('error', 'Anjungan belum diaktifkan oleh admin.', ci_route('layanan-mandiri/masuk'));
                 }
 
-                $this->session->set_userdata('anjungan_uuid', $request->anjungan_uuid);
+                $this->session->set_userdata('anjungan_uuid', $anjunganUuid);
             }
 
             // Login menggunakan NIK atau E-KTP dan password
