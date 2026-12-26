@@ -150,6 +150,17 @@ $isHttpsRequest = (isset($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTT
     || (isset($_SERVER['HTTP_CF_VISITOR']) && stripos((string) $_SERVER['HTTP_CF_VISITOR'], '"https"') !== false)
     || (defined('FORCE_HTTPS') && FORCE_HTTPS == true);
 
+// Sinkronkan variabel $_SERVER HTTPS sebelum Illuminate\Http\Request::capture()
+// agar URL::hasValidSignature() (storage-desa foto produk/dokumen) dan pagination links
+// konsisten memakai skema https:// di balik reverse proxy Cloudflare/Nginx.
+if ($isHttpsRequest) {
+    $_SERVER['HTTPS']          = 'on';
+    $_SERVER['REQUEST_SCHEME'] = 'https';
+    if (empty($_SERVER['SERVER_PORT']) || (string) $_SERVER['SERVER_PORT'] === '80') {
+        $_SERVER['SERVER_PORT'] = '443';
+    }
+}
+
 define('APP_URL', ($isHttpsRequest ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? '') . str_replace(basename($_SERVER['SCRIPT_NAME']), '', $_SERVER['SCRIPT_NAME']));
 
 /**
