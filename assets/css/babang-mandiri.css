@@ -134,3 +134,48 @@ body.babang-mandiri-app .main-footer {
         border-bottom: 3px solid var(--bm-gold);
     }
 }
+
+/* Smooth Micro-Interactions & Tactile Polish (v3.0.0) */
+body.babang-mandiri-app,
+body.login.babang-mandiri-login {
+    --bm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.babang-mandiri-app .box,
+body.babang-mandiri-app .info-box {
+    transition: transform 280ms var(--bm-ease), box-shadow 280ms var(--bm-ease), border-color 240ms var(--bm-ease);
+}
+
+body.babang-mandiri-app .info-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(11, 44, 61, 0.12);
+}
+
+body.babang-mandiri-app .btn,
+body.login.babang-mandiri-login .btn {
+    transition: transform 200ms var(--bm-ease), box-shadow 220ms var(--bm-ease), background-color 200ms var(--bm-ease), opacity 200ms var(--bm-ease);
+}
+
+body.babang-mandiri-app .btn:active,
+body.login.babang-mandiri-login .btn:active {
+    transform: scale(0.975);
+}
+
+body.babang-mandiri-app .form-control,
+body.login.babang-mandiri-login .form-control {
+    transition: border-color 200ms var(--bm-ease), box-shadow 200ms var(--bm-ease), background-color 200ms var(--bm-ease);
+}
+
+body.babang-mandiri-app .form-control:focus,
+body.login.babang-mandiri-login .form-control:focus {
+    border-color: var(--bm-teal);
+    box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.babang-mandiri-app *,
+    body.login.babang-mandiri-login * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

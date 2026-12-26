@@ -90,7 +90,13 @@
         </div>
     </div>
 
-    <button id="babangA11yToggle" type="button" class="babang-a11y-btn" title="Menu Aksesibilitas" aria-label="Menu Aksesibilitas">
-        <i class="fas fa-universal-access"></i>
-    </button>
+    <div class="babang-floating-right-stack">
+        <button id="babangBackToTop" type="button" class="babang-back-top" title="Kembali ke Atas" aria-label="Kembali ke Atas">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+
+        <button id="babangA11yToggle" type="button" class="babang-a11y-btn" title="Menu Aksesibilitas" aria-label="Menu Aksesibilitas">
+            <i class="fas fa-universal-access"></i>
+        </button>
+    </div>
 </div>

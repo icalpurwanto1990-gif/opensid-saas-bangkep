@@ -85,6 +85,11 @@
             @include('theme::commons.main_menu')
         </div>
     </div>
+
+    <!-- 3. SMOOTH READING / SCROLL PROGRESS BAR -->
+    <div class="babang-scroll-progress-track" aria-hidden="true">
+        <div id="babangScrollProgress" class="babang-scroll-progress-bar"></div>
+    </div>
 </header>
 
 <!-- Mobile Drawer Overlay -->

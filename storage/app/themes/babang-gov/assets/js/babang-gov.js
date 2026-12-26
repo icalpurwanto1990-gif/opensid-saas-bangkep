@@ -1,22 +1,60 @@
 /**
- * Tema Portal Resmi Desa Babang — Coastal Tropical Modern (v2.0)
- * Interaktivitas: Scroll Header Glass, Mobile Drawer, Animated Counters,
+ * Tema Portal Resmi Desa Babang — Coastal Tropical Modern (v3.0.0)
+ * Interaktivitas: Smooth Scroll Progress, Back-to-Top, Scroll Header Glass,
+ * Mobile Drawer, Progressive Scroll-Reveal, rAF Eased Counters,
  * Bilingual ID/EN Switcher, Floating Visitor Counter, & Accessibility Panel
  */
 
 document.addEventListener('DOMContentLoaded', function () {
-    // 1. Floating Header Scroll Transition (Transparent -> Frosted Deep Ocean)
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Floating Header Glass + Smooth Scroll Progress Bar + Back-to-Top (rAF-throttled)
     const headerWrapper = document.getElementById('babangHeaderWrapper');
-    if (headerWrapper) {
-        const updateHeaderScroll = () => {
-            if (window.scrollY > 40) {
-                headerWrapper.classList.add('header-scrolled');
-            } else {
-                headerWrapper.classList.remove('header-scrolled');
-            }
-        };
-        updateHeaderScroll();
-        window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+    const scrollProgressBar = document.getElementById('babangScrollProgress');
+    const backToTopBtn = document.getElementById('babangBackToTop');
+    let scrollTicking = false;
+
+    const updateScrollUI = () => {
+        scrollTicking = false;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+
+        if (headerWrapper) {
+            headerWrapper.classList.toggle('header-scrolled', scrollTop > 40);
+        }
+
+        if (scrollProgressBar) {
+            const docHeight = Math.max(
+                document.documentElement.scrollHeight - window.innerHeight,
+                0
+            );
+            const ratio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+            scrollProgressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+            scrollProgressBar.parentElement && scrollProgressBar.parentElement.classList.toggle('is-active', scrollTop > 12);
+        }
+
+        if (backToTopBtn) {
+            backToTopBtn.classList.toggle('is-visible', scrollTop > 380);
+        }
+    };
+
+    const onScroll = () => {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            window.requestAnimationFrame(updateScrollUI);
+        }
+    };
+
+    updateScrollUI();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', function () {
+            window.scrollTo({
+                top: 0,
+                behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            });
+        });
     }
 
     // 2. Mobile Menu Drawer Toggle (Self-contained .is-open state)
@@ -48,7 +86,74 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.key === 'Escape') closeMobileMenu();
     });
 
-    // 3. Animated Counter for Village Live Stats
+    // 3. Progressive Smooth Scroll-Reveal Engine (GPU-composited, zero Leaflet interference)
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const revealGroups = [
+            { selector: '.babang-stat-card', stagger: 45, maxDelay: 270 },
+            { selector: '.babang-head-center, .babang-head-row', stagger: 0, maxDelay: 0 },
+            { selector: '.babang-potensi-card', stagger: 70, maxDelay: 210 },
+            { selector: '.babang-service-card', stagger: 55, maxDelay: 275 },
+            { selector: '.babang-news-featured', stagger: 0, maxDelay: 0 },
+            { selector: '.babang-news-card', stagger: 55, maxDelay: 275 },
+            { selector: '.babang-apbdes-card, .babang-apbdes-fallback', stagger: 65, maxDelay: 195 },
+            { selector: '.babang-pamong-card', stagger: 45, maxDelay: 270 },
+            { selector: '.babang-indeks-dim-card', stagger: 55, maxDelay: 275 },
+            { selector: '.babang-lapak-card', stagger: 50, maxDelay: 250 },
+            { selector: '.babang-widget-card', stagger: 60, maxDelay: 180 },
+        ];
+
+        const targets = [];
+        const viewportH = window.innerHeight || 800;
+
+        revealGroups.forEach(function (group) {
+            const nodes = document.querySelectorAll(group.selector);
+            nodes.forEach(function (el, idx) {
+                // Skip anything containing a Leaflet map so we never disturb Leaflet stacking/transform
+                if (el.querySelector('.leaflet-container') || el.closest('.leaflet-container')) {
+                    return;
+                }
+                const rect = el.getBoundingClientRect();
+                if (rect.top < viewportH * 0.96) {
+                    el.classList.add('is-revealed');
+                    return;
+                }
+                const delay = Math.min(idx * group.stagger, group.maxDelay);
+                el.classList.add('babang-reveal');
+                if (delay > 0) {
+                    el.style.setProperty('--babang-reveal-delay', delay + 'ms');
+                }
+                targets.push(el);
+            });
+        });
+
+        if (targets.length > 0) {
+            document.body.classList.add('babang-motion-ready');
+
+            const revealObserver = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        const targetEl = entry.target;
+                        targetEl.classList.add('is-revealed');
+                        observer.unobserve(targetEl);
+                        const delayMs = parseInt(targetEl.style.getPropertyValue('--babang-reveal-delay') || '0', 10) || 0;
+                        setTimeout(function () {
+                            targetEl.classList.remove('babang-reveal');
+                            targetEl.style.removeProperty('--babang-reveal-delay');
+                        }, delayMs + 720);
+                    }
+                });
+            }, {
+                threshold: 0.08,
+                rootMargin: '0px 0px -28px 0px',
+            });
+
+            targets.forEach(function (el) {
+                revealObserver.observe(el);
+            });
+        }
+    }
+
+    // 4. Silky requestAnimationFrame Counter (easeOutExpo) for Village Live Stats
     const counters = document.querySelectorAll('.gov-counter');
     if (counters.length > 0 && 'IntersectionObserver' in window) {
         const counterObserver = new IntersectionObserver((entries, observer) => {
@@ -58,21 +163,26 @@ document.addEventListener('DOMContentLoaded', function () {
                     const target = parseInt(counter.getAttribute('data-target') || '0', 10);
                     const unitEl = counter.querySelector('.stat-unit');
                     const unitHtml = unitEl ? ' ' + unitEl.outerHTML : '';
-                    if (!isNaN(target) && target > 0) {
-                        let count = 0;
-                        const duration = 1200;
-                        const stepTime = 24;
-                        const steps = Math.max(Math.floor(duration / stepTime), 1);
-                        const stepIncrement = Math.max(Math.ceil(target / steps), 1);
 
-                        const timer = setInterval(() => {
-                            count += stepIncrement;
-                            if (count >= target) {
-                                count = target;
-                                clearInterval(timer);
-                            }
-                            counter.innerHTML = count.toLocaleString('id-ID') + unitHtml;
-                        }, stepTime);
+                    if (!isNaN(target) && target > 0) {
+                        if (prefersReducedMotion) {
+                            counter.innerHTML = target.toLocaleString('id-ID') + unitHtml;
+                        } else {
+                            const duration = 1100;
+                            const startTime = performance.now();
+
+                            const tick = (now) => {
+                                const elapsed = now - startTime;
+                                const progress = Math.min(elapsed / duration, 1);
+                                const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                                const current = Math.round(target * eased);
+                                counter.innerHTML = current.toLocaleString('id-ID') + unitHtml;
+                                if (progress < 1) {
+                                    window.requestAnimationFrame(tick);
+                                }
+                            };
+                            window.requestAnimationFrame(tick);
+                        }
                     }
                     observer.unobserve(counter);
                 }
@@ -82,7 +192,7 @@ document.addEventListener('DOMContentLoaded', function () {
         counters.forEach(counter => counterObserver.observe(counter));
     }
 
-    // 4. Bilingual Switcher (Indonesia / English via Google Translate cookie bridge)
+    // 5. Bilingual Switcher (Indonesia / English via Google Translate cookie bridge)
     const langButtons = document.querySelectorAll('[data-babang-lang]');
     function getActiveLang() {
         const match = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
@@ -133,7 +243,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     syncLangButtons();
 
-    // 5. Floating Visitor Counter Popover
+    // 6. Floating Visitor Counter Popover
     const visitorToggle = document.getElementById('babangVisitorToggle');
     const visitorPopover = document.getElementById('babangVisitorPopover');
     const visitorChevron = document.getElementById('babangVisitorChevron');
@@ -147,7 +257,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 6. Floating Accessibility Widget (Font Scale, High Contrast, Grayscale, Underline, Reset)
+    // 7. Floating Accessibility Widget (Font Scale, High Contrast, Grayscale, Underline, Reset)
     const a11yToggle = document.getElementById('babangA11yToggle');
     const a11yPanel = document.getElementById('babangA11yPanel');
     const A11Y_KEY = 'babang_a11y_prefs';

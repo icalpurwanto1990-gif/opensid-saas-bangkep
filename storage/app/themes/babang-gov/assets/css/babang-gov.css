@@ -4744,3 +4744,520 @@ html {
     font-size: 0.78rem;
     color: #bae6fd;
 }
+
+/* ==========================================================================
+   SMOOTH MOTION SYSTEM, MICRO-INTERACTIONS & POLISH — babang-gov v3.0.0
+   GPU-Composited 60 FPS Transitions, Smart Loader, Scroll Progress,
+   Staggered Hero & Section Reveal, Tactile Buttons, & Reduced Motion Support
+   ========================================================================== */
+:root {
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+    --dur-fast:    180ms;
+    --dur-base:    320ms;
+    --dur-slow:    600ms;
+}
+
+/* Subtle Coastal Scrollbar (Desktop Chromium/Firefox) */
+@media (min-width: 768px) {
+    html {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(14, 116, 144, 0.45) #f1f5f9;
+    }
+
+    ::-webkit-scrollbar {
+        width: 9px;
+        height: 9px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, rgba(14, 116, 144, 0.55), rgba(6, 47, 63, 0.65));
+        border-radius: 999px;
+        border: 2px solid #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #0e7490, #062f3f);
+    }
+}
+
+/* Accessible Smooth Keyboard Focus Ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #14b8a6;
+    outline-offset: 2px;
+    transition: outline-offset var(--dur-fast) var(--ease-smooth);
+}
+
+/* 1. Smart Instant Coastal Page Loader */
+.babang-page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, rgba(240, 249, 255, 0.98) 0%, rgba(255, 255, 255, 0.98) 70%);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 320ms var(--ease-smooth), visibility 320ms var(--ease-smooth);
+    pointer-events: auto;
+}
+
+.babang-page-loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.babang-loader-core {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 320ms var(--ease-smooth);
+}
+
+.babang-page-loader.is-hidden .babang-loader-core {
+    transform: scale(0.9);
+}
+
+.babang-loader-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3.5px solid rgba(14, 116, 144, 0.14);
+    border-top-color: #0e7490;
+    border-right-color: #f5b82e;
+    animation: babangLoaderSpin 0.85s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
+}
+
+.babang-loader-emblem {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(6, 47, 63, 0.12);
+}
+
+.babang-loader-emblem img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+@keyframes babangLoaderSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 2. Smooth Reading / Scroll Progress Bar */
+.babang-scroll-progress-track {
+    position: relative;
+    width: 100%;
+    height: 2.5px;
+    background: rgba(125, 211, 252, 0.12);
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-smooth);
+}
+
+.babang-scroll-progress-track.is-active {
+    opacity: 1;
+}
+
+.babang-scroll-progress-bar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #14b8a6 0%, #38bdf8 55%, #f5b82e 100%);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+}
+
+/* 3. Smooth Navbar Underline Slide & GPU Dropdown Transitions */
+.babang-nav-item {
+    position: relative;
+    border-bottom: none;
+    transition: color var(--dur-fast) var(--ease-smooth);
+}
+
+.babang-nav-item::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 2px;
+    height: 2.5px;
+    border-radius: 999px;
+    background: var(--babang-gold);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--dur-base) var(--ease-smooth);
+}
+
+.babang-nav-item:hover::after,
+.babang-nav-item.active::after,
+.babang-nav-group:hover > .babang-nav-item::after {
+    transform: scaleX(1);
+}
+
+.babang-nav-item .babang-nav-chevron {
+    transition: transform var(--dur-base) var(--ease-smooth);
+}
+
+/* Convert abrupt display:none -> block dropdowns into smooth fade + float */
+.babang-dropdown {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+    transform-origin: top left;
+    transition:
+        opacity 220ms var(--ease-smooth),
+        transform 240ms var(--ease-smooth),
+        visibility 220ms linear;
+}
+
+.babang-nav-group:hover > .babang-dropdown,
+.babang-nav-group:focus-within > .babang-dropdown {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.babang-sub-dropdown {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(-8px, 0, 0) scale(0.985);
+    transform-origin: left top;
+    transition:
+        opacity 200ms var(--ease-smooth),
+        transform 220ms var(--ease-smooth),
+        visibility 200ms linear;
+}
+
+.babang-sub-group:hover > .babang-sub-dropdown,
+.babang-sub-group:focus-within > .babang-sub-dropdown {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.babang-dropdown-link {
+    transition:
+        background-color var(--dur-fast) var(--ease-smooth),
+        color var(--dur-fast) var(--ease-smooth),
+        padding-left var(--dur-fast) var(--ease-smooth);
+}
+
+.babang-dropdown-link:hover {
+    padding-left: 20px;
+}
+
+/* 4. Smooth Floating Popovers (Visitor Counter & A11y Panel) + Back-to-Top */
+.babang-visitor-popover,
+.babang-a11y-panel {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+    transition:
+        opacity 240ms var(--ease-smooth),
+        transform 260ms var(--ease-smooth),
+        visibility 240ms linear;
+}
+
+.babang-visitor-popover {
+    transform-origin: bottom left;
+}
+
+.babang-a11y-panel {
+    bottom: 58px;
+    z-index: 6;
+    transform-origin: bottom right;
+}
+
+@media (min-width: 640px) {
+    .babang-a11y-panel {
+        bottom: 64px;
+    }
+}
+
+.babang-visitor-popover.open,
+.babang-a11y-panel.open {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.babang-floating-right-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.babang-back-top {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(245, 184, 46, 0.65);
+    background: rgba(6, 47, 63, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #f5b82e;
+    box-shadow: 0 10px 24px rgba(4, 29, 40, 0.34);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, 14px, 0) scale(0.88);
+    transition:
+        opacity 260ms var(--ease-smooth),
+        transform 280ms var(--ease-smooth),
+        visibility 260ms linear,
+        background-color var(--dur-fast) var(--ease-smooth),
+        color var(--dur-fast) var(--ease-smooth);
+}
+
+@media (min-width: 640px) {
+    .babang-back-top {
+        width: 44px;
+        height: 44px;
+        font-size: 0.95rem;
+    }
+}
+
+.babang-back-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.babang-back-top:hover {
+    background: var(--babang-gold);
+    color: #062f3f;
+    transform: translate3d(0, -3px, 0) scale(1.04);
+}
+
+.babang-back-top:active {
+    transform: translate3d(0, 0, 0) scale(0.95);
+}
+
+/* 5. Hero Choreographed Smooth Entrance */
+@keyframes babangHeroFadeUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.babang-hero-glass-pill,
+.babang-hero-tagline,
+.babang-hero-title,
+.babang-hero-desc,
+.babang-hero-actions {
+    animation: babangHeroFadeUp 680ms var(--ease-smooth) both;
+}
+
+.babang-hero-glass-pill { animation-delay: 50ms; }
+.babang-hero-tagline    { animation-delay: 120ms; }
+.babang-hero-title      { animation-delay: 190ms; }
+.babang-hero-desc       { animation-delay: 260ms; }
+.babang-hero-actions    { animation-delay: 330ms; }
+
+/* 6. Progressive Scroll-Reveal Cards & APBDes Bar Sweep */
+body.babang-motion-ready .babang-reveal {
+    transition:
+        opacity 620ms var(--ease-smooth) var(--babang-reveal-delay, 0ms),
+        transform 620ms var(--ease-smooth) var(--babang-reveal-delay, 0ms),
+        box-shadow 340ms var(--ease-smooth),
+        border-color 280ms var(--ease-smooth),
+        background-color 280ms var(--ease-smooth);
+}
+
+body.babang-motion-ready .babang-reveal:not(.is-revealed) {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+}
+
+body.babang-motion-ready .babang-apbdes-card.babang-reveal:not(.is-revealed) .babang-progress-fill {
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+body.babang-motion-ready .babang-apbdes-card .babang-progress-fill {
+    transform-origin: left center;
+    transition: transform 880ms var(--ease-smooth) 160ms;
+}
+
+/* 7. Refined Card Hover Elevation, Image Zoom, & Tactile Buttons */
+.babang-stat-card,
+.babang-potensi-card,
+.babang-service-card,
+.babang-news-featured,
+.babang-news-card,
+.babang-apbdes-card,
+.babang-pamong-card,
+.babang-indeks-dim-card,
+.babang-lapak-card,
+.babang-widget-card,
+.babang-kiosk-tile {
+    transition:
+        transform 340ms var(--ease-smooth),
+        box-shadow 340ms var(--ease-smooth),
+        border-color 280ms var(--ease-smooth),
+        background-color 280ms var(--ease-smooth);
+}
+
+.babang-stat-icon,
+.babang-service-icon,
+.babang-potensi-circle {
+    transition: transform 340ms var(--ease-spring), background-color 240ms var(--ease-smooth);
+}
+
+.babang-stat-card:hover .babang-stat-icon,
+.babang-service-card:hover .babang-service-icon,
+.babang-potensi-card:hover .babang-potensi-circle {
+    transform: scale(1.08) translateY(-1px);
+}
+
+.babang-news-media img,
+.babang-lapak-thumb img,
+.babang-pamong-photo {
+    transition: transform 560ms var(--ease-smooth);
+}
+
+.babang-news-card:hover .babang-news-media img,
+.babang-news-featured:hover .babang-news-media img,
+.babang-lapak-card:hover .babang-lapak-thumb img {
+    transform: scale(1.055);
+}
+
+.babang-pamong-card:hover .babang-pamong-photo {
+    transform: scale(1.06);
+}
+
+/* Tactile Buttons + Smooth Sheen on Primary Gold CTA */
+.btn-babang-gold,
+.btn-babang-glass,
+.btn-babang-primary,
+.btn-babang-green,
+.btn-babang-outline,
+.babang-top-gold-btn,
+.babang-top-glass-btn,
+.babang-mobile-menu-btn,
+.babang-search-submit,
+.babang-lapak-source-tab,
+.babang-umkmku-link {
+    transition:
+        transform 240ms var(--ease-smooth),
+        box-shadow 260ms var(--ease-smooth),
+        background-color 220ms var(--ease-smooth),
+        border-color 220ms var(--ease-smooth),
+        color 220ms var(--ease-smooth);
+}
+
+.btn-babang-gold {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-babang-gold::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+    transform: skewX(-22deg);
+    transition: left 620ms var(--ease-smooth);
+    pointer-events: none;
+}
+
+.btn-babang-gold:hover::before {
+    left: 145%;
+}
+
+.btn-babang-gold:active,
+.btn-babang-glass:active,
+.btn-babang-primary:active,
+.btn-babang-green:active,
+.btn-babang-outline:active,
+.babang-top-gold-btn:active,
+.babang-top-glass-btn:active,
+.babang-mobile-menu-btn:active,
+.babang-search-submit:active,
+.babang-lapak-source-tab:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.btn-babang-primary i.fa-arrow-right,
+.btn-babang-outline i.fa-arrow-right,
+.btn-babang-primary i.fa-chevron-right,
+.btn-babang-outline i.fa-chevron-right {
+    transition: transform 240ms var(--ease-smooth);
+}
+
+.btn-babang-primary:hover i.fa-arrow-right,
+.btn-babang-outline:hover i.fa-arrow-right,
+.btn-babang-primary:hover i.fa-chevron-right,
+.btn-babang-outline:hover i.fa-chevron-right {
+    transform: translateX(3px);
+}
+
+/* 8. Respect User's OS/Browser Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    body.babang-motion-ready .babang-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .babang-page-loader {
+        display: none !important;
+    }
+}

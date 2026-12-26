@@ -385,3 +385,55 @@ body.login.babang-login-theme .form-bottom button.btn[type="submit"]:hover {
         padding: 6px 10px !important;
     }
 }
+
+/* Smooth Micro-Interactions & Tactile Polish (v3.0.0) */
+body.babang-admin-theme,
+body.login.babang-login-theme {
+    --ba-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.babang-admin-theme .small-box,
+body.babang-admin-theme .info-box,
+body.babang-admin-theme .box {
+    transition: transform 280ms var(--ba-ease), box-shadow 280ms var(--ba-ease), border-color 240ms var(--ba-ease);
+}
+
+body.babang-admin-theme .small-box:hover,
+body.babang-admin-theme .info-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(7, 31, 44, 0.13);
+}
+
+body.babang-admin-theme .sidebar-menu > li > a,
+body.babang-admin-theme .treeview-menu > li > a {
+    transition: background-color 200ms var(--ba-ease), color 200ms var(--ba-ease), border-color 200ms var(--ba-ease), padding-left 220ms var(--ba-ease);
+}
+
+body.babang-admin-theme .treeview-menu > li > a:hover {
+    padding-left: 20px;
+}
+
+body.babang-admin-theme .btn,
+body.login.babang-login-theme .btn,
+body.babang-admin-theme .main-header .navbar .nav > li > a.babang-admin-visit-btn {
+    transition: transform 200ms var(--ba-ease), box-shadow 220ms var(--ba-ease), background-color 200ms var(--ba-ease), border-color 200ms var(--ba-ease);
+}
+
+body.babang-admin-theme .btn:active,
+body.login.babang-login-theme .btn:active {
+    transform: scale(0.975);
+}
+
+body.babang-admin-theme .form-control:focus,
+body.login.babang-login-theme .form-control:focus {
+    border-color: var(--babang-teal);
+    box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.babang-admin-theme *,
+    body.login.babang-login-theme * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

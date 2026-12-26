@@ -1,5 +1,5 @@
 @php
-    $themeVersion = 'v2.9.0';
+    $themeVersion = 'v3.0.0';
     $seg1 = request()->segment(1);
     $seg2 = request()->segment(2);
     $isHomePage = empty($cari) && (empty($seg1) || in_array($seg1, ['index.php', 'first', 'home'])) && empty($seg2);
