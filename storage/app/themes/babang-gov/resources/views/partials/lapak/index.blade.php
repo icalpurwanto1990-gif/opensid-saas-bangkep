@@ -1,49 +1,96 @@
 @extends('theme::layouts.full-content')
 @include('theme::commons.asset_peta')
 
+@php
+    $namaDesa = ucwords((string) ($desa['nama_desa'] ?? 'Babang'));
+@endphp
+
 @section('content')
-    <nav role="navigation" aria-label="navigation" class="breadcrumb">
+    <nav role="navigation" aria-label="Breadcrumb" class="breadcrumb">
         <ol>
-            <li><a href="<?= site_url() ?>">Beranda</a></li>
-            <li aria-current="page">Lapak</li>
+            <li><a href="{{ site_url('/') }}">Beranda</a></li>
+            <li aria-current="page">Lapak UMKM</li>
         </ol>
     </nav>
-    <h1 class="text-h2"><i class="fas fa-store mr-1"></i> Lapak</h1>
-    <form id="form-cari" class="w-full block py-4">
-        <div class="flex gap-3 lg:w-7/12 flex-col lg:flex-row">
-            <select class="form-input inline-block select2" id="id_kategori" name="id_kategori" style="min-width: 25%">
-                <option selected value="">Semua Kategori</option>
-            </select>
-            <input
-                type="text"
-                id="search"
-                name="search"
-                maxlength="50"
-                class="form-input"
-                placeholder="Cari Produk"
-                style="min-width: 35%"
-            >
-            <button type="button" id="btn-cari" class="btn btn-primary flex-shrink-0 text-center">Cari</button>
-            <button type="button" id="btn-semua" class="btn btn-info flex-shrink-0 text-center" style="display: none;">Tampil Semua</button>
-        </div>
-    </form>
 
-    <div class="grid grid-cols-1 lg:grid-cols-4 gap-5 py-1" id="produk-list">
+    <div class="babang-lapak-wrap">
+        <!-- Hero Banner Lapak UMKM -->
+        <section class="babang-lapak-hero">
+            <div class="babang-lapak-hero-body">
+                <span class="babang-lapak-eyebrow">
+                    <i class="fas fa-store"></i>
+                    <span>ETALASE UMKM PESISIR &bull; DESA {{ strtoupper($namaDesa) }}</span>
+                </span>
+                <h1 class="babang-lapak-title">Lapak UMKM {{ ucwords(setting('sebutan_desa')) }} {{ $namaDesa }}</h1>
+                <p class="babang-lapak-subtitle">
+                    Temukan produk unggulan warga {{ ucwords(setting('sebutan_desa')) }} {{ $namaDesa }} — mulai dari hasil laut segar,
+                    kuliner khas, hasil pertanian, hingga kerajinan lokal. Pesan langsung ke pelapak melalui WhatsApp.
+                </p>
+            </div>
+            <div class="babang-lapak-counter" id="babangLapakCounter" aria-live="polite">
+                <i class="fas fa-box-open"></i>
+                <span>Memuat etalase...</span>
+            </div>
+        </section>
+
+        <!-- Toolbar Filter Kategori & Pencarian -->
+        <form id="form-cari" class="babang-lapak-toolbar" role="search" aria-label="Filter Produk Lapak">
+            <div class="babang-lapak-field">
+                <label for="id_kategori" class="babang-lapak-label">Kategori</label>
+                <select class="babang-lapak-select" id="id_kategori" name="id_kategori">
+                    <option selected value="">Semua Kategori</option>
+                </select>
+            </div>
+
+            <div class="babang-lapak-field is-grow">
+                <label for="search" class="babang-lapak-label">Cari Produk</label>
+                <div class="babang-lapak-search-box">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input
+                        type="text"
+                        id="search"
+                        name="search"
+                        maxlength="50"
+                        class="babang-lapak-input"
+                        placeholder="Ketik nama produk UMKM..."
+                    >
+                </div>
+            </div>
+
+            <div class="babang-lapak-actions">
+                <button type="button" id="btn-cari" class="babang-lapak-btn is-primary">
+                    <i class="fas fa-search"></i>
+                    <span>Cari</span>
+                </button>
+                <button type="button" id="btn-semua" class="babang-lapak-btn is-reset" style="display: none;">
+                    <i class="fas fa-undo"></i>
+                    <span>Reset</span>
+                </button>
+            </div>
+        </form>
+
+        <!-- Grid Produk (Loading / Empty / Error / Cards) -->
+        <div class="babang-lapak-grid" id="produk-list" aria-live="polite">
+            <div class="babang-lapak-state">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Sedang memuat daftar produk UMKM...</p>
+            </div>
+        </div>
+
+        @include('theme::commons.pagination')
     </div>
 
-    @include('theme::commons.pagination')
-
-    <div class="modal fade fixed top-0 left-0 hidden w-full h-full outline-none overflow-x-hidden overflow-y-auto" id="modalLokasi" tabindex="-1" aria-modal="true" role="dialog">
+    <!-- Modal Lokasi Penjual -->
+    <div class="modal fade fixed top-0 left-0 hidden w-full h-full outline-none overflow-x-hidden overflow-y-auto" id="modalLokasi" tabindex="-1" aria-modal="true" role="dialog" aria-labelledby="modalLokasiTitle">
         <div class="modal-dialog relative w-auto pointer-events-none">
             <div class="modal-content border-none shadow-lg relative flex flex-col w-full pointer-events-auto bg-white bg-clip-padding rounded-md outline-none text-current">
                 <div class="modal-header flex flex-shrink-0 items-center justify-between p-4 border-b border-gray-200 rounded-t-md">
-                    <h5 class="text-h6">Lokasi Penjual</h5>
-                    <button type="button" class="btn-close text-black text-sm leading-none focus:outline-none" data-bs-dismiss="modal" aria-label="Close">
+                    <h5 id="modalLokasiTitle" class="modal-title text-h6" style="margin: 0; font-weight: 800; color: #0b2c3d;">Lokasi Penjual</h5>
+                    <button type="button" class="btn-close text-black text-sm leading-none focus:outline-none" data-bs-dismiss="modal" aria-label="Tutup">
                         &times;
                     </button>
                 </div>
-                <div class="modal-body p-4">
-                </div>
+                <div class="modal-body p-4"></div>
             </div>
         </div>
     </div>
@@ -53,136 +100,200 @@
     <script type="text/javascript">
         $(document).ready(function() {
             var apiKategori = '{{ route('api.lapak.kategori') }}';
+            var apiProduk = '{{ route('api.lapak.produk') }}';
+
+            function escHtml(str) {
+                return String(str == null ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function safeUrl(url) {
+                var u = String(url == null ? '' : url).trim();
+                return /^https?:\/\//i.test(u) ? u : '';
+            }
+
             $.get(apiKategori, function(data) {
-                var kategori = data.data;
+                var kategori = (data && Array.isArray(data.data)) ? data.data : [];
                 var select = $('#id_kategori');
                 kategori.forEach(function(item) {
-                    select.append('<option value="' + item.id + '">' + item.attributes.kategori + '</option>');
+                    var label = item && item.attributes ? item.attributes.kategori : '';
+                    if (label) {
+                        select.append('<option value="' + escHtml(item.id) + '">' + escHtml(label) + '</option>');
+                    }
                 });
             });
 
-            function loadProduk(params = {}) {
-                var apiProduk = '{{ route('api.lapak.produk') }}';
+            function loadProduk(params) {
+                params = params || {};
+                var produkList = $('#produk-list');
+                var counter = $('#babangLapakCounter');
 
                 $('#pagination-container').hide();
+                produkList.html('<div class="babang-lapak-state"><i class="fas fa-spinner fa-spin"></i><p>Memuat daftar produk...</p></div>');
 
                 $.get(apiProduk, params, function(data) {
-                    var produk = data.data;
-                    var produkList = $('#produk-list');
+                    var produk = (data && Array.isArray(data.data)) ? data.data : [];
+                    var total = (data && data.meta && data.meta.pagination) ? data.meta.pagination.total : produk.length;
 
+                    counter.html('<i class="fas fa-box-open"></i><span>' + escHtml(total) + ' Produk Tersedia</span>');
                     produkList.empty();
 
                     if (!produk.length) {
-                        produkList.html('<p class="py-2">Tidak ada produk yang tersedia</p>');
+                        produkList.html(
+                            '<div class="babang-lapak-state is-empty">' +
+                                '<div class="babang-lapak-state-icon"><i class="fas fa-store-slash"></i></div>' +
+                                '<h3>Belum Ada Produk yang Ditampilkan</h3>' +
+                                '<p>Produk UMKM yang Anda cari belum tersedia saat ini. Operator atau pelaku UMKM desa dapat menambahkan produk melalui Panel Admin &rarr; Lapak.</p>' +
+                            '</div>'
+                        );
                         return;
                     }
 
                     produk.forEach(function(item) {
-                        var fotoHTML = '<div class="owl-carousel">';
-                        var fotoList = item.attributes.foto;
+                        var attr = item.attributes || {};
+                        var fotoList = Array.isArray(attr.foto) && attr.foto.length ? attr.foto : [];
+                        var kategoriNama = (attr.kategori && attr.kategori.kategori) ? attr.kategori.kategori : 'UMKM Desa';
+                        var pelapakObj = attr.pelapak || {};
+                        var pendudukObj = pelapakObj.penduduk || {};
+                        var namaPelapak = pendudukObj.nama || 'UMKM Desa {{ $namaDesa }}';
 
-                        fotoList.forEach(function(fotoItem) {
-                            fotoHTML += `<div class="item"><img loading="lazy" src="${fotoItem}" alt="Foto Produk" class="h-44 w-full object-cover object-center bg-gray-300"></div>`;
-                        });
+                        var hargaNum = Number(attr.harga || 0);
+                        var diskonNum = Number(attr.harga_diskon != null ? attr.harga_diskon : hargaNum);
+                        var hargaAwal = formatRupiah(hargaNum, 'Rp ');
+                        var hargaDiskon = formatRupiah(diskonNum, 'Rp ');
+                        var hasDiskon = hargaNum > 0 && diskonNum < hargaNum;
+                        var persenDiskon = hasDiskon ? Math.round(((hargaNum - diskonNum) / hargaNum) * 100) : 0;
 
-                        fotoHTML += '</div>';
+                        var mediaHtml = '';
+                        if (fotoList.length > 1) {
+                            mediaHtml = '<div class="owl-carousel babang-lapak-carousel">';
+                            fotoList.forEach(function(fotoItem) {
+                                mediaHtml += '<div class="item"><img loading="lazy" src="' + escHtml(fotoItem) + '" alt="' + escHtml(attr.nama) + '" class="babang-lapak-img"></div>';
+                            });
+                            mediaHtml += '</div>';
+                        } else if (fotoList.length === 1) {
+                            mediaHtml = '<img loading="lazy" src="' + escHtml(fotoList[0]) + '" alt="' + escHtml(attr.nama) + '" class="babang-lapak-img">';
+                        } else {
+                            mediaHtml = '<div class="babang-lapak-noimg"><i class="fas fa-image"></i></div>';
+                        }
 
-                        var hargaDiskon = formatRupiah(item.attributes.harga_diskon, 'Rp ');
-                        var hargaAwal = formatRupiah(item.attributes.harga, 'Rp ');
-                        var viewDiskon = (hargaAwal === hargaDiskon) ? `` : `<s class="text-xs text-red-500">${hargaAwal}</s>`;
+                        var waUrl = safeUrl(attr.pesan_wa);
+                        var waBtnHtml = waUrl
+                            ? '<a href="' + escHtml(waUrl) + '" rel="noopener noreferrer" target="_blank" class="babang-lapak-cta is-wa"><i class="fab fa-whatsapp"></i><span>Beli Sekarang</span></a>'
+                            : '<span class="babang-lapak-cta is-disabled" title="Nomor WhatsApp pelapak belum tersedia"><i class="fas fa-phone-slash"></i><span>WA Belum Diatur</span></span>';
 
-                        var produkHTML = `
-                        <div class="flex flex-col justify-between space-y-4 this-product">
-                            <div class="space-y-3">
-                                ${fotoHTML}
-                                <div class="space-y-1/2 text-sm flex flex-col detail">
-                                    <span class="font-heading font-medium">${item.attributes.nama}</span>
-                                    ${viewDiskon}
-                                    <span class="text-lg font-bold">${hargaDiskon} <span class="text-xs font-thin">/ ${item.attributes.satuan}</span></span>
-                                    <p class="text-xs pt-1">${item.attributes.deskripsi}</p>
-                                    <span class="pt-2 text-xs font-bold text-gray-500 dark:text-gray-50">
-                                        <i class="fas fa-award mr-1"></i> ${item.attributes.pelapak.penduduk.nama ?? 'Admin'} <i class="fas fa-check text-xs bg-green-500 h-4 w-4 inline-flex items-center justify-center rounded-full text-white"></i>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="group flex items-center space-x-1">
-                                <a href="${item.attributes.pesan_wa}" 
-                                    rel="noopener noreferrer" target="_blank" class="btn btn-primary text-xs text-center">
-                                    <i class="fa fa-shopping-cart mr-1"></i> Beli Sekarang
-                                </a>
-                                <button type="button" class="btn btn-secondary text-xs text-center rounded-0" data-bs-toggle="modal"
-                                    data-bs-target="#modalLokasi" data-bs-remote="false" title="Lokasi" data-lat="${item.attributes.pelapak.lat}"
-                                    data-lng="${item.attributes.pelapak.lng}" data-zoom="${item.attributes.pelapak.zoom}" data-title="Lokasi ${item.attributes.pelapak.penduduk.nama}"><i
-                                        class="fas fa-map-marker-alt mr-1"></i> Lokasi</button>
-                            </div>
-                        </div>
-                    `;
+                        var latVal = pelapakObj.lat != null ? pelapakObj.lat : '';
+                        var lngVal = pelapakObj.lng != null ? pelapakObj.lng : '';
+                        var zoomVal = pelapakObj.zoom || 14;
+
+                        var produkHTML = '' +
+                            '<article class="babang-lapak-card this-product">' +
+                                '<div class="babang-lapak-media">' +
+                                    mediaHtml +
+                                    '<span class="babang-lapak-cat-badge">' + escHtml(kategoriNama) + '</span>' +
+                                    (hasDiskon && persenDiskon > 0 ? '<span class="babang-lapak-disc-badge">-' + escHtml(persenDiskon) + '%</span>' : '') +
+                                '</div>' +
+                                '<div class="babang-lapak-body detail">' +
+                                    '<h2 class="babang-lapak-name">' + escHtml(attr.nama) + '</h2>' +
+                                    '<div class="babang-lapak-price-row">' +
+                                        (hasDiskon ? '<s class="babang-lapak-old-price">' + escHtml(hargaAwal) + '</s>' : '') +
+                                        '<div class="babang-lapak-price">' + escHtml(hargaDiskon) + ' <small>/ ' + escHtml(attr.satuan || 'pcs') + '</small></div>' +
+                                    '</div>' +
+                                    '<p class="babang-lapak-desc">' + escHtml(attr.deskripsi || '') + '</p>' +
+                                    '<div class="babang-lapak-seller">' +
+                                        '<i class="fas fa-user-check" aria-hidden="true"></i>' +
+                                        '<span>' + escHtml(namaPelapak) + '</span>' +
+                                    '</div>' +
+                                '</div>' +
+                                '<div class="babang-lapak-foot">' +
+                                    waBtnHtml +
+                                    '<button type="button" class="babang-lapak-cta is-loc" data-bs-toggle="modal" data-bs-target="#modalLokasi" data-bs-remote="false" title="Lihat Lokasi Penjual" data-lat="' + escHtml(latVal) + '" data-lng="' + escHtml(lngVal) + '" data-zoom="' + escHtml(zoomVal) + '" data-title="Lokasi ' + escHtml(namaPelapak) + '">' +
+                                        '<i class="fas fa-map-marker-alt"></i><span>Lokasi</span>' +
+                                    '</button>' +
+                                '</div>' +
+                            '</article>';
 
                         produkList.append(produkHTML);
                     });
 
-                    initPagination(data);
+                    if (typeof initPagination === 'function') {
+                        initPagination(data);
+                    }
 
-                    $('.owl-carousel').owlCarousel({
-                        items: 1,
-                        loop: true,
-                        margin: 10,
-                        nav: false,
-                        dots: true,
-                        autoplay: true,
-                        autoplayTimeout: 3000
-                    });
+                    var $carousels = $('.babang-lapak-carousel');
+                    if ($carousels.length && typeof $.fn.owlCarousel === 'function') {
+                        $carousels.owlCarousel({
+                            items: 1,
+                            loop: true,
+                            margin: 0,
+                            nav: false,
+                            dots: true,
+                            autoplay: true,
+                            autoplayTimeout: 3500
+                        });
+                    }
+                }).fail(function() {
+                    counter.html('<i class="fas fa-exclamation-triangle"></i><span>Gagal memuat data</span>');
+                    produkList.html(
+                        '<div class="babang-lapak-state is-error">' +
+                            '<div class="babang-lapak-state-icon"><i class="fas fa-exclamation-circle"></i></div>' +
+                            '<h3>Gagal Memuat Produk</h3>' +
+                            '<p>Terjadi kendala saat mengambil daftar produk Lapak. Silakan muat ulang halaman.</p>' +
+                        '</div>'
+                    );
                 });
             }
 
-            $('#btn-cari').on('click', function() {
+            function triggerSearch(page) {
                 var params = {};
                 var kategori = $('#id_kategori').val();
-                var search = $('#search').val();
+                var search = $.trim($('#search').val() || '');
 
                 if (kategori) {
                     params['filter[id_produk_kategori]'] = kategori;
                 }
-
                 if (search) {
                     params['filter[search]'] = search;
                 }
+                if (page) {
+                    params['page[number]'] = page;
+                }
 
                 loadProduk(params);
+                if (kategori || search) {
+                    $('#btn-semua').show();
+                } else {
+                    $('#btn-semua').hide();
+                }
+            }
 
-                $('#btn-semua').show();
+            $('#btn-cari').on('click', function() {
+                triggerSearch();
+            });
+
+            $('#id_kategori').on('change', function() {
+                triggerSearch();
             });
 
             $('.pagination').on('click', '.btn-page', function() {
-                var params = {};
-                var page = $(this).data('page');
-                var kategori = $('#id_kategori').val();
-                var search = $('#search').val();
-
-                if (kategori) {
-                    params['filter[id_produk_kategori]'] = kategori;
-                }
-
-                if (search) {
-                    params['filter[search]'] = search;
-                }
-
-                params['page[number]'] = page;
-
-                loadProduk(params);
+                triggerSearch($(this).data('page'));
             });
 
             $('#btn-semua').on('click', function() {
-                loadProduk();
-                $('#btn-semua').hide();
                 $('#search').val('');
                 $('#id_kategori').val('');
+                $('#btn-semua').hide();
+                loadProduk();
             });
 
-            $('#search').keypress(function(e) {
-                if (e.which == 13) {
+            $('#search').on('keypress', function(e) {
+                if (e.which === 13) {
                     e.preventDefault();
-                    $('#btn-cari').trigger('click');
+                    triggerSearch();
                 }
             });
 
@@ -192,47 +303,48 @@
                 const link = $(event.relatedTarget);
                 const modal = $(this);
 
-                modal.find('.modal-title').text(link.data('title'));
-                modal.find('.modal-body').html("<div id='map' style='width: 100%; height:350px'></div>");
+                modal.find('.modal-title').text(link.data('title') || 'Lokasi Penjual');
+                modal.find('.modal-body').html("<div id='map' class='babang-map-frame' style='width: 100%; height: 350px; border-radius: 10px; overflow: hidden;'></div>");
 
-                const posisi = [link.data('lat'), link.data('lng')];
-                const zoom = link.data('zoom') || 10;
-                const popupContent = link.closest('.this-product').find('.detail').html();
+                const lat = parseFloat(link.data('lat'));
+                const lng = parseFloat(link.data('lng'));
+                const posisi = (!isNaN(lat) && !isNaN(lng)) ? [lat, lng] : [-1.5432, 122.9445];
+                const zoom = parseInt(link.data('zoom'), 10) || 14;
+                const popupContent = link.closest('.this-product').find('.detail').html() || '';
 
                 const mapOptions = {
-                    maxZoom: setting.max_zoom_peta,
-                    minZoom: setting.min_zoom_peta
+                    maxZoom: (typeof setting !== 'undefined' && setting.max_zoom_peta) ? setting.max_zoom_peta : 19,
+                    minZoom: (typeof setting !== 'undefined' && setting.min_zoom_peta) ? setting.min_zoom_peta : 5
                 };
-
-                $('#lat').val(posisi[0]);
-                $('#lng').val(posisi[1]);
 
                 if (window.pelapak) {
                     window.pelapak.remove();
                 }
 
                 window.pelapak = L.map('map', mapOptions).setView(posisi, zoom);
-                getBaseLayers(window.pelapak, setting.mapbox_key, setting.jenis_peta);
+                if (typeof getBaseLayers === 'function' && typeof setting !== 'undefined') {
+                    getBaseLayers(window.pelapak, setting.mapbox_key, setting.jenis_peta);
+                } else {
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '&copy; OpenStreetMap'
+                    }).addTo(window.pelapak);
+                }
 
-                const markerIcon = L.icon({
-                    iconUrl: setting.icon_lapak_peta
-                });
+                var markerOpts = {};
+                if (typeof setting !== 'undefined' && setting.icon_lapak_peta) {
+                    markerOpts.icon = L.icon({ iconUrl: setting.icon_lapak_peta });
+                }
 
-                L.marker(posisi, {
-                    icon: markerIcon
-                }).addTo(window.pelapak).bindPopup(`
-                <div class="card">
-                    <div class="text-xs">
-                        <div class="py-1 space-y-1/2 text-sm flex flex-col">
-                            ${popupContent}
-                        </div>
-                    </div>
-                </div>
-            `);
+                L.marker(posisi, markerOpts).addTo(window.pelapak).bindPopup(
+                    '<div style="max-width: 220px; font-size: 12px;">' + popupContent + '</div>'
+                );
 
                 L.control.scale().addTo(window.pelapak);
-
-                window.pelapak.invalidateSize();
+                setTimeout(function() {
+                    if (window.pelapak) {
+                        window.pelapak.invalidateSize();
+                    }
+                }, 150);
             });
         });
     </script>

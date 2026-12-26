@@ -69,7 +69,7 @@ jobs:
               ufw allow 8091/tcp || true
             fi
             chmod +x update_from_github.sh deploy_staging.sh scripts/setup_domain_babang.sh || true
-            mkdir -p storage/logs storage/framework/cache storage/framework/views storage/framework/sessions desa/upload desa/config
+            mkdir -p storage/logs storage/framework/cache storage/framework/views storage/framework/sessions desa/upload desa/upload/produk desa/config
             chmod -R 775 storage desa
 
             echo "🐳 [3/6] Menjalankan update kontainer Docker Staging..."

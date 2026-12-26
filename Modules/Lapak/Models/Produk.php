@@ -100,7 +100,7 @@ class Produk extends BaseModel
     public function scopeListProduk($query)
     {
         $kantor  = identitas();
-        $telepon = MediaSosial::where(['id' => 6, 'tipe' => 1, 'enabled' => 1])->first()->link;
+        $telepon = MediaSosial::where(['id' => 6, 'tipe' => 1, 'enabled' => 1])->first()?->link ?? '';
 
         return $this->withoutGlobalScopes()
             ->withConfigId('produk')
@@ -201,7 +201,8 @@ class Produk extends BaseModel
             nl2br(setting('pesan_singkat_wa'))
         );
 
-        $telepon = $this->pelapak->telepon ? format_telpon($this->pelapak->telepon) : null;
+        $teleponRaw = $this->pelapak?->telepon;
+        $telepon    = $teleponRaw ? format_telpon($teleponRaw) : null;
 
         return $telepon ? "https://api.whatsapp.com/send?phone={$telepon}&text={$pesan}" : null;
     }
@@ -248,23 +249,31 @@ class Produk extends BaseModel
     private function uploadFotoProduk(int $key = 1)
     {
         ci()->load->library('upload');
+        $oldFoto = trim((string) ci()->input->post("old_foto_{$key}"));
+
         // Adakah berkas yang disertakan?
         if (empty($_FILES["foto_{$key}"]['name'])) {
             // Jika hapus (ceklis)
             if (isset($_POST["hapus_foto_{$key}"])) {
-                unlink(LOKASI_PRODUK . ci()->input->post("old_foto_{$key}"));
+                if ($oldFoto !== '' && is_file(LOKASI_PRODUK . $oldFoto)) {
+                    @unlink(LOKASI_PRODUK . $oldFoto);
+                }
 
                 return null;
             }
 
-            return ci()->input->post("old_foto_{$key}");
+            return $oldFoto !== '' ? $oldFoto : null;
+        }
+
+        if (! is_dir(LOKASI_PRODUK)) {
+            @mkdir(LOKASI_PRODUK, 0775, true);
         }
 
         $uploadData = null;
-        // Inisialisasi library 'upload'
+        // Inisialisasi library 'upload' (mendukung .webp langsung agar ringan)
         ci()->upload->initialize([
             'upload_path'   => LOKASI_PRODUK,
-            'allowed_types' => 'gif|jpg|jpeg|png',
+            'allowed_types' => 'gif|jpg|jpeg|png|webp',
             'max_size'      => 1024, // 1 MB
         ]);
         // Upload gagal
@@ -273,20 +282,31 @@ class Produk extends BaseModel
         }
         // Upload sukses
         else {
-            unlink(LOKASI_PRODUK . ci()->input->post("old_foto_{$key}"));
+            if ($oldFoto !== '' && is_file(LOKASI_PRODUK . $oldFoto)) {
+                @unlink(LOKASI_PRODUK . $oldFoto);
+            }
 
-            $uploadData = ci()->upload->data()['file_name'];
+            $uploadInfo = ci()->upload->data();
+            $uploadData = (string) ($uploadInfo['file_name'] ?? '');
+            $fileExt    = strtolower((string) ($uploadInfo['file_ext'] ?? ''));
+            $fullPath   = (string) ($uploadInfo['full_path'] ?? '');
+            $targetWebp = (string) ($uploadInfo['file_path'] ?? '') . ($uploadInfo['raw_name'] ?? '') . '.webp';
 
-            if (extension_loaded('gd')) {
-                Image::load(ci()->upload->data('full_path'))
-                    ->useImageDriver('gd')
-                    ->format(Manipulations::FORMAT_WEBP)
-                    ->save(ci()->upload->data('file_path') . ci()->upload->data('raw_name') . '.webp');
+            // Konversi format non-webp ke .webp bila GD mendukung; jangan hapus file jika input sudah .webp
+            if ($fileExt !== '.webp' && extension_loaded('gd') && function_exists('imagewebp') && is_file($fullPath)) {
+                try {
+                    Image::load($fullPath)
+                        ->useImageDriver('gd')
+                        ->format(Manipulations::FORMAT_WEBP)
+                        ->save($targetWebp);
 
-                // Hapus original file
-                unlink(ci()->upload->data('full_path'));
-
-                $uploadData = ci()->upload->data('raw_name') . '.webp';
+                    if (is_file($targetWebp) && $fullPath !== $targetWebp) {
+                        @unlink($fullPath);
+                        $uploadData = ($uploadInfo['raw_name'] ?? '') . '.webp';
+                    }
+                } catch (\Throwable $e) {
+                    log_message('error', 'Konversi foto produk ke WebP gagal, menggunakan berkas asli: ' . $e->getMessage());
+                }
             }
         }
 

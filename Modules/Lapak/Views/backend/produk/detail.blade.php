@@ -4,12 +4,13 @@
             <div class="col-md-12">
                 <div id="foto-produk" class="carousel slide" data-ride="carousel">
                     <div class="carousel-inner">
-                        @php $foto = json_decode($main->foto, null); @endphp
+                        @php $foto = json_decode((string) $main->foto, true) ?: []; @endphp
                         @for ($i = 0; $i < setting('banyak_foto_tiap_produk'); $i++)
-                            @if ($foto[$i])
+                            @php $fotoItem = (string) ($foto[$i] ?? ''); @endphp
+                            @if ($fotoItem !== '')
                                 <div class="item {{ jecho($i, 0, 'active') }}">
                                     <div class="image-container">
-                                        <img src="{{ is_file(LOKASI_PRODUK . $foto[$i]) ? to_base64(LOKASI_PRODUK . $foto[$i]) : to_base64('assets/images/404-image-not-found.jpg') }}" alt="Foto {{ $i + 1 }}">
+                                        <img src="{{ is_file(LOKASI_PRODUK . $fotoItem) ? to_base64(LOKASI_PRODUK . $fotoItem) : to_base64('assets/images/404-image-not-found.jpg') }}" alt="Foto {{ $i + 1 }}">
                                     </div>
                                     <div class="carousel-caption">
                                         Foto {{ $i == 0 ? 'Utama' : 'Tambahan' }}

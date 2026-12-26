@@ -62,6 +62,9 @@ class SeedBabangCommand extends Command
         // 5d. Skema, migrasi menu IDM -> Indeks Desa, & data simulasi awal Indeks Desa (6 Dimensi)
         $this->seedIndeksDesa();
 
+        // 5e. Kategori awal Lapak UMKM Desa Babang (hanya jika tabel produk_kategori kosong)
+        $this->seedLapakKategori();
+
         // 6. Reset & Refresh Cache + Aktivasi Tema babang-gov
         $this->flushCache();
 
@@ -557,6 +560,51 @@ class SeedBabangCommand extends Command
             $this->info('✅ [5d] Data simulasi awal Indeks Desa (6 Dimensi) tahun 2026 berhasil disiapkan (is_demo=1).');
         } catch (\Throwable $e) {
             $this->warn('⚠️ [5d] Gagal menginisialisasi tabel/data Indeks Desa: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Siapkan 4 kategori awal UMKM pesisir pada Lapak Desa Babang (idempoten, hanya bila kosong).
+     */
+    protected function seedLapakKategori(): void
+    {
+        if (! Schema::hasTable('produk_kategori')) {
+            return;
+        }
+
+        try {
+            $configId = (int) (DB::table('config')->value('id') ?? 1);
+            $existing = DB::table('produk_kategori')
+                ->where(static function ($q) use ($configId): void {
+                    $q->where('config_id', $configId)->orWhereNull('config_id');
+                })
+                ->count();
+
+            if ($existing > 0) {
+                $this->info("ℹ️ [5e] Kategori Lapak UMKM sudah berisi {$existing} entri; mempertahankan kategori admin.");
+
+                return;
+            }
+
+            $kategoriAwal = [
+                ['kategori' => 'Hasil Laut dan Perikanan', 'slug' => 'hasil-laut-dan-perikanan'],
+                ['kategori' => 'Kuliner dan Olahan', 'slug' => 'kuliner-dan-olahan'],
+                ['kategori' => 'Hasil Pertanian', 'slug' => 'hasil-pertanian'],
+                ['kategori' => 'Kerajinan dan Jasa', 'slug' => 'kerajinan-dan-jasa'],
+            ];
+
+            foreach ($kategoriAwal as $item) {
+                DB::table('produk_kategori')->insert([
+                    'config_id' => $configId,
+                    'kategori'  => $item['kategori'],
+                    'slug'      => $item['slug'],
+                    'status'    => 1,
+                ]);
+            }
+
+            $this->info('✅ [5e] 4 kategori awal Lapak UMKM pesisir Desa Babang berhasil disiapkan.');
+        } catch (\Throwable $e) {
+            $this->warn('⚠️ [5e] Gagal menginisialisasi kategori Lapak UMKM: ' . $e->getMessage());
         }
     }
 

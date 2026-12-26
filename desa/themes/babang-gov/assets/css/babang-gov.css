@@ -3741,3 +3741,474 @@ html {
     margin-top: 2px;
     flex-shrink: 0;
 }
+
+/* ==========================================================================
+   ETALASE LAPAK UMKM DESA BABANG — v2.8.0 (100% Self-Contained CSS)
+   Mobile-First 360px (Samsung A5s) -> Tablet -> Desktop
+   ========================================================================== */
+.babang-lapak-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 4px 0 18px;
+}
+
+.babang-lapak-hero {
+    background: linear-gradient(135deg, #0b2c3d 0%, #0e5a74 58%, #0e7490 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 12px 28px rgba(11, 44, 61, 0.16);
+}
+
+@media (min-width: 768px) {
+    .babang-lapak-hero {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 26px 30px;
+    }
+}
+
+.babang-lapak-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(245, 184, 46, 0.18);
+    border: 1px solid rgba(245, 184, 46, 0.45);
+    color: #fde68a;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+}
+
+.babang-lapak-title {
+    margin: 0 0 8px;
+    font-size: 1.45rem;
+    line-height: 1.25;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+@media (min-width: 768px) {
+    .babang-lapak-title {
+        font-size: 1.85rem;
+    }
+}
+
+.babang-lapak-subtitle {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(241, 245, 249, 0.92);
+    max-width: 680px;
+}
+
+.babang-lapak-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.babang-lapak-counter i {
+    color: #f5b82e;
+}
+
+.babang-lapak-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px;
+}
+
+@media (min-width: 768px) {
+    .babang-lapak-toolbar {
+        flex-direction: row;
+        align-items: flex-end;
+        padding: 16px 18px;
+    }
+}
+
+.babang-lapak-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+@media (min-width: 768px) {
+    .babang-lapak-field {
+        min-width: 220px;
+    }
+
+    .babang-lapak-field.is-grow {
+        flex: 1;
+    }
+}
+
+.babang-lapak-label {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #475569;
+    margin: 0;
+}
+
+.babang-lapak-select,
+.babang-lapak-input {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid #cbd5e1;
+    border-radius: 11px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 0.88rem;
+    padding: 8px 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.babang-lapak-search-box {
+    position: relative;
+}
+
+.babang-lapak-search-box i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+.babang-lapak-search-box .babang-lapak-input {
+    padding-left: 36px;
+}
+
+.babang-lapak-select:focus,
+.babang-lapak-input:focus {
+    outline: none;
+    border-color: var(--babang-teal, #0e7490);
+    box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.14);
+}
+
+.babang-lapak-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.babang-lapak-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 8px 18px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex: 1;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+@media (min-width: 768px) {
+    .babang-lapak-btn {
+        flex: 0 0 auto;
+    }
+}
+
+.babang-lapak-btn.is-primary {
+    background: #0b2c3d;
+    color: #ffffff;
+}
+
+.babang-lapak-btn.is-primary:hover {
+    background: #0e7490;
+}
+
+.babang-lapak-btn.is-reset {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #334155;
+}
+
+.babang-lapak-btn.is-reset:hover {
+    background: #f1f5f9;
+}
+
+.babang-lapak-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+@media (min-width: 640px) {
+    .babang-lapak-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .babang-lapak-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .babang-lapak-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.babang-lapak-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.babang-lapak-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
+    border-color: rgba(14, 116, 144, 0.35);
+}
+
+.babang-lapak-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #f1f5f9;
+    overflow: hidden;
+}
+
+.babang-lapak-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.babang-lapak-noimg {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 2rem;
+}
+
+.babang-lapak-cat-badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    z-index: 2;
+    background: rgba(11, 44, 61, 0.85);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+}
+
+.babang-lapak-disc-badge {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    z-index: 2;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+}
+
+.babang-lapak-body {
+    padding: 14px 15px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.babang-lapak-name {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #0b2c3d;
+}
+
+.babang-lapak-price-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.babang-lapak-old-price {
+    font-size: 0.76rem;
+    color: #dc2626;
+}
+
+.babang-lapak-price {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #0e7490;
+}
+
+.babang-lapak-price small {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.babang-lapak-desc {
+    margin: 0;
+    font-size: 0.81rem;
+    line-height: 1.5;
+    color: #475569;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.babang-lapak-seller {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.babang-lapak-seller i {
+    color: #059669;
+}
+
+.babang-lapak-foot {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 8px;
+    padding: 0 15px 14px;
+}
+
+.babang-lapak-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.babang-lapak-cta.is-wa {
+    background: #059669;
+    color: #ffffff;
+}
+
+.babang-lapak-cta.is-wa:hover {
+    background: #047857;
+    color: #ffffff;
+}
+
+.babang-lapak-cta.is-loc {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #0b2c3d;
+}
+
+.babang-lapak-cta.is-loc:hover {
+    background: #e0f2fe;
+    border-color: #0e7490;
+    color: #0e7490;
+}
+
+.babang-lapak-cta.is-disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.babang-lapak-state {
+    grid-column: 1 / -1;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 36px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #475569;
+}
+
+.babang-lapak-state-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: #e0f2fe;
+    color: #0e7490;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+}
+
+.babang-lapak-state.is-error .babang-lapak-state-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.babang-lapak-state h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #0b2c3d;
+}
+
+.babang-lapak-state p {
+    margin: 0;
+    font-size: 0.86rem;
+    max-width: 520px;
+    line-height: 1.55;
+}
