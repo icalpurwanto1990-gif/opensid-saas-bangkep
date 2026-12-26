@@ -88,4 +88,14 @@ Route::group('lapak_admin', ['namespace' => 'Lapak/BackEnd'], static function ()
     Route::get('/kategori_delete/{id?}', 'LapakKategoriAdminController@kategoriDelete')->name('lapak_admin.kategori.delete');
     Route::post('/kategori_delete_all', 'LapakKategoriAdminController@kategoriDeleteAll')->name('lapak_admin.kategori.delete.all');
     Route::get('/kategori_status/{id?}/{status?}', 'LapakKategoriAdminController@kategoriStatus')->name('lapak_admin.kategori.status');
+
+    // integrasi ekosistem UMKM umkmku.online
+    Route::group('integrasi_umkmku', static function (): void {
+        Route::get('/', 'LapakUmkmkuAdminController@index')->name('lapak_admin.umkmku.index');
+        Route::post('/simpan', 'LapakUmkmkuAdminController@simpan')->name('lapak_admin.umkmku.simpan');
+        Route::post('/generate_key', 'LapakUmkmkuAdminController@generateKey')->name('lapak_admin.umkmku.generate_key');
+        Route::post('/pull', 'LapakUmkmkuAdminController@pull')->name('lapak_admin.umkmku.pull');
+        Route::post('/status/{id}', 'LapakUmkmkuAdminController@status')->name('lapak_admin.umkmku.status');
+        Route::post('/hapus/{id}', 'LapakUmkmkuAdminController@hapus')->name('lapak_admin.umkmku.hapus');
+    });
 });

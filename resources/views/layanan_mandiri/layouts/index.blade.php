@@ -42,6 +42,8 @@
 
     <!-- Style Mandiri Modification CSS -->
     <link rel="stylesheet" href="{{ asset('css/mandiri-style.css') }}">
+    <!-- Coastal Ocean Skin Layanan Mandiri Desa Babang -->
+    <link rel="stylesheet" href="{{ asset('css/babang-mandiri.css') }}">
 
     <!-- Jquery Confirm -->
     <link rel="stylesheet" href="{{ asset('front/css/jquery-confirm.min.css') }}">
@@ -56,7 +58,7 @@
     @stack('css')
 </head>
 
-<body class="hold-transition skin-blue fixed layout-top-nav">
+<body class="hold-transition skin-blue babang-mandiri-app fixed layout-top-nav">
     <div class="wrapper">
         <header class="main-header">
             <nav class="navbar navbar-static-top">

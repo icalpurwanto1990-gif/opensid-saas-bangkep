@@ -151,7 +151,10 @@
                     </div>
                     <hr>
                     <div class="form-group">
-                        <?php $foto = json_decode($produk->foto, null); ?>
+                        <p class="help-block" style="margin-top: 0;">
+                            Format foto didukung: <strong>.webp</strong> (disarankan, lebih ringan), .jpg, .jpeg, .png, .gif &bull; Maks. 1 MB per foto.
+                        </p>
+                        <?php $foto = json_decode((string) ($produk->foto ?? ''), true) ?: []; ?>
                         <div class="row">
                             @php
                                 $banyak_foto = setting('banyak_foto_tiap_produk') ?? 3;
@@ -159,20 +162,23 @@
                             @endphp
 
                             @for ($i = 0; $i < $banyak_foto; $i++)
-                                @php $ii = $i + 1; @endphp
+                                @php
+                                    $ii = $i + 1;
+                                    $fotoItem = (string) ($foto[$i] ?? '');
+                                @endphp
                                 <div class="col-sm-{{ $col }}">
                                     <center>
                                         <div class="form-group">
                                             <b>Foto {{ $i == 0 ? 'Utama' : 'Tambahan' }}</b>
-                                            @if (is_file(LOKASI_PRODUK . $foto[$i]))
-                                                <img class="img-responsive" src="{{ to_base64(LOKASI_PRODUK . $foto[$i]) }}" alt="Foto Produk">
+                                            @if ($fotoItem !== '' && is_file(LOKASI_PRODUK . $fotoItem))
+                                                <img class="img-responsive" src="{{ to_base64(LOKASI_PRODUK . $fotoItem) }}" alt="Foto Produk">
                                             @else
                                                 <img class="img-responsive" src="{{ to_base64('assets/images/404-image-not-found.jpg') }}" alt="Foto Produk" />
                                             @endif
                                             <div class="input-group input-group-sm">
-                                                <input type="hidden" name="old_foto_{{ $ii }}" value="{{ $foto[$i] }}">
+                                                <input type="hidden" name="old_foto_{{ $ii }}" value="{{ $fotoItem }}">
                                                 <input type="text" class="form-control" id="file_path{{ $ii }}">
-                                                <input type="file" class="hidden" id="file{{ $ii }}" name="foto_{{ $ii }}" accept=".gif,.jpg,.jpeg,.png">
+                                                <input type="file" class="hidden" id="file{{ $ii }}" name="foto_{{ $ii }}" accept=".gif,.jpg,.jpeg,.png,.webp,image/webp">
                                                 <span class="input-group-btn">
                                                     <button type="button" class="btn btn-info " id="file_browser{{ $ii }}"><i class="fa fa-search"></i></button>
                                                 </span>

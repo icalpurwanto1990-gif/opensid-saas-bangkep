@@ -8,8 +8,16 @@
         <div class="box-body box-line">
             <a href="{{ site_url('layanan-mandiri/produk/form') }}" class="btn btn-social btn-success visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block"><i class="fa fa-pencil-square-o"></i>Tambah Produk</a>
             <a href="{{ site_url('layanan-mandiri/produk/pengaturan') }}" class="btn btn-social bg-purple visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block"><i class="fa fa-gear"></i>Pengaturan Lapak</a>
+            <a href="https://umkmku.online/" target="_blank" rel="noopener noreferrer" class="btn btn-social btn-info visible-xs-block visible-sm-inline-block visible-md-inline-block visible-lg-inline-block"><i class="fa fa-exchange"></i>Terhubung umkmku.online</a>
         </div>
         <div class="box-body box-line">
+            <div class="callout callout-info" style="margin-bottom: 10px;">
+                <h4 style="margin-top: 0;"><i class="fa fa-shopping-bag"></i> Integrasi UMKM Desa Babang &amp; umkmku.online</h4>
+                <p style="margin-bottom: 0;">
+                    Warga Desa Babang yang sudah terdaftar sebagai mitra di <strong><a href="https://umkmku.online/" target="_blank" rel="noopener noreferrer" style="color: #fff; text-decoration: underline;">umkmku.online</a></strong>
+                    dapat menyinkronkan katalog produknya agar otomatis tampil di etalase <strong>Lapak UMKM Desa Babang</strong>. Hubungi Operator Desa untuk aktivasi koneksi toko wilayah Babang.
+                </p>
+            </div>
             <h4><b>DAFTAR PRODUK</b></h4>
         </div>
         <div class="box-body">

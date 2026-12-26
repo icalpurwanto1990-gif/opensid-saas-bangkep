@@ -1589,6 +1589,7 @@ if (! function_exists('menu_slug')) {
             case 'peta':
             case 'data-wilayah':
             case 'indeks-desa':
+            case 'kiosk-desa':
             case 'status-idm':
             case 'status-sdgs':
             case 'lapak':

@@ -1,0 +1,136 @@
+/* ==========================================================================
+   COASTAL OCEAN SKIN — LAYANAN MANDIRI WARGA DESA BABANG (v2.9.0)
+   Selaras dengan Web Client & Web Admin (Deep Ocean Navy, Teal, Gold)
+   ========================================================================== */
+
+:root {
+    --bm-navy: #0b2c3d;
+    --bm-navy-dark: #071f2c;
+    --bm-teal: #0e7490;
+    --bm-teal-dark: #0b5d74;
+    --bm-gold: #f5b82e;
+    --bm-surface: #f4f7fa;
+    --bm-border: #e2e8f0;
+}
+
+/* 1. Halaman Login Layanan Mandiri (/layanan-mandiri/masuk) */
+body.login.babang-mandiri-login {
+    background-color: var(--bm-navy) !important;
+    background-size: cover;
+    background-position: center;
+}
+
+body.login.babang-mandiri-login .form-box {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 22px 54px rgba(7, 31, 44, 0.45);
+}
+
+body.login.babang-mandiri-login .form-top {
+    background: linear-gradient(155deg, var(--bm-navy) 0%, #0d4f67 58%, var(--bm-teal) 100%) !important;
+    color: #ffffff !important;
+    border-right: 3px solid var(--bm-gold);
+}
+
+body.login.babang-mandiri-login .form-top h1,
+body.login.babang-mandiri-login .form-top h3,
+body.login.babang-mandiri-login .login-footer-top h1,
+body.login.babang-mandiri-login .login-footer-top h3 {
+    color: #ffffff !important;
+}
+
+body.login.babang-mandiri-login .form-bottom {
+    background: #ffffff !important;
+}
+
+body.login.babang-mandiri-login .form-bottom .btn.bg-green {
+    background: linear-gradient(135deg, var(--bm-navy) 0%, var(--bm-teal) 100%) !important;
+    border-color: var(--bm-teal) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+body.login.babang-mandiri-login .form-bottom .btn.bg-green:hover {
+    opacity: 0.94;
+    transform: translateY(-1px);
+}
+
+.babang-mandiri-back-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--bm-teal) !important;
+    text-decoration: none;
+}
+
+.babang-mandiri-back-link:hover {
+    text-decoration: underline;
+    color: var(--bm-navy) !important;
+}
+
+/* 2. Dashboard Layanan Mandiri Warga (/layanan-mandiri/beranda, dst.) */
+body.babang-mandiri-app {
+    background-color: var(--bm-surface) !important;
+}
+
+body.babang-mandiri-app .main-header .navbar {
+    background: linear-gradient(90deg, var(--bm-navy) 0%, #0d4a61 65%, var(--bm-teal) 100%) !important;
+    border-bottom: 2.5px solid var(--bm-gold);
+    box-shadow: 0 4px 14px rgba(7, 31, 44, 0.18);
+}
+
+body.babang-mandiri-app .main-header .navbar .nav > li > a,
+body.babang-mandiri-app .main-header .navbar-brand {
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+body.babang-mandiri-app .main-header .navbar .nav > li > a:hover,
+body.babang-mandiri-app .main-header .navbar .nav > li > a:focus,
+body.babang-mandiri-app .main-header .navbar .nav .open > a {
+    background: rgba(255, 255, 255, 0.14) !important;
+}
+
+body.babang-mandiri-app .content-wrapper {
+    background-color: var(--bm-surface) !important;
+}
+
+body.babang-mandiri-app .box {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+body.babang-mandiri-app .box-header.bg-aqua {
+    background: linear-gradient(135deg, var(--bm-navy) 0%, var(--bm-teal) 100%) !important;
+    border-bottom: 2px solid var(--bm-gold);
+}
+
+body.babang-mandiri-app .info-box {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+body.babang-mandiri-app .btn-social {
+    border-radius: 8px;
+}
+
+body.babang-mandiri-app .navbar-nav > .user-menu > .dropdown-menu > li.user-header {
+    background: linear-gradient(135deg, var(--bm-navy) 0%, var(--bm-teal) 100%) !important;
+}
+
+body.babang-mandiri-app .main-footer {
+    background: #ffffff;
+    border-top: 1px solid var(--bm-border);
+    color: #64748b;
+}
+
+@media (max-width: 767px) {
+    body.login.babang-mandiri-login .form-top {
+        border-right: none;
+        border-bottom: 3px solid var(--bm-gold);
+    }
+}

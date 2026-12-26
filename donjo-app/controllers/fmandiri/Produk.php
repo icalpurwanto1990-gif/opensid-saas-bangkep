@@ -244,7 +244,7 @@ class Produk extends Mandiri_Controller
         if (! $lapak) {
             $pelapak['status'] = StatusEnum::TIDAK;
             $newPelapak        = new Pelapak($pelapak);
-            if ($newPelapak::save()) {
+            if ($newPelapak->save()) {
 
                 redirect_with('success', 'Berhasil melakukan pendaftaran', 'layanan-mandiri/produk/pengaturan');
             }

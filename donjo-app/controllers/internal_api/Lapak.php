@@ -38,6 +38,7 @@
 use App\Http\Transformers\LapakKategoriTransformer;
 use App\Http\Transformers\LapakPelapakTransformer;
 use App\Http\Transformers\LapakProdukTransformer;
+use App\Models\UmkmEksternal;
 use App\Repositories\LapakKategoriRepository;
 use App\Repositories\LapakPelapakRepository;
 use App\Repositories\LapakProdukRepository;
@@ -65,5 +66,59 @@ class Lapak extends Api_Controller
         $lapakPelapak = new LapakPelapakRepository();
 
         return json($this->fractal($lapakPelapak->list(), new LapakPelapakTransformer(), 'lapak-pelapak'));
+    }
+
+    public function umkmku()
+    {
+        UmkmEksternal::ensureTableExists();
+
+        $search   = trim((string) request('search', ''));
+        $kategori = trim((string) request('kategori', ''));
+
+        $items = UmkmEksternal::active()
+            ->when($search !== '', static function ($q) use ($search): void {
+                $q->where(static function ($sub) use ($search): void {
+                    $sub->where('nama_produk', 'like', '%' . $search . '%')
+                        ->orWhere('nama_toko', 'like', '%' . $search . '%')
+                        ->orWhere('kategori', 'like', '%' . $search . '%');
+                });
+            })
+            ->when($kategori !== '', static fn ($q) => $q->where('kategori', $kategori))
+            ->orderByDesc('synced_at')
+            ->limit(100)
+            ->get()
+            ->map(static function (UmkmEksternal $row): array {
+                return [
+                    'id'                  => $row->id,
+                    'external_product_id' => $row->external_product_id,
+                    'external_store_id'   => $row->external_store_id,
+                    'source_system'       => $row->source_system,
+                    'nama_produk'         => $row->nama_produk,
+                    'kategori'            => $row->kategori,
+                    'harga'               => (int) $row->harga,
+                    'harga_diskon'        => $row->harga_diskon !== null ? (int) $row->harga_diskon : (int) $row->harga,
+                    'satuan'              => $row->satuan,
+                    'deskripsi'           => $row->deskripsi,
+                    'foto_url'            => $row->foto_url,
+                    'product_url'         => $row->product_url,
+                    'store_url'           => $row->store_url ?: 'https://umkmku.online/',
+                    'nama_toko'           => $row->nama_toko,
+                    'nama_pemilik'        => $row->nama_pemilik,
+                    'alamat_toko'         => $row->alamat_toko,
+                    'lat'                 => $row->lat,
+                    'lng'                 => $row->lng,
+                    'pesan_wa'            => $row->pesan_wa_url,
+                    'synced_at'           => $row->synced_at ? $row->synced_at->format('Y-m-d H:i:s') : null,
+                ];
+            })
+            ->values()
+            ->all();
+
+        return json([
+            'status' => 'success',
+            'source' => UmkmEksternal::SOURCE_UMKMKU,
+            'total'  => count($items),
+            'data'   => $items,
+        ]);
     }
 }

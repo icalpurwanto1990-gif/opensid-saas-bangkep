@@ -373,6 +373,7 @@ define('STAT_LAINNYA', serialize([
     'peta'                               => 'Peta',
     'data_analisis'                      => 'Data Analisis',
     'indeks-desa'                        => 'Indeks [Desa]',
+    'kiosk-desa'                         => 'Kiosk Informasi [Desa]',
     'status-sdgs'                        => 'SDGs [Desa]',
     'lapak'                              => 'Lapak [Desa]',
     'pembangunan'                        => 'Pembangunan',

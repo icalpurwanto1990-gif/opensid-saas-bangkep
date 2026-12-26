@@ -4212,3 +4212,535 @@ html {
     max-width: 520px;
     line-height: 1.55;
 }
+
+/* ==========================================================================
+   INTEGRASI UMKMKU.ONLINE & KIOSK MANDIRI DESA BABANG — v2.9.0
+   ========================================================================== */
+.babang-umkmku-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: linear-gradient(135deg, #ecfeff 0%, #f0f9ff 100%);
+    border: 1px solid #bae6fd;
+    border-left: 4px solid #0e7490;
+    border-radius: 14px;
+    padding: 14px 16px;
+}
+
+@media (min-width: 768px) {
+    .babang-umkmku-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.babang-umkmku-banner-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.84rem;
+    color: #0b2c3d;
+    line-height: 1.5;
+}
+
+.babang-umkmku-banner-left strong {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.babang-umkmku-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #0e7490;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.babang-umkmku-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: #0b2c3d;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.babang-umkmku-link:hover {
+    background: #0e7490;
+    color: #ffffff;
+}
+
+.babang-lapak-source-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.babang-lapak-source-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.babang-lapak-source-tab:hover {
+    border-color: #0e7490;
+    color: #0e7490;
+}
+
+.babang-lapak-source-tab.is-active {
+    background: #0b2c3d;
+    border-color: #0b2c3d;
+    color: #ffffff;
+}
+
+.babang-lapak-tab-count {
+    background: rgba(148, 163, 184, 0.25);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.babang-lapak-source-tab.is-active .babang-lapak-tab-count {
+    background: #f5b82e;
+    color: #0b2c3d;
+}
+
+.babang-lapak-partner-badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    z-index: 2;
+    background: linear-gradient(135deg, #0e7490 0%, #0284c7 100%);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.babang-lapak-cat-inline {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #0e7490;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.babang-lapak-cta.is-umkmku {
+    background: #0b2c3d;
+    color: #ffffff;
+}
+
+.babang-lapak-cta.is-umkmku:hover {
+    background: #0e7490;
+    color: #ffffff;
+}
+
+/* Kiosk Layar Informasi Kantor Desa (/kiosk-desa) */
+.babang-kiosk-body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #071f2c 0%, #0b2c3d 48%, #0d4a61 100%);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #f8fafc;
+}
+
+.babang-kiosk-shell {
+    max-width: 1440px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+    .babang-kiosk-shell {
+        padding: 22px 28px;
+    }
+}
+
+.babang-kiosk-header {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+    padding: 16px 20px;
+    backdrop-filter: blur(10px);
+}
+
+@media (min-width: 900px) {
+    .babang-kiosk-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.babang-kiosk-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.babang-kiosk-logo {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.babang-kiosk-badge {
+    display: inline-block;
+    background: rgba(245, 184, 46, 0.2);
+    border: 1px solid rgba(245, 184, 46, 0.55);
+    color: #fde68a;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+.babang-kiosk-title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.babang-kiosk-sub {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    color: #bae6fd;
+}
+
+.babang-kiosk-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.babang-kiosk-clock-box {
+    text-align: left;
+}
+
+@media (min-width: 900px) {
+    .babang-kiosk-clock-box {
+        text-align: right;
+    }
+}
+
+.babang-kiosk-time {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #f5b82e;
+    line-height: 1.1;
+}
+
+.babang-kiosk-date {
+    font-size: 0.78rem;
+    color: #e2e8f0;
+}
+
+.babang-kiosk-head-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.babang-kiosk-head-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 8px 15px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.babang-kiosk-head-btn.is-gold {
+    background: #f5b82e;
+    color: #071f2c;
+}
+
+.babang-kiosk-head-btn.is-glass {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+.babang-kiosk-ticker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(7, 31, 44, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 10px 14px;
+    overflow: hidden;
+}
+
+.babang-kiosk-ticker-pill {
+    background: #f5b82e;
+    color: #071f2c;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.babang-kiosk-ticker-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    color: #e2e8f0;
+    scrollbar-width: none;
+}
+
+.babang-kiosk-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    flex: 1;
+}
+
+@media (min-width: 1024px) {
+    .babang-kiosk-grid {
+        grid-template-columns: 1.55fr 1fr;
+        gap: 22px;
+    }
+}
+
+.babang-kiosk-tiles {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-content: start;
+}
+
+@media (min-width: 640px) {
+    .babang-kiosk-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.babang-kiosk-tile {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px 18px;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #0f172a;
+    text-decoration: none;
+    border: 2px solid transparent;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    min-height: 118px;
+}
+
+.babang-kiosk-tile:hover {
+    transform: translateY(-3px);
+    border-color: #f5b82e;
+    color: #0f172a;
+}
+
+.babang-kiosk-tile-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.babang-kiosk-tile.is-primary .babang-kiosk-tile-icon { background: #0e7490; }
+.babang-kiosk-tile.is-emerald .babang-kiosk-tile-icon { background: #059669; }
+.babang-kiosk-tile.is-amber .babang-kiosk-tile-icon { background: #d97706; }
+.babang-kiosk-tile.is-cyan .babang-kiosk-tile-icon { background: #0284c7; }
+.babang-kiosk-tile.is-navy .babang-kiosk-tile-icon { background: #1e3a8a; }
+.babang-kiosk-tile.is-teal .babang-kiosk-tile-icon { background: #0f766e; }
+
+.babang-kiosk-tile-text h2 {
+    margin: 0 0 6px;
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: #0b2c3d;
+}
+
+.babang-kiosk-tile-text p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #475569;
+}
+
+.babang-kiosk-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.babang-kiosk-panel {
+    background: rgba(255, 255, 255, 0.96);
+    color: #0f172a;
+    border-radius: 18px;
+    padding: 16px 18px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+.babang-kiosk-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.babang-kiosk-panel-head h3 {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #0b2c3d;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.babang-kiosk-panel-head h3 i {
+    color: #0e7490;
+}
+
+.babang-kiosk-panel-head a {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #0e7490;
+    text-decoration: none;
+}
+
+.babang-kiosk-indeks-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.babang-kiosk-indeks-score {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0b2c3d;
+    line-height: 1;
+}
+
+.babang-kiosk-indeks-score small {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.babang-kiosk-status-pill {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #075985;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.babang-kiosk-indeks-target {
+    font-size: 0.78rem;
+    color: #475569;
+    margin-top: 4px;
+}
+
+.babang-kiosk-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.babang-kiosk-list-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #e2e8f0;
+    text-decoration: none;
+}
+
+.babang-kiosk-list-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.babang-kiosk-list-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.babang-kiosk-list-meta {
+    font-size: 0.74rem;
+    color: #64748b;
+}
+
+.babang-kiosk-muted {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+.babang-kiosk-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.78rem;
+    color: #bae6fd;
+}

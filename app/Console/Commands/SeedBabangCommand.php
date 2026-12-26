@@ -7,6 +7,7 @@ use App\Enums\Statistik\StatistikJenisBantuanEnum;
 use App\Models\Config;
 use App\Models\IndeksDesa;
 use App\Models\Menu;
+use App\Models\UmkmEksternal;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -64,6 +65,14 @@ class SeedBabangCommand extends Command
 
         // 5e. Kategori awal Lapak UMKM Desa Babang (hanya jika tabel produk_kategori kosong)
         $this->seedLapakKategori();
+
+        // 5f. Pastikan tabel integrasi umkm_eksternal (umkmku.online) siap digunakan
+        try {
+            UmkmEksternal::ensureTableExists();
+            $this->info('✅ [5f] Tabel integrasi umkm_eksternal (umkmku.online) siap.');
+        } catch (\Throwable $e) {
+            $this->warn('⚠️ [5f] Gagal menyiapkan tabel umkm_eksternal: ' . $e->getMessage());
+        }
 
         // 6. Reset & Refresh Cache + Aktivasi Tema babang-gov
         $this->flushCache();

@@ -82,6 +82,7 @@ Route::group('internal_api', ['namespace' => 'internal_api'], static function ()
         Route::get('produk', 'Lapak@produk')->name('api.lapak.produk');
         Route::get('kategori', 'Lapak@kategori')->name('api.lapak.kategori');
         Route::get('pelapak', 'Lapak@pelapak')->name('api.lapak.pelapak');
+        Route::get('umkmku', 'Lapak@umkmku')->name('api.lapak.umkmku');
     });
 
     // Kelompok
@@ -161,4 +162,11 @@ Route::group('', ['namespace' => 'fweb'], static function (): void {
     Route::group('api/v1', static function (): void {
         Route::get('sdgs', 'Sdgs@api_sdgs');
     });
+});
+
+// Integrasi Ekosistem UMKM (umkmku.online <-> Portal Desa Babang)
+Route::group('api/v1/umkmku', ['namespace' => 'external_api'], static function (): void {
+    Route::get('health', 'Umkmku@health')->name('api.umkmku.health');
+    Route::post('sync', 'Umkmku@sync')->name('api.umkmku.sync');
+    Route::post('disconnect', 'Umkmku@disconnect')->name('api.umkmku.disconnect');
 });

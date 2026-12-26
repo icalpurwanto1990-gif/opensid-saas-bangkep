@@ -73,10 +73,11 @@ Route::group('', ['namespace' => 'fweb'], static function (): void {
     // Lembaga
     Route::get('/data-lembaga/{slug?}', 'Lembaga@detail')->name('fweb.lembaga.detail');
 
-    // Status Desa
+    // Status Desa & Kiosk Informasi Kantor Desa
     Route::get('/indeks-desa/{tahun?}', 'Idm@index')->name('fweb.indeks_desa');
     Route::get('/status-idm/{tahun?}', 'Idm@index');
     Route::get('/status-sdgs', 'Sdgs@index');
+    Route::get('/kiosk-desa', 'Kiosk@index')->name('fweb.kiosk_desa');
 
     // Galeri
     Route::group('galeri', static function (): void {

@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <title>
-        {{ setting('login_title') . ' ' . ucwords(setting('sebutan_desa')) . ($desa['nama_desa'] ? ' ' . $desa['nama_desa'] : '') . get_dynamic_title_page_from_path() }}
+        Layanan Mandiri {{ ucwords(setting('sebutan_desa')) . ($desa['nama_desa'] ? ' ' . $desa['nama_desa'] : '') . get_dynamic_title_page_from_path() }}
     </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="{{ asset('css/login-form-elements.css') }}" media="screen">
     <link rel="stylesheet" href="{{ asset('css/daftar-form-elements.css') }}" media="screen">
     <link rel="stylesheet" href="{{ asset('css/siteman_mandiri.css') }}" media="screen">
+    <link rel="stylesheet" href="{{ asset('css/babang-mandiri.css') }}" media="screen">
     <link rel="stylesheet" href="{{ asset('bootstrap/css/bootstrap.bar.css') }}" media="screen">
     <!-- bootstrap datetimepicker -->
     <link rel="stylesheet" href="{{ asset('bootstrap/css/bootstrap-datetimepicker.min.css') }}">
@@ -44,7 +45,7 @@
     </style>
 </head>
 
-<body class="login">
+<body class="login babang-mandiri-login">
     <div class="top-content">
         <div class="inner-bg">
             <div class="container">
@@ -102,6 +103,9 @@
 
                             <div class="login-footer-bottom">
                                 <a href="<?= config_item('brand_url') ?: site_url('/') ?>" class="content-color-secondary" rel="noopener noreferrer" target="_blank">Layanan Mandiri <?= config_item('nama_aplikasi') ?: 'Desa Babang' ?></a>
+                                <div>
+                                    <a href="{{ site_url('/') }}" class="babang-mandiri-back-link">&larr; Kembali ke Portal Website Desa</a>
+                                </div>
                             </div>
                         </div>
                     </div>
