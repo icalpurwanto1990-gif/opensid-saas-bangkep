@@ -17,6 +17,16 @@
 @section('content')
     @include('admin.layouts.components.notifikasi')
 
+    <div class="callout callout-info">
+        <h4 style="margin-top: 0;"><i class="fa fa-info-circle"></i> Informasi Tata Letak Tema Portal Desa Babang (v2.7)</h4>
+        <p style="margin-bottom: 0;">
+            Portal publik <strong>Desa Babang</strong> menggunakan <strong>Adaptive Layout</strong>: halaman Beranda tampil sebagai <em>Landing Page</em>,
+            halaman tabel/dokumen (<em>Produk Hukum, Informasi Publik, Arsip, Inventaris, Indeks Desa</em>) tampil <em>Full-Width</em> tanpa sidebar,
+            dan halaman bacaan berita menggunakan <strong>Compact Editorial Sidebar</strong> otomatis (Cari Berita, Kategori, Berita Terbaru/Populer, dan Layanan Cepat).
+            Pengaturan widget di bawah tetap tersimpan untuk kompatibilitas jika suatu saat tema klasik diaktifkan.
+        </p>
+    </div>
+
     <form id="mainform" name="mainform" method="post">
         <div class="row">
             <div class="col-md-12">
@@ -29,46 +39,46 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="dataTables_wrapper form-inline dt-bootstrap no-footer">
-                                    <form id="mainform" name="mainform" method="post">
-                                        <div class="row mepet">
-                                            <div class="col-sm-2">
-                                                <select name="status" id="status" class="form-control input-sm select2">
-                                                    <option value="">Semua</option>
-                                                    @foreach (\App\Enums\AktifEnum::all() as $key => $value)
-                                                        <option value="{{ $key }}">{{ $value }}</option>
-                                                    @endforeach
-                                                </select>
+                                    <div class="row mepet">
+                                        <div class="col-sm-2">
+                                            <select name="status" id="status" class="form-control input-sm select2">
+                                                <option value="">Semua</option>
+                                                @foreach (\App\Enums\AktifEnum::all() as $key => $value)
+                                                    <option value="{{ $key }}">{{ $value }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <hr class="batas">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-hover" id="tabeldata">
+                                                    <thead class="bg-gray disabled color-palette">
+                                                        <tr>
+                                                            <th>#</th>
+                                                            <th><input type="checkbox" id="checkall" /></th>
+                                                            <th>No</th>
+                                                            <th>Aksi</th>
+                                                            <th width="20%">Judul</th>
+                                                            <th nowrap>Jenis Widget</th>
+                                                            <th>Isi</th>
+                                                            <th>Aktif</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="dragable">
+                                                    </tbody>
+                                                </table>
                                             </div>
                                         </div>
-                                        <hr class="batas">
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <div class="table-responsive">
-                                                    <table class="table table-bordered table-hover" id="tabeldata">
-                                                        <thead class="bg-gray disabled color-palette">
-                                                            <tr>
-                                                                <th>#</th>
-                                                                <th><input type="checkbox" id="checkall" /></th>
-                                                                <th>No</th>
-                                                                <th>Aksi</th>
-                                                                <th width="20%">Judul</th>
-                                                                <th nowrap>Jenis Widget</th>
-                                                                <th>Isi</th>
-                                                                <th>Aktif</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody id="dragable">
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                    </form>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
     </form>
 
     @include('admin.layouts.components.konfirmasi_hapus')

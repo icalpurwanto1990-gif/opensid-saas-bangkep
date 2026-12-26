@@ -35,11 +35,8 @@
  *
  */
 
-use App\Libraries\Release;
-use App\Libraries\Saas;
+use App\Models\IndeksDesa;
 use App\Models\Shortcut;
-use Modules\Pelanggan\Services\CekService;
-use Modules\Pelanggan\Services\PelangganService;
 
 defined('BASEPATH') || exit('No direct script access allowed');
 
@@ -57,49 +54,23 @@ class Beranda extends Admin_Controller
 
     public function index()
     {
-        get_pesan_opendk(); // ambil pesan baru di opendk
-
-        $notif_langganan = PelangganService::statusLangganan();
-        $notif_percobaan = null;
-
-        // hanya cek percobaan kalau premium kosong
-        if (empty($notif_langganan)) {
-            $notif_percobaan = PelangganService::statusPercobaan();
+        $indeksDesa = null;
+        try {
+            IndeksDesa::ensureTableExists();
+            $indeksDesa = IndeksDesa::orderByDesc('tahun')->first();
+        } catch (\Throwable $e) {
+            log_message('error', 'Beranda IndeksDesa: ' . $e->getMessage());
         }
 
         $data = [
-            'rilis'           => $this->getUpdate(),
+            'rilis'           => ['update_available' => false],
             'shortcut'        => Shortcut::querys()['data'],
-            'saas'            => Saas::peringatan(),
-            'notif_langganan' => $notif_langganan,
-            'notif_percobaan' => $notif_percobaan,
+            'saas'            => collect(),
+            'notif_langganan' => null,
+            'notif_percobaan' => null,
+            'indeksDesa'      => $indeksDesa,
         ];
 
         return view('admin.home.index', $data);
-    }
-
-    private function getUpdate(): array
-    {
-        $info = [];
-
-        if (cek_koneksi_internet() && !config_item('demo_mode')) {
-            $url_rilis = config_item('rilis_umum');
-
-            $release = new Release();
-            $release->setApiUrl($url_rilis)->setCurrentVersion();
-
-            if ($release->isAvailable()) {
-                $info['update_available'] = $release->isAvailable();
-                $info['current_version'] = 'v' . AmbilVersi();
-                $info['latest_version'] = $release->getLatestVersion();
-                $info['release_name'] = $release->getReleaseName();
-                $info['release_body'] = $release->getReleaseBody();
-                $info['url_download'] = $release->getReleaseDownload();
-            } else {
-                $info['update_available'] = false;
-            }
-        }
-
-        return $info;
     }
 }

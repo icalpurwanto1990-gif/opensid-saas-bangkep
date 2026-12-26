@@ -73,7 +73,7 @@ class TipeLinkEnum extends BaseEnum
             self::KELOMPOK                  => 'Kelompok',
             self::LEMBAGA                   => 'Lembaga',
             self::DATA_SUPLEMEN             => 'Data Suplemen',
-            self::STATUS_IDM                => 'Status IDM',
+            self::STATUS_IDM                => 'Indeks Desa',
             self::EMBED                     => 'Embed',
             self::EKSTERNAL                 => 'Eksternal',
         ];

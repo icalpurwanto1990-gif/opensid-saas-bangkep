@@ -25,6 +25,8 @@
     <link rel="stylesheet" href="{{ asset('js/sweetalert2/sweetalert2.min.css') }}">
     <!-- Modifikasi -->
     <link rel="stylesheet" href="{{ asset('css/admin-style.css') }}" />
+    <!-- Coastal Ocean Admin Skin (Desa Babang v2.8.0) -->
+    <link rel="stylesheet" href="{{ asset('css/babang-admin.css') }}?v=2.8.0" />
     <!-- Loading Lazy -->
     <link rel="stylesheet" href="<?= asset('js/progressive-image/progressive-image.css') ?>">
     @stack('css')
@@ -45,7 +47,7 @@
     </style>
 </head>
 
-<body id="sidebar_collapse" class="{{ setting('warna_tema_admin') }} fixed sidebar-mini">
+<body id="sidebar_collapse" class="{{ setting('warna_tema_admin') }} babang-admin-theme fixed sidebar-mini">
     <div class="wrapper">
 
         @include('admin.layouts.partials.header')

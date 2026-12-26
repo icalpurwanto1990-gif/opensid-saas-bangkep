@@ -102,14 +102,14 @@
                 @endforeach
             </select>
             <select id="status_idm" class="form-control input-sm jenis_link required" name="{{ jecho($menu['link_tipe'], 10, 'link') }}" style="@if ($menu['link_tipe'] != 10) display:none; @endif">
-                <option value="">Pilih Tahun</option>
+                <option value="">Pilih Tahun Indeks Desa</option>
                 @foreach (tahun(2020) as $thn)
-                    <option value="status-idm/{{ $thn }}" @selected($menu['link'] == "status-idm/{$thn}")>{{ $thn }}</option>
+                    <option value="indeks-desa/{{ $thn }}" @selected($menu['link'] == "indeks-desa/{$thn}" || $menu['link'] == "status-idm/{$thn}")>{{ $thn }}</option>
                 @endforeach
             </select>
             <span id="eksternal" class="jenis_link" style="@if (!in_array($menu['link_tipe'], [88, 99])) display:none; @endif">
                 <input name="{{ jecho(in_array($menu['link_tipe'], [88, 99]), true, 'link') }}" class="form-control input-sm" type="text" value="{{ $menu['link'] }}" />
-                <span class="text-sm text-red">(misalnya: https://opendesa.id)</span>
+                <span class="text-sm text-red">(misalnya: https://id.kemendesa.go.id)</span>
             </span>
         </div>
         <div class="form-group">

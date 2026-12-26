@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/login-form-elements.css') }}" media="screen">
     <link rel="stylesheet" href="{{ asset('bootstrap/css/bootstrap.bar.css') }}" media="screen">
     <link rel="stylesheet" href="{{ asset('js/sweetalert2/sweetalert2.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/babang-admin.css') }}?v=2.8.0" media="screen">
     @if (is_file('desa/pengaturan/siteman/siteman.css'))
         <link rel='stylesheet' href="{{ base_url('desa/pengaturan/siteman/siteman.css') }}">
     @endif
@@ -27,7 +28,7 @@
     @include('admin.layouts.components.token')
 </head>
 
-<body class="login">
+<body class="login babang-login-theme">
     <div class="top-content">
         <div class="inner-bg">
             <div class="container">
@@ -69,7 +70,12 @@
                             @yield('content')
 
                             <hr style="margin-top: 5px; margin-bottom: 5px;" />
-                            <div class="login-footer-bottom"><a href="{{ config_item('brand_url') ?: site_url('/') }}" target="_blank">{{ config_item('nama_aplikasi') ?: 'Desa Babang' }}</a> • {{ config_item('nama_lembaga') ?: 'Pemerintah Desa Babang' }}</div>
+                            <div class="login-footer-bottom">
+                                <a href="{{ config_item('brand_url') ?: site_url('/') }}" target="_blank">{{ config_item('nama_aplikasi') ?: 'Desa Babang' }}</a> &bull; {{ config_item('nama_lembaga') ?: 'Pemerintah Desa Babang' }}
+                                <div>
+                                    <a href="{{ site_url('/') }}" class="babang-login-back">&larr; Kembali ke Portal Website Desa</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

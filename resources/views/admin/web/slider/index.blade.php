@@ -10,6 +10,16 @@
 
 @section('content')
     @include('admin.layouts.components.notifikasi')
+
+    <div class="callout callout-info">
+        <h4 style="margin-top: 0;"><i class="fa fa-picture-o"></i> Informasi Hero Banner Beranda Desa Babang</h4>
+        <p style="margin-bottom: 0;">
+            Tema aktif <strong>Desa Babang (Coastal Tropical Modern)</strong> menampilkan <strong>Hero Banner Pesisir Full-Bleed</strong> pada halaman Beranda.
+            Untuk mengganti foto latar utama Hero Beranda, gunakan pengaturan <strong>Latar Website</strong> pada menu <em>Pengaturan &rarr; Aplikasi</em>
+            (atau biarkan kosong untuk memakai foto pesisir Desa Babang bawaan). Pengaturan Slider di bawah tetap berlaku untuk arsip/tema slider klasik.
+        </p>
+    </div>
+
     <form id="mainform" action="{{ ci_route('slider.update') }}" method="POST" class="form-horizontal">
         <div class="row">
             <div class="col-md-12">
@@ -34,7 +44,7 @@
                                                 autocomplete="off"
                                             > Artikel Terbaru
                                         </label>
-                                        <label class="control-label row"> {{ setting('jumlah_gambar_slider') ?? 10 }} gambar utama artikel terbaru</lable>
+                                        <label class="control-label row"> {{ setting('jumlah_gambar_slider') ?? 10 }} gambar utama artikel terbaru</label>
                                     </div>
                                 </div>
                                 <div class="col-sm-12">
@@ -51,7 +61,7 @@
                                                 autocomplete="off"
                                             > Artikel Terbaru Pilihan
                                         </label>
-                                        <label class="control-label row"> {{ setting('jumlah_gambar_slider') ?? 10 }} gambar utama artikel terbaru yang masuk ke slider atas</lable>
+                                        <label class="control-label row"> {{ setting('jumlah_gambar_slider') ?? 10 }} gambar utama artikel terbaru yang masuk ke slider atas</label>
                                     </div>
                                 </div>
                                 <div class="col-sm-12">
@@ -68,7 +78,7 @@
                                                 autocomplete="off"
                                             > Album Galeri
                                         </label>
-                                        <label class="control-label row"> Gambar dalam album galeri yang dimasukkan ke slider</lable>
+                                        <label class="control-label row"> Gambar dalam album galeri yang dimasukkan ke slider</label>
                                     </div>
                                 </div>
                             </div>
