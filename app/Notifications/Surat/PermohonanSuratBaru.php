@@ -59,14 +59,17 @@ class PermohonanSuratBaru extends BaseNotification
 
     public function getMessage(): string
     {
-        return "Permohonan surat {$this->permohonan->surat->nama} dari {$this->permohonan->penduduk->nama}";
+        $namaSurat    = $this->permohonan->surat?->nama ?? 'Surat';
+        $namaPenduduk = $this->permohonan->penduduk?->nama ?? 'Warga';
+
+        return "Permohonan surat {$namaSurat} dari {$namaPenduduk}";
     }
 
     public function getData(): array
     {
         return [
             'permohonan_id' => $this->permohonan->id,
-            'penduduk_nama' => $this->permohonan->penduduk->nama,
+            'penduduk_nama' => $this->permohonan->penduduk?->nama ?? 'Warga',
         ];
     }
 }

@@ -40,8 +40,9 @@ namespace App\Listeners\Pesan;
 use App\Events\Pesan\PesanMasukSubmitted;
 use App\Models\User;
 use App\Notifications\Pesan\PesanMasuk;
-use Exception;
+use Illuminate\Support\Facades\Schema;
 use NotificationChannels\Telegram\Telegram;
+use Throwable;
 
 class SendPesanMasukNotification
 {
@@ -58,10 +59,21 @@ class SendPesanMasukNotification
     public function handle(PesanMasukSubmitted $event): void
     {
         // Send notifications to users with kotak-pesan access
-        User::status()->get()->filter(static fn (User $user) => can(akses: 'b', slugModul: 'kotak-pesan', user: $user))
-            ->each(static function (User $user) use ($event) {
-                $user->notify(new PesanMasuk(pesan: $event->pesan));
-            });
+        if (Schema::hasTable('notifications')) {
+            try {
+                User::status()->get()
+                    ->filter(static fn (User $user) => can(akses: 'b', slugModul: 'kotak-pesan', user: $user))
+                    ->each(static function (User $user) use ($event) {
+                        try {
+                            $user->notify(new PesanMasuk(pesan: $event->pesan));
+                        } catch (Throwable $e) {
+                            log_message('error', 'Gagal menyimpan notifikasi pesan masuk untuk user #' . $user->id . ': ' . $e->getMessage());
+                        }
+                    });
+            } catch (Throwable $e) {
+                log_message('error', 'Gagal memproses notifikasi database pesan masuk: ' . $e->getMessage());
+            }
+        }
 
         // Send telegram notification if enabled
         if (setting('telegram_notifikasi') && cek_koneksi_internet()) {
@@ -87,7 +99,7 @@ class SendPesanMasukNotification
                 'parse_mode' => 'Markdown',
                 'chat_id'    => setting('telegram_user_id'),
             ]);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             log_message('error', $e->getMessage());
         }
     }

@@ -257,7 +257,7 @@ class Surat extends Mandiri_Controller
             'individu'     => $penduduk->toArray(),
             'anggota'      => $penduduk?->keluarga?->anggota?->toArray(),
             'surat_url'    => rtrim($_SERVER['REQUEST_URI'], '/clear'),
-            'form_action'  => route('layanan-mandiri.surat.kirim', $permohonan['id']),
+            'form_action'  => route('layanan-mandiri.surat.kirim', $data['permohonan']['id'] ?? null),
             'cek_anjungan' => $this->cek_anjungan,
             'mandiri'      => 1,
         ]);
@@ -269,32 +269,77 @@ class Surat extends Mandiri_Controller
 
     public function kirim($id = ''): void
     {
-        $data_permohonan = $this->session->data_permohonan;
+        $data_permohonan = is_array($this->session->data_permohonan)
+            ? $this->session->data_permohonan
+            : [];
 
         $post = $this->input->post();
+        if (! is_array($post) || $post === []) {
+            redirect('layanan-mandiri/surat/buat');
+        }
+
+        $formatSurat = null;
+        if (! empty($post['url_surat'])) {
+            $formatSurat = FormatSurat::where('url_surat', $post['url_surat'])->first();
+        }
+        if (! $formatSurat && ! empty($data_permohonan['id_surat'])) {
+            $formatSurat = FormatSurat::find($data_permohonan['id_surat']);
+        }
+        if (! $formatSurat) {
+            set_session('notif', [
+                'status' => -1,
+                'pesan'  => 'Jenis surat tidak ditemukan. Silakan ulangi pembuatan surat.',
+            ]);
+            redirect('layanan-mandiri/surat/buat');
+        }
+
+        $idPemohon = (int) ($this->is_login->id_pend ?? bilangan($post['nik'] ?? ''));
+        $noHpAktif = (string) bilangan($data_permohonan['no_hp_aktif'] ?? $post['no_hp_aktif'] ?? $this->is_login->telepon ?? '');
+        $syarat    = $data_permohonan['syarat'] ?? [];
+        if (! is_array($syarat)) {
+            $decodedSyarat = json_decode((string) $syarat, true);
+            $syarat        = is_array($decodedSyarat) ? $decodedSyarat : [];
+        }
+
         $data = [
             'config_id'   => identitas('id'),
-            'id_pemohon'  => bilangan($post['nik']),
-            'id_surat'    => FormatSurat::where('url_surat', $post['url_surat'])->first()->id,
+            'id_pemohon'  => $idPemohon,
+            'id_surat'    => $formatSurat->id,
             'isian_form'  => $post,
-            'status'      => 1, // Selalu 1 bagi penggun layanan mandiri
-            'keterangan'  => $this->security->xss_clean($data_permohonan['keterangan']),
-            'no_hp_aktif' => bilangan($data_permohonan['no_hp_aktif'] ?? $post['no_hp_aktif']),
-            'syarat'      => $data_permohonan['syarat'],
+            'status'      => 1, // Selalu 1 bagi pengguna layanan mandiri
+            'keterangan'  => $this->security->xss_clean((string) ($data_permohonan['keterangan'] ?? '')),
+            'no_hp_aktif' => $noHpAktif,
+            'syarat'      => $syarat,
             'updated_at'  => date('Y-m-d H:i:s'),
         ];
 
         if ($id) {
-            PermohonanSurat::whereId($id)->update($data);
+            $permohonan = PermohonanSurat::where('id', $id)
+                ->milikPenduduk($idPemohon)
+                ->firstOrFail();
+            $permohonan->update($data);
         } else {
             $data['created_at'] = $data['updated_at'];
 
             $permohonan = PermohonanSurat::create($data);
-            $surat      = $permohonan->load('surat')->surat;
-            $penduduk   = auth('penduduk')->user();
+            $surat      = $permohonan->load('surat')->surat ?? $formatSurat;
 
-            // Dispatch event to send notifications
-            event(new PermohonanSuratSubmitted($permohonan, $penduduk, $surat));
+            $authUser = auth('penduduk')->user();
+            $penduduk = $authUser instanceof Penduduk
+                ? $authUser
+                : ($authUser?->penduduk
+                    ?? auth('pendudukGuest')->user()
+                    ?? $permohonan->load('penduduk')->penduduk
+                    ?? Penduduk::find($idPemohon));
+
+            // Dispatch event to send notifications (non-blocking agar pengajuan surat tidak gagal)
+            if ($penduduk instanceof Penduduk && $surat instanceof FormatSurat) {
+                try {
+                    event(new PermohonanSuratSubmitted($permohonan, $penduduk, $surat));
+                } catch (\Throwable $e) {
+                    log_message('error', 'Gagal memproses notifikasi permohonan surat #' . $permohonan->id . ': ' . $e->getMessage());
+                }
+            }
         }
 
         $this->session->unset_userdata('data_permohonan');

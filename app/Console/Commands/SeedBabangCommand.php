@@ -9,6 +9,7 @@ use App\Models\IndeksDesa;
 use App\Models\Menu;
 use App\Models\UmkmEksternal;
 use Illuminate\Console\Command;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
@@ -73,6 +74,9 @@ class SeedBabangCommand extends Command
         } catch (\Throwable $e) {
             $this->warn('⚠️ [5f] Gagal menyiapkan tabel umkm_eksternal: ' . $e->getMessage());
         }
+
+        // 5g. Pastikan tabel notifications (Laravel Database Notifications) tersedia
+        $this->ensureNotificationsTable();
 
         // 6. Reset & Refresh Cache + Aktivasi Tema babang-gov
         $this->flushCache();
@@ -614,6 +618,36 @@ class SeedBabangCommand extends Command
             $this->info('✅ [5e] 4 kategori awal Lapak UMKM pesisir Desa Babang berhasil disiapkan.');
         } catch (\Throwable $e) {
             $this->warn('⚠️ [5e] Gagal menginisialisasi kategori Lapak UMKM: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Pastikan tabel notifications tersedia untuk notifikasi panel admin (permohonan surat, pesan masuk, dll.).
+     */
+    protected function ensureNotificationsTable(): void
+    {
+        try {
+            if (! Schema::hasTable('notifications')) {
+                Schema::create('notifications', static function (Blueprint $table): void {
+                    $table->uuid('id')->primary();
+                    if (Blueprint::hasMacro('configId')) {
+                        $table->configId();
+                    } else {
+                        $table->integer('config_id')->nullable()->index();
+                    }
+                    $table->string('type');
+                    $table->morphs('notifiable');
+                    $table->text('data');
+                    $table->timestamp('read_at')->nullable();
+                    $table->timestamps();
+                    $table->index(['notifiable_type', 'notifiable_id']);
+                });
+                $this->info('✅ [5g] Tabel notifications berhasil dibuat untuk notifikasi permohonan surat & pesan admin.');
+            } else {
+                $this->info('ℹ️ [5g] Tabel notifications sudah tersedia.');
+            }
+        } catch (\Throwable $e) {
+            $this->warn('⚠️ [5g] Gagal menyiapkan tabel notifications: ' . $e->getMessage());
         }
     }
 

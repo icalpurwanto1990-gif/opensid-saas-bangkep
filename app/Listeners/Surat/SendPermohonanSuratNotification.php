@@ -40,8 +40,9 @@ namespace App\Listeners\Surat;
 use App\Events\Surat\PermohonanSuratSubmitted;
 use App\Models\User;
 use App\Notifications\Surat\PermohonanSuratBaru;
-use Exception;
+use Illuminate\Support\Facades\Schema;
 use NotificationChannels\Telegram\Telegram;
+use Throwable;
 
 class SendPermohonanSuratNotification
 {
@@ -58,10 +59,21 @@ class SendPermohonanSuratNotification
     public function handle(PermohonanSuratSubmitted $event): void
     {
         // Send notifications to users with permohonan-surat access
-        User::status()->get()->filter(static fn (User $user) => can(akses: 'b', slugModul: 'permohonan-surat', user: $user))
-            ->each(static function (User $user) use ($event) {
-                $user->notify(new PermohonanSuratBaru(permohonan: $event->permohonan));
-            });
+        if (Schema::hasTable('notifications')) {
+            try {
+                User::status()->get()
+                    ->filter(static fn (User $user) => can(akses: 'b', slugModul: 'permohonan-surat', user: $user))
+                    ->each(static function (User $user) use ($event) {
+                        try {
+                            $user->notify(new PermohonanSuratBaru(permohonan: $event->permohonan));
+                        } catch (Throwable $e) {
+                            log_message('error', 'Gagal menyimpan notifikasi surat untuk user #' . $user->id . ': ' . $e->getMessage());
+                        }
+                    });
+            } catch (Throwable $e) {
+                log_message('error', 'Gagal memproses notifikasi database permohonan surat: ' . $e->getMessage());
+            }
+        }
 
         // Send telegram notification if enabled
         if (setting('telegram_notifikasi') && cek_koneksi_internet()) {
@@ -92,7 +104,7 @@ class SendPermohonanSuratNotification
                 'parse_mode' => 'Markdown',
                 'chat_id'    => setting('telegram_user_id'),
             ]);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             log_message('error', $e->getMessage());
         }
     }

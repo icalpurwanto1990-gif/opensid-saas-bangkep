@@ -36,6 +36,7 @@
  */
 
 use App\Events\Pesan\PesanMasukSubmitted;
+use App\Models\Penduduk;
 use App\Models\PermohonanSurat;
 use App\Models\PesanMandiri;
 
@@ -112,10 +113,21 @@ class Pesan extends Mandiri_Controller
         $post['status']      = PesanMandiri::UNREAD;
 
         $pesan    = PesanMandiri::create($post);
-        $penduduk = auth('penduduk')->user();
+        $authUser = auth('penduduk')->user();
+        $penduduk = $authUser instanceof Penduduk
+            ? $authUser
+            : ($authUser?->penduduk
+                ?? auth('pendudukGuest')->user()
+                ?? Penduduk::find($this->is_login->id_pend));
 
-        // Dispatch event to send notifications
-        event(new PesanMasukSubmitted($pesan, $penduduk));
+        // Dispatch event to send notifications (non-blocking agar pengiriman pesan warga tetap sukses)
+        if ($penduduk instanceof Penduduk) {
+            try {
+                event(new PesanMasukSubmitted($pesan, $penduduk));
+            } catch (\Throwable $e) {
+                log_message('error', 'Gagal memproses notifikasi pesan masuk #' . $pesan->id . ': ' . $e->getMessage());
+            }
+        }
 
         if ($kat == 1) {
             redirect('layanan-mandiri/pesan-keluar');
