@@ -1629,6 +1629,7 @@ Route::group('modul', static function (): void {
 // Pengaturan > Aplikasi
 Route::group('setting', static function (): void {
     Route::get('/', 'Setting@index')->name('setting.index');
+    Route::get('/index', 'Setting@index')->name('setting.index-default');
     Route::post('/update', 'Setting@update')->name('setting.update');
 });
 

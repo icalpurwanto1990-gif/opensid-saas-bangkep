@@ -22,10 +22,10 @@
             <li><strong>Fallback Otomatis:</strong> Jika slider belum memiliki foto, Beranda otomatis memakai <em>Latar Website</em> (<em>Pengaturan &rarr; Aplikasi</em>) atau foto pesisir Desa Babang bawaan.</li>
         </ul>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <a href="{{ ci_route('gallery.index') }}" class="btn btn-sm btn-primary" style="text-decoration: none;">
+            <a href="{{ ci_route('gallery') }}" class="btn btn-sm btn-primary" style="text-decoration: none;">
                 <i class="fa fa-photo"></i> Kelola Album Galeri Slider
             </a>
-            <a href="{{ ci_route('setting.index') }}" class="btn btn-sm btn-default" style="color: #0b2c3d; text-decoration: none;">
+            <a href="{{ ci_route('setting') }}" class="btn btn-sm btn-default" style="color: #0b2c3d; text-decoration: none;">
                 <i class="fa fa-image"></i> Ganti Latar Website Tunggal
             </a>
         </div>
