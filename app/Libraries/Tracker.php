@@ -62,16 +62,30 @@ class Tracker
         if (setting('enable_track') == false || null === identitas()) {
             return;
         }
-        // Track web dan admin masing2 maksimum sekali sehari
+
+        // Jangan pernah memblokir request pengunjung publik / layanan mandiri dengan telemetri eksternal
+        $ci = get_instance();
+        if (! class_exists('Admin_Controller', false) || ! ($ci instanceof \Admin_Controller)) {
+            return;
+        }
+
+        // Track admin maksimum sekali sehari (dengan negative-cache agar tidak retry tiap request jika gagal)
         $sudahKirimHariIni = cache()->get('tracksid_admin_web') == date('Y m d') ? 1 : 0;
 
         if ($sudahKirimHariIni !== 0) {
             return;
         }
 
-        $this->kirimData();
-        $config = identitas();
-        kirim_versi_opensid($config->kode_desa);
+        // Set cooldown cache lebih dahulu agar request berikutnya tidak ikut menunggu bila server eksternal lambat/offline
+        cache()->put('tracksid_admin_web', date('Y m d'), DAY);
+
+        try {
+            $this->kirimData();
+            $config = identitas();
+            kirim_versi_opensid($config->kode_desa);
+        } catch (\Throwable $e) {
+            log_message('error', 'Tracker::trackDesa dilewati: ' . $e->getMessage());
+        }
     }
 
     public function kirimData(): void

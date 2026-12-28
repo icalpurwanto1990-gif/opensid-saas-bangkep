@@ -41,7 +41,11 @@ use League\Flysystem\PathTraversalDetected;
 
 class Asset extends CI_Controller
 {
-    private const ALLOWED_DISKS    = ['assets', 'desa', 'public'];
+    private const ALLOWED_DISKS = ['assets', 'desa', 'public'];
+    private const CACHEABLE_EXTENSIONS = [
+        'css', 'js', 'jpg', 'jpeg', 'png', 'webp', 'gif', 'svg', 'ico',
+        'woff', 'woff2', 'ttf', 'eot', 'map',
+    ];
     private const SECURITY_HEADERS = [
         'Cache-Control'           => 'no-store, no-cache, must-revalidate, max-age=0',
         'Content-Security-Policy' => "default-src 'none'; style-src 'unsafe-inline'; sandbox",
@@ -85,11 +89,35 @@ class Asset extends CI_Controller
 
             [$disk, $finalPath] = $this->resolveDiskAndPath($primaryDisk, $path, $request);
 
+            $ext     = strtolower(pathinfo($finalPath, PATHINFO_EXTENSION));
+            $headers = self::SECURITY_HEADERS;
+
+            if (in_array($ext, self::CACHEABLE_EXTENSIONS, true)) {
+                $lastModified = $disk->lastModified($finalPath);
+                $fileSize     = $disk->size($finalPath);
+                $etag         = '"' . md5($finalPath . '|' . $lastModified . '|' . $fileSize) . '"';
+                $lastModHttp  = gmdate('D, d M Y H:i:s', $lastModified) . ' GMT';
+
+                $headers = [
+                    'Cache-Control'           => 'public, max-age=2592000, immutable',
+                    'ETag'                    => $etag,
+                    'Last-Modified'           => $lastModHttp,
+                    'Vary'                    => 'Accept-Encoding',
+                    'Content-Security-Policy' => self::SECURITY_HEADERS['Content-Security-Policy'],
+                ];
+
+                $ifNoneMatch     = trim((string) $request->headers->get('If-None-Match', ''));
+                $ifModifiedSince = $request->headers->get('If-Modified-Since');
+                if ($ifNoneMatch === $etag || ($ifModifiedSince && strtotime($ifModifiedSince) >= $lastModified)) {
+                    return response('', 304, $headers)->send();
+                }
+            }
+
             return tap(
-                $disk->response(path: $finalPath, headers: self::SECURITY_HEADERS),
-                static function ($response) {
-                    if (! $response->headers->has('Content-Security-Policy')) {
-                        $response->headers->replace(self::SECURITY_HEADERS);
+                $disk->response(path: $finalPath, headers: $headers),
+                static function ($response) use ($headers) {
+                    foreach ($headers as $key => $value) {
+                        $response->headers->set($key, $value);
                     }
                 }
             )->send();

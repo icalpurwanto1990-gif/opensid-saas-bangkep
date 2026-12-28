@@ -527,24 +527,31 @@ if (! function_exists('kirim_versi_opensid')) {
     function kirim_versi_opensid($kode_desa): void
     {
         if (! config_item('demo_mode') && ! empty($kode_desa) && ENVIRONMENT === 'production') {
+            if (empty(setting('layanan_opendesa_token'))) {
+                return;
+            }
+
             $ci = get_instance();
             $ci->load->driver('cache');
 
             $versi = AmbilVersi();
             if ($versi != $ci->cache->file->get('versi_app_cache')) {
+                // Simpan cooldown 24 jam lebih dulu agar tidak berulang jika server eksternal lambat
+                $ci->cache->file->save('versi_app_cache', $versi, 86400);
                 try {
                     $client = new GuzzleHttp\Client();
                     $client->post(config_item('server_layanan') . '/api/v1/pelanggan/catat-versi', [
-                        'headers'     => ['X-Requested-With' => 'XMLHttpRequest'],
-                        'form_params' => [
+                        'headers'         => ['X-Requested-With' => 'XMLHttpRequest'],
+                        'connect_timeout' => 1.5,
+                        'timeout'         => 2,
+                        'form_params'     => [
                             'kode_desa' => kode_wilayah($kode_desa),
                             'versi'     => $versi,
                         ],
                     ])
                         ->getBody();
-                    $ci->cache->file->save('versi_app_cache', $versi);
-                } catch (Exception $e) {
-                    log_message('error', $e);
+                } catch (\Throwable $e) {
+                    log_message('error', $e->getMessage());
                 }
             }
         }

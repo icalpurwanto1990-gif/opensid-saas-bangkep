@@ -100,7 +100,8 @@ class Web_Controller extends MY_Controller
 
         $statistik_pengunjung = StatistikPengunjung::summary();
         $teksBerjalan         = null;
-        if (Schema::hasColumn('teks_berjalan', 'tipe')) {
+        $hasTeksBerjalanTipe  = cache()->remember('schema_has_teks_berjalan_tipe', 3600, static fn (): bool => Schema::hasColumn('teks_berjalan', 'tipe'));
+        if ($hasTeksBerjalanTipe) {
             $teksBerjalan = TeksBerjalan::with(['artikel'])->status(StatusEnum::YA)->get()->map(static function ($item, $index) {
                 $item->no            = $index + 1;
                 $item->tautan        = $item->tipe == 1 ? $item->artikel->url_slug : $item->tautan;
@@ -146,7 +147,8 @@ class Web_Controller extends MY_Controller
             'tampilkan_status_kehadiran' => ! HariLibur::liburNasional()->exists(),
         ];
 
-        if (Schema::hasTable('profil_desa')) {
+        $hasProfilDesaTable = cache()->remember('schema_has_profil_desa', 3600, static fn (): bool => Schema::hasTable('profil_desa'));
+        if ($hasProfilDesaTable) {
             $sharedData['profil_ekologi']  = ProfilDesa::where('kategori', 'ekologi')->get();
             $sharedData['profil_internet'] = ProfilDesa::where('kategori', 'internet')->get();
             $sharedData['profil_status']   = ProfilDesa::whereIn('kategori', ['adat', 'lainnya'])
@@ -198,8 +200,8 @@ class Web_Controller extends MY_Controller
         return cache()->remember('tema_premium', $expired, static function () use ($expired) {
             $data = app('ci')->cache->file->get('status_langganan');
 
-            // safety check kalau data kosong
-            if (! is_object($data) || ! isset($data->body) || empty($data->body->pemesanan)) {
+            // safety check kalau data kosong — hanya sinkronisasi eksternal jika token OpenDesa dikonfigurasi
+            if ((! is_object($data) || ! isset($data->body) || empty($data->body->pemesanan)) && ! empty(setting('layanan_opendesa_token'))) {
                 try {
                     app('ci')->header['desa']                 = collect(identitas())->toArray();
                     app('ci')->header['perbaharui_langganan'] = true;

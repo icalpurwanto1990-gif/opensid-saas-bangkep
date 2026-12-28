@@ -270,8 +270,8 @@ function httpPost($url, $params): ?string
                 'Authorization'    => 'Bearer ' . config_item('token_pantau'),
             ],
             'form_params'     => $params,
-            'timeout'         => 5,
-            'connect_timeout' => 4,
+            'timeout'         => 3,
+            'connect_timeout' => 2,
         ]);
     } catch (ClientException $cx) {
         log_message('error', $cx);
@@ -327,25 +327,52 @@ function cek_koneksi_internet(string $sCheckHost = 'www.google.com'): bool
         return true;
     }
 
-    $connected = @fsockopen($sCheckHost, 80, $errno, $errstr, 5);
-
-    if ($connected) {
-        fclose($connected);
-
-        return true;
+    static $memo = [];
+    if (array_key_exists($sCheckHost, $memo)) {
+        return $memo[$sCheckHost];
     }
-    log_message('error', 'Gagal menghubungi ' . $sCheckHost . ' dengan status error ' . $errno . ' - ' . $errstr);
 
-    return false;
+    $cacheKey = 'cek_koneksi_internet_' . md5($sCheckHost);
+
+    try {
+        $result = cache()->remember($cacheKey, 300, static function () use ($sCheckHost): bool {
+            $connected = @fsockopen($sCheckHost, 80, $errno, $errstr, 1.5);
+            if ($connected) {
+                fclose($connected);
+
+                return true;
+            }
+            log_message('error', 'Gagal menghubungi ' . $sCheckHost . ' dengan status error ' . $errno . ' - ' . $errstr);
+
+            return false;
+        });
+    } catch (\Throwable $e) {
+        $connected = @fsockopen($sCheckHost, 80, $errno, $errstr, 1.5);
+        if ($connected) {
+            fclose($connected);
+            $result = true;
+        } else {
+            $result = false;
+        }
+    }
+
+    return $memo[$sCheckHost] = (bool) $result;
 }
 
 function cek_bisa_akses_site($url): bool
 {
+    if (empty($url)) {
+        return false;
+    }
+
     $ch = curl_init();
 
     curl_setopt($ch, CURLOPT_URL, $url);
     curl_setopt($ch, CURLOPT_HEADER, false);
+    curl_setopt($ch, CURLOPT_NOBODY, true);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 2);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 3);
 
     curl_exec($ch);
     $error = curl_error($ch);
@@ -542,16 +569,32 @@ function getKodeDesaFromTrackSID()
 
 function get_external_ip()
 {
-    // Batasi waktu mencoba
-    $options = stream_context_create([
-        'http' => [
-            'timeout' => 2, //2 seconds
-        ],
-    ]);
-    $externalContent = file_get_contents('http://checkip.dyndns.com/', false, $options);
-    preg_match('/\b(?:\d{1,3}\.){3}\d{1,3}\b/', $externalContent, $m);
+    static $cachedIp = null;
+    if ($cachedIp !== null) {
+        return $cachedIp;
+    }
 
-    return $m[0];
+    $fallbackIp = $_SERVER['SERVER_ADDR'] ?? '127.0.0.1';
+
+    try {
+        $cachedIp = cache()->remember('external_ip_cache', 86400, static function () use ($fallbackIp): string {
+            $options = stream_context_create([
+                'http' => [
+                    'timeout' => 1.5,
+                ],
+            ]);
+            $externalContent = @file_get_contents('http://checkip.dyndns.com/', false, $options);
+            if ($externalContent && preg_match('/\b(?:\d{1,3}\.){3}\d{1,3}\b/', $externalContent, $m)) {
+                return $m[0];
+            }
+
+            return $fallbackIp;
+        });
+    } catch (\Throwable $e) {
+        $cachedIp = $fallbackIp;
+    }
+
+    return $cachedIp;
 }
 
 // Salin folder rekursif

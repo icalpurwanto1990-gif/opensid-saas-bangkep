@@ -1,5 +1,5 @@
 @php
-    $themeVersion = 'v3.1.0';
+    $themeVersion = 'v3.2.0';
     $seg1 = request()->segment(1);
     $seg2 = request()->segment(2);
     $isHomePage = empty($cari) && (empty($seg1) || in_array($seg1, ['index.php', 'first', 'home'])) && empty($seg2);
@@ -10,9 +10,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    @include('theme::commons.meta')
-    @include('theme::commons.source_css')
-    @include('theme::commons.source_js')
+    @include('theme::commons.meta', ['isHomePage' => $isHomePage])
+    @include('theme::commons.source_css', ['isHomePage' => $isHomePage])
+    @include('theme::commons.source_js', ['isHomePage' => $isHomePage])
     <title>@yield('title')</title>
     @stack('styles')
 </head>
@@ -29,8 +29,10 @@
     @include('theme::commons.footer')
     @include('theme::commons.floating_widgets')
 
-    <script src="{{ theme_asset('js/script.min.js') }}&{{ $themeVersion }}"></script>
-    <script src="{{ theme_asset('js/babang-gov.js', ['themeVersion' => $themeVersion]) }}"></script>
+    @if (empty($isHomePage))
+        <script src="{{ theme_asset('js/script.min.js', ['themeVersion' => $themeVersion]) }}"></script>
+    @endif
+    <script defer src="{{ theme_asset('js/babang-gov.js', ['themeVersion' => $themeVersion]) }}"></script>
     @if (cek_koneksi_internet())
         <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
     @endif
