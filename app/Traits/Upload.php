@@ -76,8 +76,8 @@ trait Upload
                         ->save("{$filePath}kecil_{$rawName}.webp");
 
                     Image::load($uploadData['full_path'])
-                        ->width(880)
-                        ->height(880)
+                        ->width(1600)
+                        ->height(1600)
                         ->save("{$filePath}sedang_{$rawName}.webp");
 
                 } else {
@@ -88,8 +88,8 @@ trait Upload
                         ->save("{$filePath}kecil_{$rawName}.webp");
 
                     Image::load($uploadData['full_path'])
-                        ->width(880)
-                        ->height(880)
+                        ->width(1600)
+                        ->height(1600)
                         ->format(Manipulations::FORMAT_WEBP)
                         ->save("{$filePath}sedang_{$rawName}.webp");
                 }
@@ -188,7 +188,7 @@ trait Upload
                         copyFavicon();
                     }
 
-                    if ($webp) {
+                    if ($webp && $ext !== 'webp') {
                         Image::load($fullPath)->format(Manipulations::FORMAT_WEBP)->save("{$filePath}{$rawName}.webp");
 
                         unlink($fullPath);

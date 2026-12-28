@@ -1,12 +1,183 @@
 /**
- * Tema Portal Resmi Desa Babang — Coastal Tropical Modern (v3.0.0)
- * Interaktivitas: Smooth Scroll Progress, Back-to-Top, Scroll Header Glass,
- * Mobile Drawer, Progressive Scroll-Reveal, rAF Eased Counters,
- * Bilingual ID/EN Switcher, Floating Visitor Counter, & Accessibility Panel
+ * Tema Portal Resmi Desa Babang — Coastal Tropical Modern (v3.1.0)
+ * Interaktivitas: Admin-Managed Hero Banner Slider, Smooth Scroll Progress,
+ * Back-to-Top, Scroll Header Glass, Mobile Drawer, Progressive Scroll-Reveal,
+ * rAF Eased Counters, Bilingual ID/EN Switcher, Visitor Counter, & A11y Panel
  */
 
 document.addEventListener('DOMContentLoaded', function () {
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 0. Hero Banner Slider Controller (Admin Web -> Slider / Galeri / Artikel)
+    const heroSection = document.getElementById('hero');
+    if (heroSection && heroSection.getAttribute('data-hero-slider') === 'true') {
+        const slides = Array.from(heroSection.querySelectorAll('[data-hero-slide]'));
+        const dots = Array.from(heroSection.querySelectorAll('[data-hero-dot]'));
+        const prevBtn = document.getElementById('babangHeroPrev');
+        const nextBtn = document.getElementById('babangHeroNext');
+        const playToggle = document.getElementById('babangHeroPlayToggle');
+        const captionWrap = document.getElementById('babangHeroCaptionWrap');
+        const intervalMs = parseInt(heroSection.getAttribute('data-hero-interval') || '6000', 10) || 6000;
+
+        if (slides.length > 1) {
+            heroSection.style.setProperty('--hero-slide-duration', intervalMs + 'ms');
+
+            let currentIndex = 0;
+            let userPaused = prefersReducedMotion;
+            let hoverPaused = false;
+            let timerId = null;
+
+            const syncPlayButton = () => {
+                const paused = userPaused || hoverPaused || document.hidden;
+                heroSection.classList.toggle('is-paused', paused);
+                if (playToggle) {
+                    const icon = playToggle.querySelector('i');
+                    if (icon) {
+                        icon.className = userPaused ? 'fas fa-play' : 'fas fa-pause';
+                    }
+                    playToggle.setAttribute('aria-label', userPaused ? 'Jalankan slider' : 'Jeda slider');
+                }
+            };
+
+            const updateCaption = (slideEl) => {
+                if (!captionWrap || !slideEl) return;
+                const caption = (slideEl.getAttribute('data-slide-caption') || '').trim();
+                const link = (slideEl.getAttribute('data-slide-link') || '').trim();
+
+                if (!caption) {
+                    captionWrap.classList.add('is-empty');
+                    return;
+                }
+
+                captionWrap.classList.remove('is-empty');
+                captionWrap.innerHTML = '';
+
+                if (link) {
+                    const anchor = document.createElement('a');
+                    anchor.href = link;
+                    anchor.className = 'babang-hero-caption-pill';
+                    anchor.innerHTML = '<i class="fas fa-newspaper"></i><span></span><i class="fas fa-arrow-right babang-hero-caption-arrow"></i>';
+                    anchor.querySelector('span').textContent = caption;
+                    captionWrap.appendChild(anchor);
+                } else {
+                    const pill = document.createElement('span');
+                    pill.className = 'babang-hero-caption-pill is-static';
+                    pill.innerHTML = '<i class="fas fa-camera"></i><span></span>';
+                    pill.querySelector('span').textContent = caption;
+                    captionWrap.appendChild(pill);
+                }
+            };
+
+            const scheduleNext = () => {
+                if (timerId) {
+                    clearTimeout(timerId);
+                    timerId = null;
+                }
+                syncPlayButton();
+                if (userPaused || hoverPaused || document.hidden) {
+                    return;
+                }
+                timerId = setTimeout(function () {
+                    goToSlide((currentIndex + 1) % slides.length);
+                }, intervalMs);
+            };
+
+            const goToSlide = (targetIdx) => {
+                const nextIdx = (targetIdx + slides.length) % slides.length;
+                currentIndex = nextIdx;
+
+                slides.forEach(function (slideEl, idx) {
+                    slideEl.classList.toggle('is-active', idx === currentIndex);
+                });
+
+                dots.forEach(function (dotEl, idx) {
+                    const active = idx === currentIndex;
+                    dotEl.classList.remove('is-active');
+                    dotEl.setAttribute('aria-selected', active ? 'true' : 'false');
+                    if (active) {
+                        // Force reflow so dot progress animation restarts cleanly from 0
+                        void dotEl.offsetWidth;
+                        dotEl.classList.add('is-active');
+                    }
+                });
+
+                updateCaption(slides[currentIndex]);
+                scheduleNext();
+            };
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function () {
+                    goToSlide(currentIndex - 1);
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function () {
+                    goToSlide(currentIndex + 1);
+                });
+            }
+
+            dots.forEach(function (dotEl, idx) {
+                dotEl.addEventListener('click', function () {
+                    goToSlide(idx);
+                });
+            });
+
+            if (playToggle) {
+                playToggle.addEventListener('click', function () {
+                    userPaused = !userPaused;
+                    scheduleNext();
+                });
+            }
+
+            heroSection.addEventListener('mouseenter', function () {
+                hoverPaused = true;
+                scheduleNext();
+            });
+
+            heroSection.addEventListener('mouseleave', function () {
+                hoverPaused = false;
+                scheduleNext();
+            });
+
+            document.addEventListener('visibilitychange', function () {
+                scheduleNext();
+            });
+
+            heroSection.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') {
+                    goToSlide(currentIndex - 1);
+                } else if (e.key === 'ArrowRight') {
+                    goToSlide(currentIndex + 1);
+                }
+            });
+
+            // Mobile touch swipe support (horizontal only, never blocks vertical scroll)
+            let touchStartX = 0;
+            let touchStartY = 0;
+            heroSection.addEventListener('touchstart', function (e) {
+                if (e.touches && e.touches.length === 1) {
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            heroSection.addEventListener('touchend', function (e) {
+                if (!e.changedTouches || e.changedTouches.length !== 1) return;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+                if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+                    if (dx < 0) {
+                        goToSlide(currentIndex + 1);
+                    } else {
+                        goToSlide(currentIndex - 1);
+                    }
+                }
+            }, { passive: true });
+
+            scheduleNext();
+        }
+    }
 
     // 1. Floating Header Glass + Smooth Scroll Progress Bar + Back-to-Top (rAF-throttled)
     const headerWrapper = document.getElementById('babangHeaderWrapper');

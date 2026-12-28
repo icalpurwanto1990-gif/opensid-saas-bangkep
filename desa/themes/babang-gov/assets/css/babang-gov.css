@@ -5261,3 +5261,322 @@ body.babang-motion-ready .babang-apbdes-card .babang-progress-fill {
         display: none !important;
     }
 }
+
+/* ==========================================================================
+   HERO BANNER SLIDER FULL-BLEED — ADMIN MANAGED (babang-gov v3.1.0)
+   GPU Crossfade + Subtle Ken Burns Zoom, Frosted Arrows, Progress Dots,
+   Touch Swipe Mobile 360px Safe, & Reduced Motion Compliant
+   ========================================================================== */
+.babang-hero-section.has-hero-slider {
+    padding-bottom: 112px;
+}
+
+@media (min-width: 640px) {
+    .babang-hero-section.has-hero-slider {
+        padding-bottom: 142px;
+    }
+}
+
+.babang-hero-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background-color: var(--babang-navy-deep);
+}
+
+.babang-hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 0;
+    transition:
+        opacity 950ms var(--ease-smooth),
+        visibility 950ms linear;
+    will-change: opacity;
+}
+
+.babang-hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+.babang-hero-slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    transform: scale(1.06);
+    transition: transform 6.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+}
+
+.babang-hero-slide.is-active .babang-hero-slide-img {
+    transform: scale(1);
+}
+
+/* Frosted Glass Prev / Next Arrows (Desktop & Tablet >= 768px) */
+.babang-hero-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    background: rgba(6, 47, 63, 0.42);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    font-size: 0.95rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(4, 29, 40, 0.3);
+    transition:
+        background-color var(--dur-fast) var(--ease-smooth),
+        border-color var(--dur-fast) var(--ease-smooth),
+        color var(--dur-fast) var(--ease-smooth),
+        transform var(--dur-base) var(--ease-smooth);
+}
+
+@media (min-width: 768px) {
+    .babang-hero-nav-btn {
+        display: inline-flex;
+    }
+}
+
+.babang-hero-prev {
+    left: 20px;
+}
+
+.babang-hero-next {
+    right: 20px;
+}
+
+@media (min-width: 1280px) {
+    .babang-hero-prev {
+        left: 34px;
+    }
+    .babang-hero-next {
+        right: 34px;
+    }
+}
+
+.babang-hero-nav-btn:hover {
+    background: var(--babang-gold);
+    border-color: var(--babang-gold);
+    color: #062f3f;
+    transform: translateY(-50%) scale(1.07);
+}
+
+.babang-hero-nav-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+/* Bottom Controls Bar (Positioned safely above overlapping stat cards) */
+.babang-hero-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 42px;
+    z-index: 4;
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .babang-hero-controls {
+        bottom: 62px;
+    }
+}
+
+.babang-hero-controls-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+@media (min-width: 768px) {
+    .babang-hero-controls-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.babang-hero-caption-wrap {
+    pointer-events: auto;
+    max-width: min(100%, 460px);
+    transition: opacity 280ms var(--ease-smooth);
+}
+
+.babang-hero-caption-wrap.is-empty {
+    opacity: 0;
+    pointer-events: none;
+    height: 0;
+    overflow: hidden;
+}
+
+.babang-hero-caption-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: rgba(6, 47, 63, 0.62);
+    border: 1px solid rgba(125, 211, 252, 0.34);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #f0f9ff !important;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.3;
+    box-shadow: 0 8px 20px rgba(4, 29, 40, 0.28);
+    transition:
+        background-color var(--dur-fast) var(--ease-smooth),
+        border-color var(--dur-fast) var(--ease-smooth),
+        transform var(--dur-fast) var(--ease-smooth);
+}
+
+.babang-hero-caption-pill span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.babang-hero-caption-pill i:first-child {
+    color: var(--babang-gold);
+    flex-shrink: 0;
+}
+
+.babang-hero-caption-arrow {
+    font-size: 0.65rem;
+    color: #7dd3fc;
+    flex-shrink: 0;
+    transition: transform var(--dur-fast) var(--ease-smooth);
+}
+
+a.babang-hero-caption-pill:hover {
+    background: rgba(14, 116, 144, 0.82);
+    border-color: var(--babang-gold);
+    transform: translateY(-1px);
+}
+
+a.babang-hero-caption-pill:hover .babang-hero-caption-arrow {
+    transform: translateX(3px);
+}
+
+.babang-hero-pager {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(6, 47, 63, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 22px rgba(4, 29, 40, 0.28);
+}
+
+.babang-hero-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.babang-hero-dot {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.36);
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+        width 340ms var(--ease-smooth),
+        background-color var(--dur-fast) var(--ease-smooth);
+}
+
+.babang-hero-dot:hover {
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.babang-hero-dot.is-active {
+    width: 34px;
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.babang-hero-dot-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #14b8a6 0%, #f5b82e 100%);
+    transform-origin: left center;
+    transform: scaleX(0);
+}
+
+.babang-hero-dot.is-active .babang-hero-dot-fill {
+    animation: babangHeroDotProgress var(--hero-slide-duration, 6000ms) linear forwards;
+}
+
+.babang-hero-section.is-paused .babang-hero-dot.is-active .babang-hero-dot-fill {
+    animation-play-state: paused;
+}
+
+@keyframes babangHeroDotProgress {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.babang-hero-play-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    color: #f0f9ff;
+    font-size: 0.62rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        background-color var(--dur-fast) var(--ease-smooth),
+        color var(--dur-fast) var(--ease-smooth),
+        transform var(--dur-fast) var(--ease-smooth);
+}
+
+.babang-hero-play-btn:hover {
+    background: var(--babang-gold);
+    border-color: var(--babang-gold);
+    color: #062f3f;
+    transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .babang-hero-slide-img {
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .babang-hero-dot.is-active .babang-hero-dot-fill {
+        animation: none !important;
+        transform: scaleX(1) !important;
+    }
+}

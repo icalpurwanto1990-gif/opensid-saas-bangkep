@@ -170,7 +170,7 @@ class Galery extends BaseModel
 
     public function scopeDaftar($query)
     {
-        return $query->selectRaw('id, nama as judul, gambar')
+        return $query->selectRaw('id, nama as judul, gambar, jenis')
             ->where('parrent', static fn ($q) => $q->select('id')->from('gambar_gallery')->where('slider', 1)->limit(1)->where('tipe', 1)->where('config_id', identitas('id')))
             ->where('enabled', 1)
             ->where('config_id', identitas('id'))

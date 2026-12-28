@@ -12,12 +12,23 @@
     @include('admin.layouts.components.notifikasi')
 
     <div class="callout callout-info">
-        <h4 style="margin-top: 0;"><i class="fa fa-picture-o"></i> Informasi Hero Banner Beranda Desa Babang</h4>
-        <p style="margin-bottom: 0;">
-            Tema aktif <strong>Desa Babang (Coastal Tropical Modern)</strong> menampilkan <strong>Hero Banner Pesisir Full-Bleed</strong> pada halaman Beranda.
-            Untuk mengganti foto latar utama Hero Beranda, gunakan pengaturan <strong>Latar Website</strong> pada menu <em>Pengaturan &rarr; Aplikasi</em>
-            (atau biarkan kosong untuk memakai foto pesisir Desa Babang bawaan). Pengaturan Slider di bawah tetap berlaku untuk arsip/tema slider klasik.
+        <h4 style="margin-top: 0;"><i class="fa fa-picture-o"></i> Pengaturan Hero Banner Slider Beranda Desa Babang</h4>
+        <p style="margin-bottom: 8px;">
+            Tema aktif <strong>Desa Babang (babang-gov v3.1)</strong> kini terhubung langsung dengan pengaturan Slider di halaman ini sebagai <strong>Hero Banner Slider Full-Bleed</strong> pada halaman Beranda:
         </p>
+        <ul style="margin-bottom: 10px; padding-left: 18px;">
+            <li><strong>Album Galeri (Disarankan untuk Banner Khusus):</strong> Buat album foto di <em>Admin Web &rarr; Galeri</em>, unggah beberapa foto banner desa (<code>.jpg/.png/.webp</code> atau URL, resolusi rekomendasi 1600&times;900 px), aktifkan ikon <em>Tampilkan di Slider</em> pada album tersebut, lalu pilih <strong>Album Galeri</strong> di bawah ini &amp; klik <strong>Simpan</strong>.</li>
+            <li><strong>Artikel Terbaru / Pilihan:</strong> Foto sampul berita otomatis menjadi slide Hero lengkap dengan tautan cepat ke artikel terkait.</li>
+            <li><strong>Fallback Otomatis:</strong> Jika slider belum memiliki foto, Beranda otomatis memakai <em>Latar Website</em> (<em>Pengaturan &rarr; Aplikasi</em>) atau foto pesisir Desa Babang bawaan.</li>
+        </ul>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <a href="{{ ci_route('gallery.index') }}" class="btn btn-sm btn-primary" style="text-decoration: none;">
+                <i class="fa fa-photo"></i> Kelola Album Galeri Slider
+            </a>
+            <a href="{{ ci_route('setting.index') }}" class="btn btn-sm btn-default" style="color: #0b2c3d; text-decoration: none;">
+                <i class="fa fa-image"></i> Ganti Latar Website Tunggal
+            </a>
+        </div>
     </div>
 
     <form id="mainform" action="{{ ci_route('slider.update') }}" method="POST" class="form-horizontal">
