@@ -106,6 +106,13 @@ class Asset extends CI_Controller
                     'Content-Security-Policy' => self::SECURITY_HEADERS['Content-Security-Policy'],
                 ];
 
+                // Bersihkan header Cache-Control/Pragma/Expires bawaan PHP session_start() agar browser & CDN men-cache aset statis
+                if (! headers_sent()) {
+                    header_remove('Cache-Control');
+                    header_remove('Pragma');
+                    header_remove('Expires');
+                }
+
                 $ifNoneMatch     = trim((string) $request->headers->get('If-None-Match', ''));
                 $ifModifiedSince = $request->headers->get('If-Modified-Since');
                 if ($ifNoneMatch === $etag || ($ifModifiedSince && strtotime($ifModifiedSince) >= $lastModified)) {
