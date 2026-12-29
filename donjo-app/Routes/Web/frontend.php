@@ -56,8 +56,9 @@ Route::group('', ['namespace' => 'fweb'], static function (): void {
 
     Route::get('og-image/{filename}', 'OgImage@show');
 
-    // Arsip Artikel
+    // Arsip & Portal Berita Modern
     Route::get('arsip', 'Arsip@index');
+    Route::get('berita', 'Arsip@index');
 
     // Kesehatan
     Route::get('data-kesehatan/cetak/{aksi?}', 'Kesehatan@cetak')->name('fweb.kesehatan.cetak');
