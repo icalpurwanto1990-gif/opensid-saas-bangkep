@@ -28,6 +28,10 @@
             <a href="{{ ci_route('setting') }}" class="btn btn-sm btn-default" style="color: #0b2c3d; text-decoration: none;">
                 <i class="fa fa-image"></i> Ganti Latar Website Tunggal
             </a>
+            @php $activeThemeId = function_exists('theme_active') ? (theme_active()?->id ?? null) : null; @endphp
+            <a href="{{ $activeThemeId ? site_url('theme/pengaturan/' . $activeThemeId) : ci_route('theme') }}" class="btn btn-sm btn-success" style="text-decoration: none;">
+                <i class="fa fa-sliders"></i> Kustomisasi 3 Keunggulan Beranda
+            </a>
         </div>
     </div>
 

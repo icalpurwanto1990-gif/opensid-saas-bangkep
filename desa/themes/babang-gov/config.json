@@ -1,5 +1,311 @@
 [
     {
+        "judul": "Foto Background Kartu 1",
+        "key": "potensi_1_gambar",
+        "value": "",
+        "type": "unggah",
+        "keterangan": "Foto latar Kartu Keunggulan 1 (maks 1200px WebP, kosongkan untuk gradien bawaan)",
+        "options": null,
+        "attributes": null,
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 1"
+    },
+    {
+        "judul": "Foto Background Kartu 2",
+        "key": "potensi_2_gambar",
+        "value": "",
+        "type": "unggah",
+        "keterangan": "Foto latar Kartu Keunggulan 2 (maks 1200px WebP, kosongkan untuk gradien bawaan)",
+        "options": null,
+        "attributes": null,
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 2"
+    },
+    {
+        "judul": "Foto Background Kartu 3",
+        "key": "potensi_3_gambar",
+        "value": "",
+        "type": "unggah",
+        "keterangan": "Foto latar Kartu Keunggulan 3 (maks 1200px WebP, kosongkan untuk gradien bawaan)",
+        "options": null,
+        "attributes": null,
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 3"
+    },
+    {
+        "judul": "Lencana Bagian",
+        "key": "potensi_badge",
+        "value": "Potensi & Pesona Lokal",
+        "type": "input-text",
+        "placeholder": "Potensi & Pesona Lokal",
+        "keterangan": "Teks kecil di atas judul bagian 3 Keunggulan Beranda",
+        "options": null,
+        "attributes": {
+            "maxlength": 60
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Header 3 Keunggulan Beranda"
+    },
+    {
+        "judul": "Judul Utama Bagian",
+        "key": "potensi_judul",
+        "value": "",
+        "type": "input-text",
+        "placeholder": "Kosongkan untuk default: 3 Keunggulan Utama Desa Babang",
+        "keterangan": "Judul utama bagian (kosongkan agar otomatis memakai nama desa)",
+        "options": null,
+        "attributes": {
+            "maxlength": 100
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Header 3 Keunggulan Beranda"
+    },
+    {
+        "judul": "Subjudul Deskripsi",
+        "key": "potensi_subjudul",
+        "value": "",
+        "type": "textarea",
+        "placeholder": "Kosongkan untuk deskripsi bawaan desa",
+        "keterangan": "Kalimat pengantar singkat di bawah judul 3 Keunggulan Utama",
+        "options": null,
+        "attributes": {
+            "maxlength": 280
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Header 3 Keunggulan Beranda"
+    },
+    {
+        "judul": "Label / Tag Kartu 1",
+        "key": "potensi_1_tag",
+        "value": "Bahari & Alam",
+        "type": "input-text",
+        "placeholder": "Bahari & Alam",
+        "keterangan": "Label kuning di pojok kiri foto Kartu 1",
+        "options": null,
+        "attributes": {
+            "maxlength": 40
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 1"
+    },
+    {
+        "judul": "Judul Kartu 1",
+        "key": "potensi_1_judul",
+        "value": "Pesona Pesisir Bulagi Selatan",
+        "type": "input-text",
+        "placeholder": "Pesona Pesisir Bulagi Selatan",
+        "keterangan": "Judul keunggulan pertama",
+        "options": null,
+        "attributes": {
+            "maxlength": 90
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 1"
+    },
+    {
+        "judul": "Deskripsi Kartu 1",
+        "key": "potensi_1_deskripsi",
+        "value": "Panorama garis pantai yang asri, perairan jernih khas Banggai Kepulauan, dan ruang geografis desa yang strategis untuk wisata bahari dan ekowisata pesisir.",
+        "type": "textarea",
+        "placeholder": "Deskripsi singkat keunggulan pertama",
+        "keterangan": "Uraian singkat 1-2 kalimat untuk Kartu 1",
+        "options": null,
+        "attributes": {
+            "maxlength": 320
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 1"
+    },
+    {
+        "judul": "Teks Tombol Kartu 1",
+        "key": "potensi_1_btn_label",
+        "value": "Jelajahi Peta Wilayah",
+        "type": "input-text",
+        "placeholder": "Jelajahi Peta Wilayah",
+        "keterangan": "Label tombol aksi di bagian bawah Kartu 1",
+        "options": null,
+        "attributes": {
+            "maxlength": 50
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 1"
+    },
+    {
+        "judul": "Tautan Tombol Kartu 1",
+        "key": "potensi_1_btn_link",
+        "value": "peta",
+        "type": "input-text",
+        "placeholder": "peta atau https://...",
+        "keterangan": "Path internal (mis. peta, galeri, artikel/...) atau URL penuh https://...",
+        "options": null,
+        "attributes": {
+            "maxlength": 255
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 1"
+    },
+    {
+        "judul": "Label / Tag Kartu 2",
+        "key": "potensi_2_tag",
+        "value": "Ekonomi Warga",
+        "type": "input-text",
+        "placeholder": "Ekonomi Warga",
+        "keterangan": "Label kuning di pojok kiri foto Kartu 2",
+        "options": null,
+        "attributes": {
+            "maxlength": 40
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 2"
+    },
+    {
+        "judul": "Judul Kartu 2",
+        "key": "potensi_2_judul",
+        "value": "Lapak UMKM & Hasil Bumi",
+        "type": "input-text",
+        "placeholder": "Lapak UMKM & Hasil Bumi",
+        "keterangan": "Judul keunggulan kedua",
+        "options": null,
+        "attributes": {
+            "maxlength": 90
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 2"
+    },
+    {
+        "judul": "Deskripsi Kartu 2",
+        "key": "potensi_2_deskripsi",
+        "value": "Etalase pemasaran digital produk olahan hasil laut, perikanan tangkap, hasil perkebunan, serta kerajinan lokal karya masyarakat Desa Babang.",
+        "type": "textarea",
+        "placeholder": "Deskripsi singkat keunggulan kedua",
+        "keterangan": "Uraian singkat 1-2 kalimat untuk Kartu 2",
+        "options": null,
+        "attributes": {
+            "maxlength": 320
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 2"
+    },
+    {
+        "judul": "Teks Tombol Kartu 2",
+        "key": "potensi_2_btn_label",
+        "value": "Kunjungi Lapak UMKM",
+        "type": "input-text",
+        "placeholder": "Kunjungi Lapak UMKM",
+        "keterangan": "Label tombol aksi di bagian bawah Kartu 2",
+        "options": null,
+        "attributes": {
+            "maxlength": 50
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 2"
+    },
+    {
+        "judul": "Tautan Tombol Kartu 2",
+        "key": "potensi_2_btn_link",
+        "value": "lapak",
+        "type": "input-text",
+        "placeholder": "lapak atau https://...",
+        "keterangan": "Path internal (mis. lapak, pembangunan) atau URL penuh https://...",
+        "options": null,
+        "attributes": {
+            "maxlength": 255
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 2"
+    },
+    {
+        "judul": "Label / Tag Kartu 3",
+        "key": "potensi_3_tag",
+        "value": "Desa Digital",
+        "type": "input-text",
+        "placeholder": "Desa Digital",
+        "keterangan": "Label kuning di pojok kiri foto Kartu 3",
+        "options": null,
+        "attributes": {
+            "maxlength": 40
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 3"
+    },
+    {
+        "judul": "Judul Kartu 3",
+        "key": "potensi_3_judul",
+        "value": "Transparansi & Layanan Publik",
+        "type": "input-text",
+        "placeholder": "Transparansi & Layanan Publik",
+        "keterangan": "Judul keunggulan ketiga",
+        "options": null,
+        "attributes": {
+            "maxlength": 90
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 3"
+    },
+    {
+        "judul": "Deskripsi Kartu 3",
+        "key": "potensi_3_deskripsi",
+        "value": "Keterbukaan realisasi APBDes, pelayanan surat administrasi mandiri warga secara cepat, serta kanal aspirasi online yang responsif dan akuntabel.",
+        "type": "textarea",
+        "placeholder": "Deskripsi singkat keunggulan ketiga",
+        "keterangan": "Uraian singkat 1-2 kalimat untuk Kartu 3",
+        "options": null,
+        "attributes": {
+            "maxlength": 320
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 3"
+    },
+    {
+        "judul": "Teks Tombol Kartu 3",
+        "key": "potensi_3_btn_label",
+        "value": "Akses Layanan Mandiri",
+        "type": "input-text",
+        "placeholder": "Akses Layanan Mandiri",
+        "keterangan": "Label tombol aksi di bagian bawah Kartu 3",
+        "options": null,
+        "attributes": {
+            "maxlength": 50
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 3"
+    },
+    {
+        "judul": "Tautan Tombol Kartu 3",
+        "key": "potensi_3_btn_link",
+        "value": "layanan-mandiri",
+        "type": "input-text",
+        "placeholder": "layanan-mandiri atau https://...",
+        "keterangan": "Path internal (mis. layanan-mandiri, indeks-desa) atau URL penuh https://...",
+        "options": null,
+        "attributes": {
+            "maxlength": 255
+        },
+        "readonly": false,
+        "link": false,
+        "group": "Kartu Keunggulan 3"
+    },
+    {
         "judul": "Jumlah Pembangunan Perhalaman",
         "key": "jumlah_pembangunan_perhalaman",
         "value": 10,
@@ -13,7 +319,7 @@
         },
         "readonly": false,
         "link": true,
-        "group": "Pembangunan"
+        "group": "Pembangunan & Pengaduan"
     },
     {
         "judul": "Jumlah Pengaduan Perhalaman",
@@ -29,6 +335,6 @@
         },
         "readonly": false,
         "link": true,
-        "group": "Pengaduan"
+        "group": "Pembangunan & Pengaduan"
     }
 ]

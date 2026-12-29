@@ -73,61 +73,67 @@ class Theme extends Admin_Controller
             ->orderBy('sistem', 'desc')
             ->paginate($perPage);
 
-        $themeOrder = collect(PelangganService::apiPelangganPemesanan()?->body?->pemesanan ?? [])
-            ->flatMap(static fn ($item) => collect($item?->layanan ?? [])
-                ->map(static fn ($layanan) => (array) $layanan))
-            ->filter(static fn ($layanan) => ($layanan['nama_kategori'] ?? null) === 'Tema');
+        $themeOrder = collect();
 
-        try {
-            $response = Http::withToken(setting('layanan_opendesa_token'))
-                ->acceptJson()
-                ->get(config_item('server_layanan') . '/api/v1/themes', [
-                    'kategori' => match ($kategori) {
-                        'umum'    => 1,
-                        'premium' => 2,
-                        default   => null,
-                    },
-                    'page'     => $currentPage,
-                    'per_page' => $perPage,
-                ])
-                ->throw()
-                ->json();
+        if (! empty(setting('layanan_opendesa_token'))) {
+            $themeOrder = collect(PelangganService::apiPelangganPemesanan()?->body?->pemesanan ?? [])
+                ->flatMap(static fn ($item) => collect($item?->layanan ?? [])
+                    ->map(static fn ($layanan) => (array) $layanan))
+                ->filter(static fn ($layanan) => ($layanan['nama_kategori'] ?? null) === 'Tema');
 
-            $themeApi = collect($response['data'])->map(static fn ($theme) => new ThemeModel([
-                'id'           => null,
-                'config_id'    => null,
-                'nama'         => $theme['name'],
-                'slug'         => "desa-{$theme['alias']}",
-                'versi'        => $theme['version'],
-                'sistem'       => 0,
-                'path'         => null,
-                'status'       => false,
-                'keterangan'   => $theme['description'],
-                'opsi'         => null,
-                'created_at'   => $theme['created_at'],
-                'updated_at'   => $theme['updated_at'],
-                'full_path'    => null,
-                'view_path'    => null,
-                'asset_path'   => null,
-                'thumbnail'    => $theme['thumbnail'] ?? null,
-                'price'        => $theme['price'] ?? null,
-                'url'          => $theme['url'] ?? null,
-                'totalInstall' => $theme['totalInstall'] ?? 0,
-                'marketplace'  => true,
-                'providers'    => $theme['providers'] ?? null,
-            ]));
+            try {
+                $response = Http::withToken(setting('layanan_opendesa_token'))
+                    ->connectTimeout(2)
+                    ->timeout(3)
+                    ->acceptJson()
+                    ->get(config_item('server_layanan') . '/api/v1/themes', [
+                        'kategori' => match ($kategori) {
+                            'umum'    => 1,
+                            'premium' => 2,
+                            default   => null,
+                        },
+                        'page'     => $currentPage,
+                        'per_page' => $perPage,
+                    ])
+                    ->throw()
+                    ->json();
 
-            $mergedThemes = collect($themeModel->items())->merge($themeApi->toArray())->unique('slug');
+                $themeApi = collect($response['data'])->map(static fn ($theme) => new ThemeModel([
+                    'id'           => null,
+                    'config_id'    => null,
+                    'nama'         => $theme['name'],
+                    'slug'         => "desa-{$theme['alias']}",
+                    'versi'        => $theme['version'],
+                    'sistem'       => 0,
+                    'path'         => null,
+                    'status'       => false,
+                    'keterangan'   => $theme['description'],
+                    'opsi'         => null,
+                    'created_at'   => $theme['created_at'],
+                    'updated_at'   => $theme['updated_at'],
+                    'full_path'    => null,
+                    'view_path'    => null,
+                    'asset_path'   => null,
+                    'thumbnail'    => $theme['thumbnail'] ?? null,
+                    'price'        => $theme['price'] ?? null,
+                    'url'          => $theme['url'] ?? null,
+                    'totalInstall' => $theme['totalInstall'] ?? 0,
+                    'marketplace'  => true,
+                    'providers'    => $theme['providers'] ?? null,
+                ]));
 
-            $themeList = new LengthAwarePaginator(
-                $mergedThemes,
-                $themeModel->total() + $response['meta']['total'],
-                $perPage,
-                $currentPage,
-                ['path' => request()->url(), 'query' => request()->query()]
-            );
-        } catch (Throwable $e) {
-            logger()->error($e);
+                $mergedThemes = collect($themeModel->items())->merge($themeApi->toArray())->unique('slug');
+
+                $themeList = new LengthAwarePaginator(
+                    $mergedThemes,
+                    $themeModel->total() + $response['meta']['total'],
+                    $perPage,
+                    $currentPage,
+                    ['path' => request()->url(), 'query' => request()->query()]
+                );
+            } catch (Throwable $e) {
+                logger()->error($e);
+            }
         }
 
         return view('admin.theme.index', compact('kategori', 'themeOrder', 'themeList'));
@@ -232,6 +238,7 @@ class Theme extends Admin_Controller
         $opsi = $this->validateOpsi($this->input->post('opsi'), $tema);
 
         $tema->update(['opsi' => $opsi]);
+        cache()->forget('theme_active');
 
         redirect_with('success', 'Berhasil Ubah Data', "theme/pengaturan/{$id}");
     }
@@ -264,6 +271,7 @@ class Theme extends Admin_Controller
         $status->update(['status' => 1]);
 
         ThemeModel::where('id', '!=', $id)->update(['status' => 0]);
+        cache()->forget('theme_active');
 
         redirect_with('success', 'Berhasil Ubah Data');
     }
@@ -364,51 +372,95 @@ class Theme extends Admin_Controller
 
     protected function validateOpsi($opsi, $tema)
     {
-        $opsi = [];
+        $hasil    = [];
+        $postAll  = is_array($this->input->post('opsi')) ? $this->input->post('opsi') : [];
+        $temaOpsi = is_array($tema->opsi) ? $tema->opsi : [];
 
         foreach ($tema->config as $config) {
             $key      = $config['key'];
-            $postOpsi = $this->input->post('opsi')[$key] ?? null;
+            $postOpsi = $postAll[$key] ?? null;
 
             if ($config['type'] == 'unggah') {
-                if (request()->file($key)?->isValid()) {
-                    $opsi[$key] = $this->imageUpload($tema, $key);
-                } else {
-                    $opsi[$key] = $tema->opsi[$key] ?? '';
-                }
+                $hapusGambar = ! empty($postAll['hapus_' . $key]);
 
-                $opsi['url_' . $key] = $this->input->post('opsi')['url_' . $key] ?? '';
+                if ($hapusGambar) {
+                    $oldRel = trim((string) ($temaOpsi[$key] ?? ''));
+                    if ($oldRel !== '') {
+                        $oldAbs = FCPATH . ltrim($oldRel, '/');
+                        if (is_file($oldAbs)) {
+                            @unlink($oldAbs);
+                        }
+                    }
+                    $hasil[$key]          = '';
+                    $hasil['url_' . $key] = '';
+                } else {
+                    if (request()->file($key)?->isValid()) {
+                        $uploaded    = $this->imageUpload($tema, $key);
+                        $hasil[$key] = $uploaded ?: ($temaOpsi[$key] ?? '');
+                    } else {
+                        $hasil[$key] = $temaOpsi[$key] ?? '';
+                    }
+
+                    $hasil['url_' . $key] = trim((string) ($postAll['url_' . $key] ?? ''));
+                }
             } else {
-                $opsi[$key] = $postOpsi;
+                $hasil[$key] = is_string($postOpsi) ? trim($postOpsi) : $postOpsi;
             }
         }
 
-        return $opsi;
+        return $hasil;
     }
 
     protected function imageUpload($tema, $key)
     {
-        $namaTema = $tema->slug;
+        $namaTema  = $tema->slug;
+        $uploadDir = CONFIG_THEMES . $namaTema;
+        $absDir    = FCPATH . rtrim($uploadDir, '/');
+
+        if (! is_dir($absDir)) {
+            @mkdir($absDir, 0755, true);
+        }
+
+        $temaOpsi = is_array($tema->opsi) ? $tema->opsi : [];
 
         return $this->upload(
             file: $key,
             config: [
-                'upload_path'   => CONFIG_THEMES . $namaTema,
+                'upload_path'   => $uploadDir,
                 'allowed_types' => 'jpg|jpeg|png|webp',
                 'max_size'      => max_upload() * 1024,
                 'overwrite'     => true,
+                'file_name'     => $key . '_' . time(),
             ],
-            callback: static function ($uploadData) use ($tema, $key, $namaTema) {
-                Image::load($uploadData['full_path'])
-                    ->format(Manipulations::FORMAT_WEBP)
-                    ->save("{$uploadData['file_path']}{$uploadData['raw_name']}.webp");
+            callback: static function ($uploadData) use ($temaOpsi, $key, $namaTema) {
+                $ext        = strtolower(pathinfo($uploadData['full_path'], PATHINFO_EXTENSION));
+                $targetFile = "{$uploadData['file_path']}{$uploadData['raw_name']}.webp";
 
-                // Hapus original file
-                unlink($uploadData['full_path']);
+                if ($ext === 'webp') {
+                    Image::load($uploadData['full_path'])
+                        ->width(1200)
+                        ->height(1200)
+                        ->save($targetFile);
+                } else {
+                    Image::load($uploadData['full_path'])
+                        ->width(1200)
+                        ->height(1200)
+                        ->format(Manipulations::FORMAT_WEBP)
+                        ->save($targetFile);
 
-                // Hapus file lama jika ada karena overwrite tidak berfungsi pada kasus ini?
-                if (file_exists($old = FCPATH . $tema->opsi[$key])) {
-                    unlink($old);
+                    // Hapus file original non-webp setelah konversi sukses
+                    if (is_file($uploadData['full_path']) && realpath($uploadData['full_path']) !== realpath($targetFile)) {
+                        @unlink($uploadData['full_path']);
+                    }
+                }
+
+                // Hapus file lama hanya jika valid & berbeda dari file baru
+                $oldRel = trim((string) ($temaOpsi[$key] ?? ''));
+                if ($oldRel !== '') {
+                    $oldAbs = FCPATH . ltrim($oldRel, '/');
+                    if (is_file($oldAbs) && realpath($oldAbs) !== realpath($targetFile)) {
+                        @unlink($oldAbs);
+                    }
                 }
 
                 return CONFIG_THEMES . "{$namaTema}/{$uploadData['raw_name']}.webp";

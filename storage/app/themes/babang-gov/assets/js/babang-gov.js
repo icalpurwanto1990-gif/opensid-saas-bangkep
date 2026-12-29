@@ -228,6 +228,23 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // 1b. Offset-Aware Silky Anchor Scroll (agar judul seksi tidak tertutup header fixed)
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        const href = anchor.getAttribute('href');
+        if (!href || href.length <= 1) return;
+        anchor.addEventListener('click', function (e) {
+            const target = document.querySelector(href);
+            if (!target) return;
+            e.preventDefault();
+            const headerOffset = headerWrapper ? headerWrapper.offsetHeight + 16 : 96;
+            const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+            window.scrollTo({
+                top: Math.max(0, targetTop),
+                behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            });
+        });
+    });
+
     // 2. Mobile Menu Drawer Toggle (Self-contained .is-open state)
     const mobileMenuBtn = document.getElementById('govMobileMenuBtn');
     const mobileDrawer = document.getElementById('govMobileDrawer');
