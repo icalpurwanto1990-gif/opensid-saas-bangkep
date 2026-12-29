@@ -5,8 +5,11 @@
     $headerSolidClass = !empty($isHomePage) ? '' : 'header-solid';
 @endphp
 
-<!-- FLOATING DUAL-LAYER HEADER (COASTAL TROPICAL MODERN v2.1) -->
+<!-- FLOATING DUAL-LAYER HEADER (COASTAL TROPICAL MODERN v3.4.0) -->
 <header id="babangHeaderWrapper" class="babang-header-wrapper {{ $headerSolidClass }} notranslate" translate="no">
+    <!-- Instant Page Navigation Loading Bar (appears immediately on menu click) -->
+    <div id="babangNavLoader" class="babang-nav-loader" aria-hidden="true"></div>
+
     <!-- 1. TOP UTILITY BAR (DEEP OCEAN NAVY) -->
     <div class="babang-topbar">
         <div class="babang-container babang-topbar-inner">

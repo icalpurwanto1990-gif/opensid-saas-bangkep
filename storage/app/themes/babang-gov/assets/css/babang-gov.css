@@ -5822,3 +5822,421 @@ a.babang-hero-caption-pill:hover .babang-hero-caption-arrow {
         transition: none !important;
     }
 }
+
+/* ==========================================================================
+   SMOOTH NAVIGATION MENU ANIMATION SYSTEM (UI/UX STANDARD) — babang-gov v3.4.0
+   Hybrid Click + Hover Intent Desktop Dropdowns, Staggered Item Reveal,
+   Smooth Mobile CSS-Grid Accordions, Active State & Instant Nav Progress Bar
+   ========================================================================== */
+
+/* 1. Instant Top Page Navigation Loading Bar */
+.babang-nav-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: calc(var(--z-modal) + 50);
+    background: linear-gradient(90deg, #14b8a6 0%, #38bdf8 48%, #f5b82e 100%);
+    box-shadow: 0 0 12px rgba(20, 184, 166, 0.65);
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease-velvet), transform 420ms var(--ease-velvet);
+}
+
+.babang-nav-loader.is-loading {
+    opacity: 1;
+    animation: babangNavProgress 2.2s var(--ease-velvet) forwards;
+}
+
+@keyframes babangNavProgress {
+    0%   { transform: scaleX(0.08); }
+    35%  { transform: scaleX(0.58); }
+    75%  { transform: scaleX(0.84); }
+    100% { transform: scaleX(0.93); }
+}
+
+/* 2. Desktop Semantic Nav Trigger + Hybrid Hover/Click State */
+button.babang-nav-trigger {
+    background: transparent;
+    border: none;
+    font-family: var(--font-sans);
+    outline: none;
+    transition:
+        color var(--dur-fast) var(--ease-velvet),
+        transform 180ms var(--ease-velvet);
+}
+
+.babang-nav-item:active,
+button.babang-nav-trigger:active {
+    transform: scale(0.97);
+}
+
+.babang-nav-group.is-open > .babang-nav-item {
+    color: var(--babang-gold) !important;
+}
+
+.babang-nav-group.is-open > .babang-nav-item::after {
+    transform: scaleX(1);
+}
+
+.babang-nav-group.is-open > .babang-nav-item .babang-nav-chevron {
+    transform: rotate(180deg);
+    color: var(--babang-gold);
+}
+
+/* When JS nav controller is active, .is-open is the single smooth source of truth
+   (prevents CSS :hover from fighting click-to-close on desktop/touch!) */
+body.babang-nav-js .babang-nav-group:hover > .babang-dropdown,
+body.babang-nav-js .babang-nav-group:focus-within > .babang-dropdown {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, 12px, 0) scale(0.965);
+}
+
+body.babang-nav-js .babang-nav-group:hover > .babang-nav-item .babang-nav-chevron {
+    transform: rotate(0deg);
+}
+
+body.babang-nav-js .babang-nav-group.is-open > .babang-nav-item .babang-nav-chevron {
+    transform: rotate(180deg);
+}
+
+body.babang-nav-js .babang-nav-group.is-open > .babang-dropdown {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+        opacity 250ms var(--ease-velvet),
+        transform 280ms var(--ease-velvet),
+        visibility 250ms linear;
+}
+
+body.babang-nav-js .babang-sub-group:hover > .babang-sub-dropdown,
+body.babang-nav-js .babang-sub-group:focus-within > .babang-sub-dropdown {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(-10px, 0, 0) scale(0.97);
+}
+
+body.babang-nav-js .babang-sub-group.is-open > .babang-sub-dropdown {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+        opacity 220ms var(--ease-velvet),
+        transform 250ms var(--ease-velvet),
+        visibility 220ms linear;
+}
+
+/* Elevated Frosted Dropdown Panel with Top Pointer Caret */
+.babang-dropdown {
+    padding-top: 12px;
+    min-width: 252px;
+}
+
+.babang-dropdown-card {
+    position: relative;
+    background: rgba(6, 47, 63, 0.94);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    border: 1px solid rgba(125, 211, 252, 0.24);
+    border-radius: 18px;
+    box-shadow: 0 24px 52px -12px rgba(4, 29, 40, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+    padding: 8px;
+}
+
+.babang-dropdown > .babang-dropdown-card::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 24px;
+    width: 11px;
+    height: 11px;
+    background: rgba(6, 47, 63, 0.96);
+    border-top: 1px solid rgba(125, 211, 252, 0.28);
+    border-left: 1px solid rgba(125, 211, 252, 0.28);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+/* Staggered List Item Reveal & Left Accent Indicator */
+.babang-dropdown-link {
+    position: relative;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-radius: 11px;
+    padding: 10px 14px 10px 16px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+        background-color 200ms var(--ease-velvet),
+        color 200ms var(--ease-velvet),
+        padding-left 220ms var(--ease-velvet),
+        transform 180ms var(--ease-velvet),
+        opacity 260ms var(--ease-velvet);
+}
+
+.babang-dropdown-link::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    width: 3px;
+    height: 0;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #f5b82e 0%, #14b8a6 100%);
+    transform: translateY(-50%);
+    transition: height 220ms var(--ease-velvet), opacity 220ms var(--ease-velvet);
+    opacity: 0;
+}
+
+.babang-dropdown-link:hover,
+.babang-dropdown-link.is-active {
+    background: rgba(20, 184, 166, 0.18);
+    color: var(--babang-gold) !important;
+    padding-left: 20px;
+}
+
+.babang-dropdown-link:hover::before,
+.babang-dropdown-link.is-active::before {
+    height: 18px;
+    opacity: 1;
+}
+
+.babang-dropdown-link:active {
+    transform: scale(0.985);
+}
+
+.babang-sub-chevron {
+    font-size: 9px;
+    color: #7dd3fc;
+    transition: transform 220ms var(--ease-velvet), color 200ms var(--ease-velvet);
+}
+
+.babang-sub-group.is-open > .babang-sub-trigger .babang-sub-chevron,
+.babang-sub-group:hover > .babang-sub-trigger .babang-sub-chevron {
+    transform: translateX(3px);
+    color: var(--babang-gold);
+}
+
+/* Staggered item entrance inside open desktop dropdown */
+body.babang-nav-js .babang-nav-group .babang-sub-group {
+    opacity: 0;
+    transform: translate3d(-6px, 5px, 0);
+    transition:
+        opacity 240ms var(--ease-velvet),
+        transform 260ms var(--ease-velvet);
+    transition-delay: 0ms;
+}
+
+body.babang-nav-js .babang-nav-group.is-open .babang-sub-group {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition-delay: calc(var(--nav-idx, 0) * 32ms + 30ms);
+}
+
+/* 3. Mobile Drawer Smooth Collapsible Accordions (CSS Grid 0fr -> 1fr) */
+.babang-drawer-home {
+    min-height: 44px;
+    transition: background-color 220ms var(--ease-velvet), transform 180ms var(--ease-velvet);
+}
+
+.babang-drawer-home:active,
+.babang-drawer-link:active,
+.babang-drawer-acc-btn:active {
+    transform: scale(0.985);
+}
+
+.babang-drawer-accordion,
+.babang-drawer-top-link {
+    opacity: 0;
+    transform: translate3d(-12px, 0, 0);
+    transition:
+        opacity 320ms var(--ease-velvet),
+        transform 360ms var(--ease-velvet);
+}
+
+.babang-mobile-drawer.is-open .babang-drawer-accordion,
+.babang-mobile-drawer.is-open .babang-drawer-top-link {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition-delay: calc(var(--drawer-idx, 0) * 45ms + 70ms);
+}
+
+.babang-drawer-accordion {
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(125, 211, 252, 0.12);
+    margin-bottom: 6px;
+    overflow: hidden;
+    transition:
+        opacity 320ms var(--ease-velvet),
+        transform 360ms var(--ease-velvet),
+        background-color 240ms var(--ease-velvet),
+        border-color 240ms var(--ease-velvet);
+}
+
+.babang-drawer-accordion.is-open {
+    background: rgba(14, 116, 144, 0.14);
+    border-color: rgba(125, 211, 252, 0.28);
+}
+
+.babang-drawer-acc-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    background: transparent;
+    border: none;
+    color: #f0f9ff;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: color 200ms var(--ease-velvet), background-color 200ms var(--ease-velvet);
+}
+
+.babang-drawer-acc-btn:hover,
+.babang-drawer-acc-btn.is-active,
+.babang-drawer-accordion.is-open > .babang-drawer-acc-btn {
+    color: var(--babang-gold);
+}
+
+.babang-drawer-acc-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.babang-drawer-acc-label i {
+    color: var(--babang-gold);
+    width: 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+}
+
+.babang-drawer-acc-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.babang-drawer-acc-count {
+    font-size: 0.66rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #bae6fd;
+}
+
+.babang-drawer-acc-chevron {
+    font-size: 0.7rem;
+    color: #7dd3fc;
+    transition: transform 320ms var(--ease-velvet), color 200ms var(--ease-velvet);
+}
+
+.babang-drawer-accordion.is-open .babang-drawer-acc-chevron {
+    transform: rotate(180deg);
+    color: var(--babang-gold);
+}
+
+.babang-drawer-acc-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+        grid-template-rows 340ms var(--ease-velvet),
+        opacity 280ms var(--ease-velvet);
+}
+
+.babang-drawer-accordion.is-open > .babang-drawer-acc-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.babang-drawer-acc-inner {
+    overflow: hidden;
+    padding: 0 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.babang-drawer-accordion.is-open .babang-drawer-acc-inner {
+    padding: 2px 8px 10px 8px;
+}
+
+.babang-drawer-sublink {
+    min-height: 40px;
+    padding: 8px 12px 8px 16px;
+    border-radius: 10px;
+    font-size: 0.79rem;
+    position: relative;
+}
+
+.babang-drawer-sublink i {
+    font-size: 10px;
+    color: #f5b82e;
+    transition: transform 220ms var(--ease-velvet);
+}
+
+.babang-drawer-sublink:hover i,
+.babang-drawer-sublink.is-active i {
+    transform: translateX(3px);
+}
+
+.babang-drawer-link.is-active {
+    background: rgba(245, 184, 46, 0.16);
+    color: var(--babang-gold) !important;
+    border-left: 3px solid var(--babang-gold);
+}
+
+.babang-drawer-subhead {
+    padding: 8px 12px 3px 16px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #7dd3fc;
+}
+
+.babang-drawer-grandlink {
+    padding-left: 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .babang-nav-loader.is-loading {
+        animation: none !important;
+        transform: scaleX(0.85);
+    }
+
+    .babang-drawer-accordion,
+    .babang-drawer-top-link,
+    body.babang-nav-js .babang-nav-group .babang-sub-group {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}

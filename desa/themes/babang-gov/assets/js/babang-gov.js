@@ -255,6 +255,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (mobileDrawer && mobileOverlay) {
             mobileDrawer.classList.add('is-open');
             mobileOverlay.classList.add('is-open');
+            if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
             document.body.style.overflow = 'hidden';
         }
     }
@@ -263,6 +264,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (mobileDrawer && mobileOverlay) {
             mobileDrawer.classList.remove('is-open');
             mobileOverlay.classList.remove('is-open');
+            if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
             document.body.style.overflow = '';
         }
     }
@@ -270,9 +272,180 @@ document.addEventListener('DOMContentLoaded', function () {
     if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
     if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', closeMobileMenu);
     if (mobileOverlay) mobileOverlay.addEventListener('click', closeMobileMenu);
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeMobileMenu();
+
+    // 2b. Desktop Hybrid Click + Hover Intent Dropdown Controller (WAI-ARIA Smooth v3.4.0)
+    const navGroups = Array.from(document.querySelectorAll('[data-nav-group]'));
+    if (navGroups.length > 0) {
+        document.body.classList.add('babang-nav-js');
+
+        const closeSubGroups = (scope) => {
+            (scope || document).querySelectorAll('[data-sub-group].is-open').forEach(function (sg) {
+                sg.classList.remove('is-open');
+                const btn = sg.querySelector('[data-sub-trigger]');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            });
+        };
+
+        const closeAllNavGroups = (exceptGroup) => {
+            navGroups.forEach(function (grp) {
+                if (grp === exceptGroup) return;
+                if (grp._closeTimer) {
+                    clearTimeout(grp._closeTimer);
+                    grp._closeTimer = null;
+                }
+                grp.classList.remove('is-open');
+                const trig = grp.querySelector('[data-nav-trigger]');
+                if (trig) trig.setAttribute('aria-expanded', 'false');
+                closeSubGroups(grp);
+            });
+        };
+
+        const openNavGroup = (grp) => {
+            if (grp._closeTimer) {
+                clearTimeout(grp._closeTimer);
+                grp._closeTimer = null;
+            }
+            closeAllNavGroups(grp);
+            grp.classList.add('is-open');
+            const trig = grp.querySelector('[data-nav-trigger]');
+            if (trig) trig.setAttribute('aria-expanded', 'true');
+        };
+
+        const scheduleCloseNavGroup = (grp, delay) => {
+            if (grp._closeTimer) clearTimeout(grp._closeTimer);
+            grp._closeTimer = setTimeout(function () {
+                grp.classList.remove('is-open');
+                const trig = grp.querySelector('[data-nav-trigger]');
+                if (trig) trig.setAttribute('aria-expanded', 'false');
+                closeSubGroups(grp);
+                grp._closeTimer = null;
+            }, delay);
+        };
+
+        navGroups.forEach(function (grp) {
+            const trig = grp.querySelector('[data-nav-trigger]');
+            if (!trig) return;
+
+            // Hover intent on pointer devices (mouse) with 145ms grace close delay
+            grp.addEventListener('pointerenter', function (e) {
+                if (e.pointerType && e.pointerType !== 'mouse') return;
+                if (!grp.classList.contains('is-open')) {
+                    grp._openedByHoverAt = Date.now();
+                }
+                openNavGroup(grp);
+            });
+
+            grp.addEventListener('pointerleave', function (e) {
+                if (e.pointerType && e.pointerType !== 'mouse') return;
+                grp._openedByHoverAt = 0;
+                scheduleCloseNavGroup(grp, 145);
+            });
+
+            // Click / tap toggle (natural move-then-click stays open; second click closes cleanly)
+            trig.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (grp.classList.contains('is-open')) {
+                    if (grp._openedByHoverAt && (Date.now() - grp._openedByHoverAt) < 550) {
+                        grp._openedByHoverAt = 0;
+                        return;
+                    }
+                    scheduleCloseNavGroup(grp, 0);
+                } else {
+                    grp._openedByHoverAt = 0;
+                    openNavGroup(grp);
+                }
+            });
+
+            // Nested sub-dropdowns (level 3)
+            grp.querySelectorAll('[data-sub-group]').forEach(function (sg) {
+                const subTrig = sg.querySelector('[data-sub-trigger]');
+                if (!subTrig) return;
+
+                sg.addEventListener('pointerenter', function (e) {
+                    if (e.pointerType && e.pointerType !== 'mouse') return;
+                    closeSubGroups(grp);
+                    sg.classList.add('is-open');
+                    subTrig.setAttribute('aria-expanded', 'true');
+                });
+
+                sg.addEventListener('pointerleave', function (e) {
+                    if (e.pointerType && e.pointerType !== 'mouse') return;
+                    sg.classList.remove('is-open');
+                    subTrig.setAttribute('aria-expanded', 'false');
+                });
+
+                subTrig.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const willOpen = !sg.classList.contains('is-open');
+                    closeSubGroups(grp);
+                    if (willOpen) {
+                        sg.classList.add('is-open');
+                        subTrig.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('[data-nav-group]')) {
+                closeAllNavGroups(null);
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeAllNavGroups(null);
+                closeMobileMenu();
+            }
+        });
+    } else {
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeMobileMenu();
+        });
+    }
+
+    // 2c. Mobile Drawer Smooth Collapsible Accordion Controller
+    const drawerAccordions = Array.from(document.querySelectorAll('[data-drawer-accordion]'));
+    drawerAccordions.forEach(function (acc) {
+        const btn = acc.querySelector('[data-drawer-acc-btn]');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+            const willOpen = !acc.classList.contains('is-open');
+            // Tutup accordion lain secara lembut agar layar 360px tetap ringkas & fokus
+            drawerAccordions.forEach(function (other) {
+                if (other === acc) return;
+                other.classList.remove('is-open');
+                const otherBtn = other.querySelector('[data-drawer-acc-btn]');
+                if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+            });
+            acc.classList.toggle('is-open', willOpen);
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
     });
+
+    // 2d. Instant Top Navigation Loading Feedback on Menu Click
+    const navLoader = document.getElementById('babangNavLoader');
+    if (navLoader) {
+        document.querySelectorAll('[data-nav-link]').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                const href = link.getAttribute('href') || '';
+                const target = link.getAttribute('target') || '';
+                if (!href || href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('mailto:') || href.startsWith('tel:') || target === '_blank') {
+                    return;
+                }
+                navLoader.classList.remove('is-loading');
+                void navLoader.offsetWidth;
+                navLoader.classList.add('is-loading');
+            });
+        });
+
+        window.addEventListener('pageshow', function () {
+            navLoader.classList.remove('is-loading');
+        });
+    }
 
     // 3. Progressive Smooth Scroll-Reveal Engine (GPU-composited, zero Leaflet interference)
     if (!prefersReducedMotion && 'IntersectionObserver' in window) {
